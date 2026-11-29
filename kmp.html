@@ -1381,7 +1381,7 @@
     <!-- Client Script -->
     <script>
         let groupsConfigMap = {};
-        let activeGroupScriptUrl = "https://script.google.com/macros/s/AKfycbyds-Y0vhWOc4S2HnQUQGaiuKRo3n_F8vL8LiVsfw0hEZpEvKjubDosJNxv-_xwotkoEQ/exec";
+        let activeGroupScriptUrl = "";
 
         const config = {
             get scriptUrl() { return activeGroupScriptUrl; },
@@ -2104,32 +2104,9 @@
 
         function createNextAutoGroup() {
             if (!sessionUser || sessionUser.role !== "Admin") return;
-            uiConfirm("Create New Group", "Automatically assign and activate the next sequential GRMS group number?")
+            uiConfirm("Add Dedicated Group Sheet", "Each new group uses its own separate Google Sheet & Apps Script URL. Open Groups Hub (groupaddon.html) to connect the new Google Sheet URL?")
             .then(ok => {
-                if (!ok) return;
-                showLoader("Creating Group...");
-                fetchFast(config.scriptUrl, {
-                    method: "POST",
-                    headers: { "Content-Type": "text/plain;charset=utf-8" },
-                    body: JSON.stringify({
-                        action: "createGroup",
-                        adminUser: sessionUser.username,
-                        adminPin: sessionUser.pin
-                    })
-                })
-                .then(res => {
-                    hideLoader();
-                    if (res && res.success) {
-                        showNotification(`Group ${res.groupNumber} created and activated.`, "success");
-                        loadGroupsAndPlansAdminTab();
-                    } else {
-                        showNotification(res ? res.error : "Unable to create group.", "error");
-                    }
-                })
-                .catch(() => {
-                    hideLoader();
-                    showNotification("Unable to complete request.", "error");
-                });
+                if (ok) window.location.href = "groupaddon.html";
             });
         }
 
@@ -2912,47 +2889,47 @@
             document.getElementById('newNomineeDocPreviewBox').classList.add('hidden-view');
             pendingEnrollmentImages = { customerPhoto: "", photoId: "", nomineeDoc: "" };
 
-            showLoader("Loading Plans...");
-            Promise.all([
-                fetchFast(`${config.scriptUrl}?action=getGroups&_ts=${Date.now()}`),
-                fetchFast(`${config.scriptUrl}?action=getKittyPlans&_ts=${Date.now()}`)
-            ]).then(([gRes, pRes]) => {
-                hideLoader();
-                cachedGroupsList = (gRes && gRes.groups) ? gRes.groups : [];
-                cachedPlansList = (pRes && pRes.plans) ? pRes.plans : [];
-
-                const activeGroups = cachedGroupsList.filter(g => g.status === "Active");
-                const gSel = document.getElementById('newGroupSelect');
-                gSel.innerHTML = "";
-                activeGroups.forEach(g => {
-                    gSel.innerHTML += `<option value="${g.groupNumber}">Group ${g.groupNumber} — ${g.groupName}</option>`;
-                });
-                if (activeGroups.length > 0) {
-                    gSel.value = activeGroups[activeGroups.length - 1].groupNumber;
-                }
-                onRegistrationGroupChange();
-                document.getElementById('addMemberModal').classList.remove('hidden-view');
-            }).catch(() => {
-                hideLoader();
-                showNotification("Unable to load group plans.", "error");
+            const jsonGroupKeys = Object.keys(groupsConfigMap).sort((a, b) => Number(a) - Number(b));
+            const gSel = document.getElementById('newGroupSelect');
+            gSel.innerHTML = "";
+            jsonGroupKeys.forEach(k => {
+                gSel.innerHTML += `<option value="${k}">Group ${k}</option>`;
             });
+            if (jsonGroupKeys.length > 0) {
+                gSel.value = jsonGroupKeys[jsonGroupKeys.length - 1];
+            }
+            document.getElementById('addMemberModal').classList.remove('hidden-view');
+            onRegistrationGroupChange();
         }
 
         function onRegistrationGroupChange() {
             const grpNum = parseInt(document.getElementById('newGroupSelect').value, 10);
-            const activePlans = cachedPlansList.filter(p => Number(p.groupNumber) === grpNum && p.status === "Active");
-            const pSel = document.getElementById('newPlanSelect');
-            pSel.innerHTML = "";
+            const targetScriptUrl = groupsConfigMap[String(grpNum)] || config.scriptUrl;
+            if (!targetScriptUrl) return;
+            activeGroupScriptUrl = targetScriptUrl;
 
-            if (activePlans.length === 0) {
-                pSel.innerHTML = `<option value="">No Active Plans in Group ${grpNum}</option>`;
-                document.getElementById('newAmount').value = "";
-                return;
-            }
-            activePlans.forEach(p => {
-                pSel.innerHTML += `<option value="${p.planId}" data-amount="${p.monthlyAmount}" data-name="${p.planName}">${p.planName} (₹${Number(p.monthlyAmount).toLocaleString('en-IN')}/mo)</option>`;
+            const pSel = document.getElementById('newPlanSelect');
+            pSel.innerHTML = `<option value="">Loading plans for Group ${grpNum}...</option>`;
+            document.getElementById('newAmount').value = "";
+
+            fetchFast(`${targetScriptUrl}?action=getKittyPlans&groupNumber=${grpNum}&_ts=${Date.now()}`)
+            .then(pRes => {
+                const plansForGroup = (pRes && pRes.plans) ? pRes.plans.filter(p => p.status === "Active") : [];
+                cachedPlansList = plansForGroup;
+                pSel.innerHTML = "";
+                if (plansForGroup.length === 0) {
+                    pSel.innerHTML = `<option value="">No Active Plans in Group ${grpNum}</option>`;
+                    document.getElementById('newAmount').value = "";
+                    return;
+                }
+                plansForGroup.forEach(p => {
+                    pSel.innerHTML += `<option value="${p.planId}" data-amount="${p.monthlyAmount}" data-name="${p.planName}">${p.planName} (₹${Number(p.monthlyAmount).toLocaleString('en-IN')}/mo)</option>`;
+                });
+                onRegistrationPlanChange();
+            })
+            .catch(() => {
+                pSel.innerHTML = `<option value="">Unable to load Group ${grpNum} plans</option>`;
             });
-            onRegistrationPlanChange();
         }
 
         function onRegistrationPlanChange() {
