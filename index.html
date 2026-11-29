@@ -810,7 +810,7 @@
         }
 
         let groupsConfigMap = {};
-        let activeGroupScriptUrl = "https://script.google.com/macros/s/AKfycbyds-Y0vhWOc4S2HnQUQGaiuKRo3n_F8vL8LiVsfw0hEZpEvKjubDosJNxv-_xwotkoEQ/exec";
+        let activeGroupScriptUrl = "";
 
         const config = {
             name: "Suman Jewellers",
@@ -931,9 +931,13 @@
             globalCustomerPhone = rawPhone;
 
             loadGroupsConfigAndInit().then(() => {
-                // Query all configured group backend URLs in parallel to find customer record
-                const urls = Object.values(groupsConfigMap);
-                if (urls.length === 0) urls.push(activeGroupScriptUrl);
+                // Query all configured group backend URLs from groups-config.json in parallel
+                const urls = [...new Set(Object.values(groupsConfigMap).filter(u => u && u.startsWith("http")))];
+                if (urls.length === 0) {
+                    hideLoader();
+                    btn.disabled = false;
+                    return showNotification("Group configuration (groups-config.json) not loaded. Please check deployment.", "error");
+                }
 
                 Promise.all(urls.map(u => fetchFast(`${u}?action=checkCustomer&phone=${rawPhone}&_ts=${Date.now()}`).catch(() => null)))
                 .then(results => {
@@ -941,12 +945,13 @@
                     hideLoader();
                     btn.disabled = false;
                     if (!validRes) return showNotification("Account not located.", "error");
-                    // If found, lock activeGroupScriptUrl to the script URL that returned success
+                    // Lock activeGroupScriptUrl to the exact group backend URL that returned success
                     const matchedIdx = results.indexOf(validRes);
-                    const groupKeys = Object.keys(groupsConfigMap);
-                    if (groupKeys[matchedIdx]) {
-                        activeGroupScriptUrl = groupsConfigMap[groupKeys[matchedIdx]];
-                        globalGroupNumber = parseInt(groupKeys[matchedIdx], 10) || 23;
+                    const matchedUrl = urls[matchedIdx];
+                    if (matchedUrl) {
+                        activeGroupScriptUrl = matchedUrl;
+                        const foundKey = Object.keys(groupsConfigMap).find(k => groupsConfigMap[k] === matchedUrl);
+                        if (foundKey) globalGroupNumber = parseInt(foundKey, 10) || globalGroupNumber;
                     }
 
                     document.getElementById('phoneSection').classList.add('hidden-view');
@@ -1026,8 +1031,8 @@
         // ==========================================================================
         function fetchUserProfile(phone) {
             showLoader("Loading...");
-            const urls = Object.values(groupsConfigMap);
-            if (urls.length === 0) urls.push(activeGroupScriptUrl);
+            const urls = [...new Set(Object.values(groupsConfigMap).filter(u => u && u.startsWith("http")))];
+            if (urls.length === 0 && activeGroupScriptUrl) urls.push(activeGroupScriptUrl);
 
             Promise.all(urls.map(u => fetchFast(`${u}?action=getCustomerAccounts&phone=${encodeURIComponent(phone)}&_ts=${Date.now()}`).catch(() => null)))
             .then(results => {
@@ -1035,9 +1040,11 @@
                 let combinedAccounts = [];
                 results.forEach((res, idx) => {
                     if (res && res.success && res.accounts) {
-                        const gNumKey = Object.keys(groupsConfigMap)[idx] || "23";
+                        const backendUrl = urls[idx];
+                        const gNumKey = Object.keys(groupsConfigMap).find(k => groupsConfigMap[k] === backendUrl) || "23";
                         res.accounts.forEach(acc => {
-                            acc.scriptUrl = groupsConfigMap[gNumKey] || activeGroupScriptUrl;
+                            acc.scriptUrl = backendUrl;
+                            if (!acc.groupNumber) acc.groupNumber = parseInt(gNumKey, 10) || 23;
                             combinedAccounts.push(acc);
                         });
                     }
