@@ -1026,7 +1026,7 @@
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-4 mb-4">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span id="viewGroupBadge" class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold px-2 py-0.5 rounded uppercase">Group 23</span>
+                                <span id="viewGroupBadge" class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold px-2 py-0.5 rounded uppercase">Group 22</span>
                                 <span id="viewAccStatusBadge" class="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded uppercase">Active</span>
                                 <span id="viewWinBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">-</span>
                             </div>
@@ -1415,17 +1415,29 @@
         }
 
         function loadGroupsConfigAndInit() {
+            try {
+                const cachedCfg = localStorage.getItem("GRMS_GROUPS_CFG_CACHE");
+                if (cachedCfg) {
+                    groupsConfigMap = JSON.parse(cachedCfg) || {};
+                    const cKeys = Object.keys(groupsConfigMap).sort((a, b) => Number(a) - Number(b));
+                    const pre = sessionStorage.getItem('GRMS_ACTIVE_GROUP_FILTER');
+                    if (pre && groupsConfigMap[pre]) activeGroupScriptUrl = groupsConfigMap[pre];
+                    else if (cKeys.length > 0) activeGroupScriptUrl = groupsConfigMap[cKeys[0]];
+                }
+            } catch (e) {}
+
             return fetch(`groups-config.json?_ts=${Date.now()}`)
                 .then(r => r.json())
                 .then(cfg => {
                     groupsConfigMap = cfg || {};
-                    const keys = Object.keys(groupsConfigMap);
+                    try { localStorage.setItem("GRMS_GROUPS_CFG_CACHE", JSON.stringify(groupsConfigMap)); } catch (e) {}
+                    const keys = Object.keys(groupsConfigMap).sort((a, b) => Number(a) - Number(b));
                     const preselected = sessionStorage.getItem('GRMS_ACTIVE_GROUP_FILTER');
                     if (preselected && cfg[preselected]) {
                         activeGroupScriptUrl = cfg[preselected];
                     } else if (keys.length > 0) {
-                        const latestKey = keys[keys.length - 1];
-                        activeGroupScriptUrl = cfg[latestKey];
+                        const defaultKey = keys[0];
+                        activeGroupScriptUrl = cfg[defaultKey];
                     }
                 })
                 .catch(() => {});
@@ -1642,7 +1654,7 @@
 
                     list.forEach(m => {
                         tableHtml += `<tr>
-                            <td>Group ${m.groupNumber || 23}</td>
+                            <td>Group ${m.groupNumber || 22}</td>
                             <td style="mso-number-format:'\\@'">${m.phone}</td>
                             <td>${m.name}</td>
                             <td>${m.planName || ''}</td>
@@ -1662,7 +1674,8 @@
                     });
 
                     tableHtml += `</tbody></table>`;
-                    downloadXmlExcel(tableHtml, `GRMS_Customers_${new Date().toISOString().slice(0, 10)}.xls`);
+                    const grpTagCust = (document.getElementById("directoryGroupFilter") && document.getElementById("directoryGroupFilter").value !== "ALL") ? ("Group_" + document.getElementById("directoryGroupFilter").value) : "All_Groups";
+                    downloadXmlExcel(tableHtml, `GRMS_${grpTagCust}_Customers_${new Date().toISOString().slice(0, 10)}.xls`);
                     showNotification("Customer directory downloaded successfully.", "success");
                 })
                 .catch(() => {
@@ -1710,7 +1723,7 @@
                             txs.forEach(t => {
                                 rowCount++;
                                 tableHtml += `<tr>
-                                    <td>Group ${m.groupNumber || 23}</td>
+                                    <td>Group ${m.groupNumber || 22}</td>
                                     <td style="mso-number-format:'\\@'">${m.phone}</td>
                                     <td>${m.name}</td>
                                     <td style="mso-number-format:'\\@'">${m.acCode}</td>
@@ -1731,7 +1744,8 @@
                         if (rowCount === 0) {
                             return showNotification("No transaction records found to export.", "error");
                         }
-                        downloadXmlExcel(tableHtml, `GRMS_Complete_Payments_${new Date().toISOString().slice(0, 10)}.xls`);
+                        const grpTagPay = (document.getElementById("directoryGroupFilter") && document.getElementById("directoryGroupFilter").value !== "ALL") ? ("Group_" + document.getElementById("directoryGroupFilter").value) : "All_Groups";
+                        downloadXmlExcel(tableHtml, `GRMS_${grpTagPay}_Payments_${new Date().toISOString().slice(0, 10)}.xls`);
                         showNotification(`Complete payments exported (${rowCount} records).`, "success");
                     })
                     .catch(() => {
@@ -1995,16 +2009,17 @@
         // GROUPS & KITTY PLANS METADATA & OWNER ADMIN MANAGEMENT
         // ==========================================================================
         function loadGroupsAndPlansMetadata() {
-            Promise.all([
-                fetchFast(`${config.scriptUrl}?action=getGroups&_ts=${Date.now()}`),
-                fetchFast(`${config.scriptUrl}?action=getKittyPlans&_ts=${Date.now()}`)
-            ]).then(([gRes, pRes]) => {
-                if (gRes && gRes.success) {
-                    cachedGroupsList = gRes.groups || [];
+            fetchFast(`${config.scriptUrl}?action=getBootstrapData&_ts=${Date.now()}`)
+            .then(bRes => {
+                if (bRes && bRes.success) {
+                    cachedGroupsList = bRes.groups || [];
+                    cachedPlansList = bRes.plans || [];
                     populateGroupFilterDropdowns();
-                }
-                if (pRes && pRes.success) {
-                    cachedPlansList = pRes.plans || [];
+                    if (bRes.members && bRes.members.length > 0 && allMembersFeed.length === 0) {
+                        allMembersFeed = bRes.members;
+                        sessionStorage.setItem("GRMS_DIR_CACHE", JSON.stringify(allMembersFeed));
+                        filterLiveDirectoryTable();
+                    }
                 }
             }).catch(() => {});
         }
@@ -2567,7 +2582,7 @@
             }
 
             const filtered = allMembersFeed.filter(m => {
-                const grpMatch = (grpFilter === "ALL") || (String(m.groupNumber || 23) === String(grpFilter));
+                const grpMatch = (grpFilter === "ALL") || (String(m.groupNumber || 22) === String(grpFilter));
                 if (!grpMatch) return false;
                 const rawSt = (m.accountStatus || "Active").toString().trim();
                 if (stFilter !== "ALL") {
@@ -2582,7 +2597,7 @@
                     m.acCode.toLowerCase().includes(val) ||
                     m.customerId.toLowerCase().includes(val) ||
                     rawSt.toLowerCase().includes(val) ||
-                    ("group " + (m.groupNumber || 23)).includes(val)
+                    ("group " + (m.groupNumber || 22)).includes(val)
                 );
             });
 
@@ -2600,7 +2615,7 @@
             tbody.innerHTML = "";
             membersList.forEach(m => {
                 const canEditCust = hasModulePerm('memberProfile', 'edit');
-                const grpNum = m.groupNumber || 23;
+                const grpNum = m.groupNumber || 22;
                 const st = (m.accountStatus || "Active").toString().trim();
                 const stLow = st.toLowerCase();
                 const stBadgeClass = stLow === "deleted"
@@ -2658,7 +2673,7 @@
                     const pills = document.getElementById('kittySelectionPills');
                     pills.innerHTML = "";
                     res.results.forEach(m => {
-                        pills.innerHTML += `<button onclick='loadMemberLedger(${JSON.stringify(m)})' class="bg-white border text-slate-800 font-bold px-3 py-1.5 rounded-lg text-xs cursor-pointer active-press">Group ${m.groupNumber || 23} &mdash; A/C: ${m.acCode} (${m.name})</button>`;
+                        pills.innerHTML += `<button onclick='loadMemberLedger(${JSON.stringify(m)})' class="bg-white border text-slate-800 font-bold px-3 py-1.5 rounded-lg text-xs cursor-pointer active-press">Group ${m.groupNumber || 22} &mdash; A/C: ${m.acCode} (${m.name})</button>`;
                     });
                     document.getElementById('multiKittySelectorWrapper').classList.remove('hidden-view');
                 }
@@ -2679,7 +2694,7 @@
             selectedMemberData = member;
             showLoader("Loading...");
 
-            const grpNum = Number(member.groupNumber) || 23;
+            const grpNum = Number(member.groupNumber) || 22;
             document.getElementById('viewGroupBadge').innerText = `Group ${grpNum}`;
             document.getElementById('viewAccStatusBadge').innerText = member.accountStatus || "Active";
             document.getElementById('viewCustName').innerText = member.name;
@@ -3780,7 +3795,7 @@
                 groupedDisplay.forEach(entry => {
                     if (entry.isCombinedBatch) {
                         const allocLines = entry.items.map(sub =>
-                            `Group ${sub.groupNumber || 23} &bull; ${sub.acCode} (Inst #${sub.month}: ₹${Number(sub.amount).toLocaleString('en-IN')})`
+                            `Group ${sub.groupNumber || 22} &bull; ${sub.acCode} (Inst #${sub.month}: ₹${Number(sub.amount).toLocaleString('en-IN')})`
                         ).join('<br>');
 
                         tbody.innerHTML += `
@@ -3811,7 +3826,7 @@
                             <tr id="qRow_${entry.row}">
                                 <td class="p-3 font-bold">${entry.name}<br><span class="text-[10px] font-mono text-slate-400">+91 ${entry.phone}</span></td>
                                 <td class="p-3 font-mono font-bold">
-                                    <span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded uppercase mr-1">Group ${entry.groupNumber || 23}</span>
+                                    <span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded uppercase mr-1">Group ${entry.groupNumber || 22}</span>
                                     ${entry.acCode}
                                 </td>
                                 <td class="p-3 font-bold">Inst #${entry.month}</td>
@@ -3848,12 +3863,12 @@
                 document.getElementById('qaUtr').innerText = item.utr || "Combined Deposit";
 
                 allocBox.innerHTML = `<p class="text-[10px] font-bold uppercase text-amber-900">Individual Account Allocations:</p>` +
-                    item.items.map(sub => `<div class="flex justify-between text-[11px] font-mono"><span>Group ${sub.groupNumber || 23} &mdash; ${sub.acCode} (Inst #${sub.month})</span><strong>₹${Number(sub.amount).toLocaleString('en-IN')}</strong></div>`).join('');
+                    item.items.map(sub => `<div class="flex justify-between text-[11px] font-mono"><span>Group ${sub.groupNumber || 22} &mdash; ${sub.acCode} (Inst #${sub.month})</span><strong>₹${Number(sub.amount).toLocaleString('en-IN')}</strong></div>`).join('');
                 allocBox.classList.remove('hidden-view');
             } else {
                 document.getElementById('qaModalTitle').innerText = "Process Queue Payment";
                 document.getElementById('qaMemberName').innerText = item.name;
-                document.getElementById('qaAcCode').innerText = `Group ${item.groupNumber || 23} — ${item.acCode}`;
+                document.getElementById('qaAcCode').innerText = `Group ${item.groupNumber || 22} — ${item.acCode}`;
                 document.getElementById('qaMonth').innerText = "Installment #" + item.month;
                 document.getElementById('qaAmount').innerText = "₹" + (parseFloat(item.amount) || 0).toLocaleString('en-IN');
                 document.getElementById('qaDate').innerText = item.timestamp || "Today";
@@ -3998,7 +4013,7 @@
             }
 
             document.getElementById('eeCustName').innerText = `${selectedMemberData.name} (+91 ${selectedMemberData.phone})`;
-            document.getElementById('eeGroupAc').innerText = `Group ${selectedMemberData.groupNumber || 23} — ${selectedMemberData.acCode}`;
+            document.getElementById('eeGroupAc').innerText = `Group ${selectedMemberData.groupNumber || 22} — ${selectedMemberData.acCode}`;
             document.getElementById('eePaidCount').innerText = `${selectedMemberData.paidCount || 0} / ${config.schemeMonths} Installments`;
             document.getElementById('eeOrigGrams').innerText = `${formatGoldWeight(selectedMemberData.bookedGrams)} g (22KT)`;
             document.getElementById('eePrevGrams').innerText = `${formatGoldWeight(selectedMemberData.settledGrams)} g (22KT)`;
@@ -4602,7 +4617,7 @@
                         <tr>
                             <td class="p-3 font-bold">${d.name}<br><span class="text-[10px] font-mono text-slate-400">+91 ${d.phone}</span></td>
                             <td class="p-3 font-mono font-bold">
-                                <span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded uppercase mr-1">Group ${d.groupNumber || 23}</span>
+                                <span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded uppercase mr-1">Group ${d.groupNumber || 22}</span>
                                 ${d.acCode}
                             </td>
                             <td class="p-3 font-mono">${d.doj}</td>
