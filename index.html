@@ -294,29 +294,49 @@
 
                 <div id="mpinLoginSection" class="hidden-view bg-white rounded-2xl shadow-sm p-4 sm:p-5 border border-slate-200 mb-4 sm:mb-5 space-y-3.5">
                     <div class="text-center">
-                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Enter Security MPIN</h3>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Enter 6-Digit Security PIN</h3>
                         <p class="text-xs text-slate-500 mt-0.5">Mobile: <span id="lblMpinPhone" class="font-bold text-slate-800 font-mono"></span></p>
                     </div>
                     <div>
-                        <input type="password" id="mpinInput" placeholder="••••" maxlength="4" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-2xl font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-600">
+                        <input type="password" id="mpinInput" placeholder="••••••" maxlength="6" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-2xl font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-600">
                     </div>
                     <button onclick="verifyMpinAndProceed()" id="btnVerifyMpin" class="w-full bg-[#800020] hover:bg-[#650019] text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer active-press">
-                        Verify MPIN &amp; Open Passbook
+                        Verify PIN &amp; Open Passbook
                     </button>
                     <div class="flex justify-between items-center text-xs pt-1">
                         <button onclick="resetToPhoneStep()" class="text-slate-400 hover:text-slate-600 font-semibold cursor-pointer active-press">&larr; Change Phone</button>
-                        <button onclick="requestCurrentMpinRecovery()" class="text-amber-800 hover:underline font-bold cursor-pointer active-press">Forgot MPIN?</button>
+                        <button onclick="requestCurrentMpinRecovery()" class="text-amber-800 hover:underline font-bold cursor-pointer active-press">Forgot PIN?</button>
+                    </div>
+                </div>
+
+                <!-- Email OTP Verification & New 6-Digit PIN Setup Section -->
+                <div id="otpResetMpinSection" class="hidden-view bg-white rounded-2xl shadow-sm p-4 sm:p-5 border border-slate-200 mb-4 sm:mb-5 space-y-3.5">
+                    <div class="text-center">
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Reset PIN via Email OTP</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Confirmation OTP sent to: <span id="lblOtpSentEmail" class="font-bold text-amber-900 font-mono">-</span></p>
+                    </div>
+                    <div class="space-y-2.5">
+                        <input type="text" id="resetOtpInput" placeholder="Enter 6-Digit Email OTP" maxlength="6" class="w-full px-4 py-3 bg-amber-50/70 border border-amber-300 rounded-xl text-center font-mono text-lg font-bold tracking-widest">
+                        <input type="password" id="resetNewMpin1" placeholder="Enter New 6-Digit PIN" maxlength="6" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-lg font-bold tracking-widest">
+                        <input type="password" id="resetNewMpin2" placeholder="Confirm New 6-Digit PIN" maxlength="6" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-lg font-bold tracking-widest">
+                    </div>
+                    <button onclick="submitOtpAndNewPin()" id="btnSubmitOtpReset" class="w-full bg-[#800020] hover:bg-[#650019] text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer active-press">
+                        Verify OTP &amp; Set New PIN
+                    </button>
+                    <div class="flex justify-between items-center text-xs pt-1">
+                        <button onclick="cancelOtpResetToLogin()" class="text-slate-400 hover:text-slate-600 font-semibold cursor-pointer active-press">&larr; Back to Login</button>
+                        <button onclick="requestCurrentMpinRecovery()" class="text-amber-800 hover:underline font-bold cursor-pointer active-press">Resend OTP</button>
                     </div>
                 </div>
 
                 <div id="firstTimeMpinSection" class="hidden-view bg-white rounded-2xl shadow-sm p-4 sm:p-5 border border-slate-200 mb-4 sm:mb-5 space-y-3.5">
                     <div class="text-center">
-                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Set Security 4-Digit MPIN</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Welcome! Create a secure PIN for future logins.</p>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-900">Set Security 6-Digit PIN</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Welcome! Create a 6-digit PIN for future logins.</p>
                     </div>
                     <div class="space-y-2.5">
-                        <input type="password" id="firstMpin1" placeholder="Enter 4-Digit MPIN" maxlength="4" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-lg font-bold tracking-widest">
-                        <input type="password" id="firstMpin2" placeholder="Confirm 4-Digit MPIN" maxlength="4" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-lg font-bold tracking-widest">
+                        <input type="password" id="firstMpin1" placeholder="Enter 6-Digit PIN" maxlength="6" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-lg font-bold tracking-widest">
+                        <input type="password" id="firstMpin2" placeholder="Confirm 6-Digit PIN" maxlength="6" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-lg font-bold tracking-widest">
                     </div>
                     <button onclick="saveInitialMpin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer active-press">
                         Save &amp; Access Passbook
@@ -480,12 +500,12 @@
             <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                 <div>
                     <h3 id="mpinActionTitle" class="text-xs sm:text-sm font-black text-slate-900 uppercase">Verify Security MPIN</h3>
-                    <p id="mpinActionSubtitle" class="text-[11px] text-slate-500">Enter your 4-digit MPIN to continue</p>
+                    <p id="mpinActionSubtitle" class="text-[11px] text-slate-500">Enter your 6-digit Security PIN to continue</p>
                 </div>
                 <button onclick="closeMpinVerifyActionModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl cursor-pointer">&times;</button>
             </div>
             <div>
-                <input type="password" id="actionMpinInput" maxlength="4" placeholder="••••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-2xl font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-600">
+                <input type="password" id="actionMpinInput" maxlength="6" placeholder="••••••" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-2xl font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-600">
             </div>
             <div class="flex gap-2">
                 <button onclick="closeMpinVerifyActionModal()" class="w-1/2 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-xs font-bold cursor-pointer active-press">Cancel</button>
@@ -729,35 +749,63 @@
 
     <!-- Client Script -->
     <script>
-        // 1-YEAR AUTO-EXPIRY ENGINE (18/09/2026 TO 18/09/2027)
-        const ACTIVATION_DATE_STR = "18/09/2026";
-        const EXPIRY_DATE_STR = "18/09/2027";
-        const EXPIRY_TIMESTAMP = new Date("2027-09-18T23:59:59+05:30").getTime();
+        // DYNAMIC ANNUAL MAINTENANCE & EXPIRY ENGINE (CONTROLLED VIA ofbuzz.html)
+        function renderExpiredScreen(actStr, expStr, yrs) {
+            document.body.innerHTML = `
+                <div class="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-center text-white">
+                    <div class="w-16 h-16 rounded-full bg-rose-500/10 border-2 border-rose-500 flex items-center justify-center text-rose-500 text-3xl font-black mb-4">
+                        &times;
+                    </div>
+                    <h1 class="text-xl font-bold uppercase tracking-wider text-slate-100 mb-1">Portal License Expired</h1>
+                    <p class="text-xs text-slate-400 max-w-sm mb-4">
+                        The ${yrs || 1}-year operational license for Suman Jewellers GRMS Portal (Activated: ${actStr}) expired on ${expStr}.
+                    </p>
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-1.5 mb-6 text-slate-300 font-mono">
+                        <p><strong>License Status:</strong> <span class="text-rose-400 font-bold">EXPIRED</span></p>
+                        <p><strong>Activation Date:</strong> ${actStr}</p>
+                        <p><strong>Expiry Date:</strong> ${expStr}</p>
+                    </div>
+                    <a href="https://wa.me/917840000934?text=Hello%20Suman%20Jewellers,%20portal%20license%20renewal%20inquiry." target="_blank" class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition-all">
+                        Contact Showroom for Renewal
+                    </a>
+                    <p class="text-[10px] text-slate-600 mt-6 font-mono tracking-widest uppercase">AN OFBUZZ PRODUCT &bull; OFBUZZ TECHNOLOGY</p>
+                </div>
+            `;
+        }
 
         function verifyPortalLicense() {
-            if (Date.now() > EXPIRY_TIMESTAMP) {
-                document.body.innerHTML = `
-                    <div class="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-center text-white">
-                        <div class="w-16 h-16 rounded-full bg-rose-500/10 border-2 border-rose-500 flex items-center justify-center text-rose-500 text-3xl font-black mb-4">
-                            &times;
-                        </div>
-                        <h1 class="text-xl font-bold uppercase tracking-wider text-slate-100 mb-1">Portal License Expired</h1>
-                        <p class="text-xs text-slate-400 max-w-sm mb-4">
-                            The 1-year operational license for Suman Jewellers GRMS Portal (Activated: ${ACTIVATION_DATE_STR}) has expired on ${EXPIRY_DATE_STR}.
-                        </p>
-                        <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-1.5 mb-6 text-slate-300 font-mono">
-                            <p><strong>License Status:</strong> <span class="text-rose-400 font-bold">EXPIRED</span></p>
-                            <p><strong>Activation Date:</strong> ${ACTIVATION_DATE_STR}</p>
-                            <p><strong>Expiry Date:</strong> ${EXPIRY_DATE_STR}</p>
-                        </div>
-                        <a href="https://wa.me/917840000934?text=Hello%20Suman%20Jewellers,%20portal%20license%20renewal%20inquiry." target="_blank" class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition-all">
-                            Contact Showroom for Renewal
-                        </a>
-                        <p class="text-[10px] text-slate-600 mt-6 font-mono tracking-widest uppercase">AN OFBUZZ PRODUCT &bull; OFBUZZ TECHNOLOGY</p>
-                    </div>
-                `;
+            const defaultLic = {
+                activationDateStr: "18/09/2026",
+                expiryDateStr: "18/09/2027",
+                years: 1,
+                expiryTimestamp: new Date("2027-09-18T23:59:59+05:30").getTime()
+            };
+
+            let localLic = null;
+            try {
+                const raw = localStorage.getItem("OFBUZZ_PORTAL_LICENSE");
+                if (raw) localLic = JSON.parse(raw);
+            } catch (e) {}
+
+            const checkObj = localLic || defaultLic;
+            if (Date.now() > Number(checkObj.expiryTimestamp)) {
+                renderExpiredScreen(checkObj.activationDateStr, checkObj.expiryDateStr, checkObj.years);
                 return false;
             }
+
+            // Also check live license-config.json asynchronously so updates published via ofbuzz.html apply across all devices
+            fetch(`license-config.json?_ts=${Date.now()}`)
+                .then(r => r.json())
+                .then(remoteLic => {
+                    if (remoteLic && remoteLic.expiryTimestamp) {
+                        localStorage.setItem("OFBUZZ_PORTAL_LICENSE", JSON.stringify(remoteLic));
+                        if (Date.now() > Number(remoteLic.expiryTimestamp)) {
+                            renderExpiredScreen(remoteLic.activationDateStr, remoteLic.expiryDateStr, remoteLic.years);
+                        }
+                    }
+                })
+                .catch(() => {});
+
             return true;
         }
 
@@ -772,11 +820,16 @@
         };
 
         function loadGroupsConfigAndInit() {
-            return fetch("groups-config.json")
+            return fetch(`groups-config.json?_ts=${Date.now()}`)
                 .then(r => r.json())
                 .then(cfg => {
                     groupsConfigMap = cfg || {};
-                    if (cfg["23"]) activeGroupScriptUrl = cfg["23"];
+                    const keys = Object.keys(groupsConfigMap);
+                    if (keys.length > 0) {
+                        const latestKey = keys[keys.length - 1];
+                        activeGroupScriptUrl = groupsConfigMap[latestKey];
+                        globalGroupNumber = parseInt(latestKey, 10) || 23;
+                    }
                 })
                 .catch(() => {});
         }
@@ -915,7 +968,7 @@
 
         function verifyMpinAndProceed() {
             const mpin = document.getElementById('mpinInput').value.trim();
-            if (mpin.length !== 4) return showNotification("Enter 4-digit MPIN.", "error");
+            if (mpin.length !== 6 || !/^\d{6}$/.test(mpin)) return showNotification("Enter 6-digit Security PIN.", "error");
 
             const btn = document.getElementById('btnVerifyMpin');
             btn.disabled = true;
@@ -931,7 +984,7 @@
                     showNotification("Login successful.", "success");
                     fetchUserProfile(globalCustomerPhone);
                 } else {
-                    showNotification(res.error || "Incorrect MPIN.", "error");
+                    showNotification(res.error || "Incorrect Security PIN.", "error");
                 }
             })
             .catch(() => {
@@ -944,8 +997,8 @@
         function saveInitialMpin() {
             const p1 = document.getElementById('firstMpin1').value.trim();
             const p2 = document.getElementById('firstMpin2').value.trim();
-            if (p1.length !== 4 || !/^\d{4}$/.test(p1) || p1 !== p2) {
-                return showNotification("MPIN must be 4 numeric digits and match.", "error");
+            if (p1.length !== 6 || !/^\d{6}$/.test(p1) || p1 !== p2) {
+                return showNotification("Security PIN must be 6 numeric digits and match.", "error");
             }
 
             showLoader("Saving...");
@@ -1279,7 +1332,7 @@
         function openDetailedStatementPrompt() {
             pendingMpinAction = "detailedStatement";
             document.getElementById('mpinActionTitle').innerText = "Verify MPIN for Statement";
-            document.getElementById('mpinActionSubtitle').innerText = "Enter your 4-digit MPIN to view Detailed Statement";
+            document.getElementById('mpinActionSubtitle').innerText = "Enter your 6-digit Security PIN to view Detailed Statement";
             document.getElementById('actionMpinInput').value = "";
             document.getElementById('mpinVerifyActionModal').classList.remove('hidden-view');
         }
@@ -1291,8 +1344,8 @@
 
         function confirmActionMpin() {
             const mpin = document.getElementById('actionMpinInput').value.trim();
-            if (mpin.length !== 4 || !/^\d{4}$/.test(mpin)) {
-                return showNotification("Please enter your 4-digit MPIN.", "error");
+            if (mpin.length !== 6 || !/^\d{6}$/.test(mpin)) {
+                return showNotification("Please enter your 6-digit Security PIN.", "error");
             }
 
             const btn = document.getElementById('btnConfirmActionMpin');
@@ -1857,15 +1910,74 @@
         }
 
         function requestCurrentMpinRecovery() {
-            showLoader("Sending MPIN...");
-            fetchFast(`${config.scriptUrl}?action=requestOldMpin&phone=${globalCustomerPhone}&_ts=${Date.now()}`)
+            showLoader("Sending Confirmation OTP...");
+            fetchFast(`${config.scriptUrl}?action=sendPinOtp&phone=${globalCustomerPhone}&_ts=${Date.now()}`)
             .then(res => {
                 hideLoader();
-                if (res.success) showNotification("MPIN sent to your registered email: " + res.email, "success");
-                else showNotification(res.error || "No registered email found on file.", "error");
+                if (res && res.success) {
+                    document.getElementById('mpinLoginSection').classList.add('hidden-view');
+                    document.getElementById('lblOtpSentEmail').innerText = res.email || "Registered Email";
+                    document.getElementById('resetOtpInput').value = "";
+                    document.getElementById('resetNewMpin1').value = "";
+                    document.getElementById('resetNewMpin2').value = "";
+                    document.getElementById('otpResetMpinSection').classList.remove('hidden-view');
+                    showNotification("6-digit Confirmation OTP sent to your registered email.", "success");
+                } else {
+                    showNotification((res && res.error) ? res.error : "No registered email found on file.", "error");
+                }
             })
             .catch(() => {
                 hideLoader();
+                showNotification("Unable to complete request.", "error");
+            });
+        }
+
+        function cancelOtpResetToLogin() {
+            document.getElementById('otpResetMpinSection').classList.add('hidden-view');
+            document.getElementById('mpinLoginSection').classList.remove('hidden-view');
+        }
+
+        function submitOtpAndNewPin() {
+            const otp = document.getElementById('resetOtpInput').value.trim();
+            const p1 = document.getElementById('resetNewMpin1').value.trim();
+            const p2 = document.getElementById('resetNewMpin2').value.trim();
+
+            if (otp.length !== 6 || !/^\d{6}$/.test(otp)) {
+                return showNotification("Please enter the 6-digit Confirmation OTP from your email.", "error");
+            }
+            if (p1.length !== 6 || !/^\d{6}$/.test(p1) || p1 !== p2) {
+                return showNotification("New PIN must be 6 numeric digits and match.", "error");
+            }
+
+            const btn = document.getElementById('btnSubmitOtpReset');
+            btn.disabled = true;
+            showLoader("Verifying OTP & Updating PIN...");
+
+            fetchFast(config.scriptUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    action: "resetPinWithOtp",
+                    phone: globalCustomerPhone,
+                    otp: otp,
+                    newMpin: p1
+                })
+            })
+            .then(res => {
+                hideLoader();
+                btn.disabled = false;
+                if (res && res.success) {
+                    verifiedSessionMpin = p1;
+                    document.getElementById('otpResetMpinSection').classList.add('hidden-view');
+                    showNotification("Security PIN updated successfully.", "success");
+                    fetchUserProfile(globalCustomerPhone);
+                } else {
+                    showNotification((res && res.error) ? res.error : "Invalid or expired OTP.", "error");
+                }
+            })
+            .catch(() => {
+                hideLoader();
+                btn.disabled = false;
                 showNotification("Unable to complete request.", "error");
             });
         }
