@@ -499,15 +499,60 @@
                 .catch(e => { clearTimeout(timeoutId); throw e; });
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            const stored = sessionStorage.getItem('kmpSession_GRMS');
-            if (stored) {
-                const parsed = JSON.parse(stored);
-                if (parsed && parsed.role === "Admin") {
-                    adminSession = parsed;
-                    activateAdminWorkspace();
-                }
+        function verifyOfbuzzLicenseAddon() {
+            const defaultLic = {
+                activationDateStr: "18/09/2026",
+                expiryDateStr: "18/09/2027",
+                years: 1,
+                expiryTimestamp: new Date("2027-09-18T23:59:59+05:30").getTime()
+            };
+            let localLic = null;
+            try {
+                const raw = localStorage.getItem("OFBUZZ_PORTAL_LICENSE");
+                if (raw) localLic = JSON.parse(raw);
+            } catch (e) {}
+            const activeLic = localLic || defaultLic;
+            if (Date.now() > Number(activeLic.expiryTimestamp)) {
+                document.body.innerHTML = `<div class="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center"><h1 class="text-xl font-bold uppercase mb-2">Portal License Expired</h1><p class="text-xs text-slate-400">Validity ended on ${activeLic.expiryDateStr}. Please renew via Ofbuzz Maintenance.</p></div>`;
+                return false;
             }
+            fetch(`license-config.json?_ts=${Date.now()}`).then(r => r.json()).then(rem => {
+                if (rem && rem.expiryTimestamp) {
+                    localStorage.setItem("OFBUZZ_PORTAL_LICENSE", JSON.stringify(rem));
+                    if (Date.now() > Number(rem.expiryTimestamp)) window.location.reload();
+                }
+            }).catch(() => {});
+            return true;
+        }
+
+        let addonGroupsJsonMap = {};
+        function loadAddonGroupsConfigJson() {
+            return fetch(`groups-config.json?_ts=${Date.now()}`)
+                .then(r => r.json())
+                .then(cfg => {
+                    addonGroupsJsonMap = cfg || {};
+                    const keys = Object.keys(addonGroupsJsonMap);
+                    if (keys.length > 0) {
+                        const latestKey = keys[keys.length - 1];
+                        ADDON_CONFIG.SCRIPT_URL = addonGroupsJsonMap[latestKey];
+                        selectedGroupNumber = parseInt(latestKey, 10) || selectedGroupNumber;
+                    }
+                })
+                .catch(() => {});
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!verifyOfbuzzLicenseAddon()) return;
+            loadAddonGroupsConfigJson().then(() => {
+                const stored = sessionStorage.getItem('kmpSession_GRMS');
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (parsed && parsed.role === "Admin") {
+                        adminSession = parsed;
+                        activateAdminWorkspace();
+                    }
+                }
+            });
         });
 
         function handleAddonAdminLogin(e) {
@@ -570,7 +615,22 @@
             ]).then(([gRes, pRes]) => {
                 hideLoader();
                 allGroups = (gRes && gRes.groups) ? gRes.groups : [];
-                nextGroupNum = (gRes && gRes.nextGroupNumber) ? gRes.nextGroupNumber : 24;
+                Object.keys(addonGroupsJsonMap).forEach(k => {
+                    const gNum = parseInt(k, 10);
+                    if (!isNaN(gNum) && !allGroups.some(x => Number(x.groupNumber) === gNum)) {
+                        allGroups.push({
+                            groupId: "GRP-" + gNum,
+                            groupNumber: gNum,
+                            groupName: "Group " + gNum,
+                            status: "Active",
+                            memberCount: 0,
+                            planCount: 0
+                        });
+                    }
+                });
+                allGroups.sort((a, b) => Number(a.groupNumber) - Number(b.groupNumber));
+                const maxExisting = allGroups.reduce((mx, item) => Math.max(mx, Number(item.groupNumber) || 0), 23);
+                nextGroupNum = Math.max((gRes && gRes.nextGroupNumber) ? gRes.nextGroupNumber : 24, maxExisting + 1);
                 allPlans = (pRes && pRes.plans) ? pRes.plans : [];
 
                 document.getElementById('lblBtnNextGroup').innerText = `Group ${nextGroupNum}`;
@@ -628,6 +688,9 @@
 
         function selectGroupWorkspace(groupNum) {
             selectedGroupNumber = Number(groupNum);
+            if (addonGroupsJsonMap[String(selectedGroupNumber)]) {
+                ADDON_CONFIG.SCRIPT_URL = addonGroupsJsonMap[String(selectedGroupNumber)];
+            }
             document.getElementById('lblSelectedGroupBanner').innerText = `Group ${selectedGroupNumber}`;
             document.getElementById('lblSelectedGroupPlansTitle').innerText = `Kitty Plans — Group ${selectedGroupNumber}`;
             document.getElementById('btnOpenGroupInKmp').href = `${ADDON_CONFIG.KMP_PORTAL_URL}?group=${selectedGroupNumber}`;
