@@ -208,31 +208,42 @@
         </div>
     </div>
 
-    <!-- CREATE NEW GROUP MODAL -->
-    <div id="createGroupModal" class="hidden-view fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-10 px-3 z-50">
+    <!-- CREATE NEW GROUP MODAL (DEDICATED GOOGLE SHEET & APPS SCRIPT URL) -->
+    <div id="createGroupModal" class="hidden-view fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-8 px-3 z-50 overflow-y-auto">
         <div class="bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 max-w-md w-full animate-popup">
             <div class="flex justify-between items-center border-b pb-2 mb-3">
                 <div>
-                    <h3 class="text-sm font-black text-slate-900 uppercase">Create New Kitty Group</h3>
-                    <p class="text-[11px] text-amber-800 font-semibold">Next Sequential Number: <span id="lblNextGroupPreview" class="font-mono font-black">Group 23</span></p>
+                    <h3 class="text-sm font-black text-slate-900 uppercase">Link New Dedicated Group Sheet</h3>
+                    <p class="text-[11px] text-amber-800 font-semibold">Suggested Group: <span id="lblNextGroupPreview" class="font-mono font-black">Group 24</span></p>
                 </div>
                 <button onclick="closeCreateGroupModal()" class="text-slate-400 hover:text-black font-bold text-lg cursor-pointer">&times;</button>
             </div>
             <form onsubmit="submitNewGroup(event)" class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Group Number <span class="text-rose-600">*</span></label>
+                        <input type="number" id="newGroupNumberInput" required min="1" class="w-full px-3 py-2 border rounded-lg font-mono font-bold">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Group Title <span class="text-rose-600">*</span></label>
+                        <input type="text" id="newGroupTitleInput" required placeholder="e.g. Group 24" class="w-full px-3 py-2 border rounded-lg font-bold">
+                    </div>
+                </div>
                 <div>
-                    <label class="font-bold text-slate-700 block mb-1">Group Title</label>
-                    <input type="text" id="newGroupTitleInput" placeholder="Leave blank for automatic Group Number title" class="w-full px-3 py-2 border rounded-lg font-bold">
+                    <label class="font-bold text-slate-700 block mb-1">New Google Sheet Apps Script URL <span class="text-rose-600">*</span></label>
+                    <input type="url" id="newGroupScriptUrlInput" required placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 bg-amber-50/60 border border-amber-300 rounded-lg font-mono text-[11px]">
+                    <p class="text-[10px] text-slate-500 mt-1">Paste the Web App URL deployed from the new Google Sheet created for this group.</p>
                 </div>
                 <div>
                     <label class="font-bold text-slate-700 block mb-1">Series Notes (Optional)</label>
                     <input type="text" id="newGroupNotesInput" placeholder="e.g. Festive Season Series" class="w-full px-3 py-2 border rounded-lg">
                 </div>
                 <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600">
-                    Group numbers are assigned sequentially and never reused, even if older groups are deactivated or archived.
+                    Each group saves its members, installments, and settlements exclusively inside its own dedicated Google Sheet. Creating a group here initializes that sheet and downloads the updated <code>groups-config.json</code> file.
                 </div>
                 <div class="flex gap-2 pt-2 border-t">
                     <button type="button" onclick="closeCreateGroupModal()" class="w-1/2 bg-slate-100 py-2.5 rounded-xl font-bold cursor-pointer active-press">Cancel</button>
-                    <button type="submit" id="btnSubmitNewGroup" class="w-1/2 bg-slate-900 text-white py-2.5 rounded-xl font-bold uppercase cursor-pointer active-press">Create Group</button>
+                    <button type="submit" id="btnSubmitNewGroup" class="w-1/2 bg-slate-900 text-white py-2.5 rounded-xl font-bold uppercase cursor-pointer active-press">Create &amp; Download JSON</button>
                 </div>
             </form>
         </div>
@@ -431,7 +442,7 @@
         // CENTRAL CONFIGURATION SECTION (CONFIGURE YOUR DEPLOYED WEB APP URL HERE)
         // ==========================================================================
         const ADDON_CONFIG = {
-            SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyds-Y0vhWOc4S2HnQUQGaiuKRo3n_F8vL8LiVsfw0hEZpEvKjubDosJNxv-_xwotkoEQ/exec",
+            SCRIPT_URL: "",
             KMP_PORTAL_URL: "kmp.html",
             CUSTOMER_PORTAL_URL: "index.html"
         };
@@ -729,7 +740,9 @@
         }
 
         function openCreateGroupModal() {
+            document.getElementById('newGroupNumberInput').value = nextGroupNum;
             document.getElementById('newGroupTitleInput').value = `Group ${nextGroupNum}`;
+            document.getElementById('newGroupScriptUrlInput').value = "";
             document.getElementById('newGroupNotesInput').value = "";
             document.getElementById('createGroupModal').classList.remove('hidden-view');
         }
@@ -740,37 +753,54 @@
 
         function submitNewGroup(e) {
             e.preventDefault();
+            const gNum = parseInt(document.getElementById('newGroupNumberInput').value, 10);
+            const gTitle = document.getElementById('newGroupTitleInput').value.trim() || `Group ${gNum}`;
+            const gScriptUrl = document.getElementById('newGroupScriptUrlInput').value.trim();
+
+            if (!gNum || !gScriptUrl || !gScriptUrl.startsWith("https://script.google.com/")) {
+                return showNotification("Please enter a valid Group Number and Google Apps Script Web App URL.", "error");
+            }
+
             const btn = document.getElementById('btnSubmitNewGroup');
             btn.disabled = true;
-            showLoader("Saving...");
+            showLoader("Initializing Dedicated Group Sheet...");
 
-            fetchFast(ADDON_CONFIG.SCRIPT_URL, {
+            // 1. Initialize the new Google Sheet's tabs & group record directly on its OWN script URL
+            fetchFast(gScriptUrl, {
                 method: "POST",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify({
-                    action: "createGroup",
+                    action: "runDatabaseUpgrade",
                     adminUser: adminSession.username,
-                    adminPin: adminSession.pin,
-                    groupName: document.getElementById('newGroupTitleInput').value.trim(),
-                    notes: document.getElementById('newGroupNotesInput').value.trim()
+                    adminPin: adminSession.pin
                 })
             })
-            .then(res => {
+            .then(() => {
+                // 2. Update local groups-config.json map and trigger automatic download so user can upload to GitHub
+                addonGroupsJsonMap[String(gNum)] = gScriptUrl;
+                ADDON_CONFIG.SCRIPT_URL = gScriptUrl;
+                selectedGroupNumber = gNum;
+
+                const blob = new Blob([JSON.stringify(addonGroupsJsonMap, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "groups-config.json";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
                 hideLoader();
                 btn.disabled = false;
-                if (res && res.success) {
-                    closeCreateGroupModal();
-                    selectedGroupNumber = res.groupNumber;
-                    showNotification(`Group ${res.groupNumber} created successfully.`, "success");
-                    loadGroupsDashboard();
-                } else {
-                    showNotification(res ? res.error : "Unable to create group.", "error");
-                }
+                closeCreateGroupModal();
+                showNotification(`Group ${gNum} connected to its own sheet & updated groups-config.json downloaded.`, "success");
+                loadGroupsDashboard();
             })
             .catch(() => {
                 hideLoader();
                 btn.disabled = false;
-                showNotification("Unable to complete request.", "error");
+                showNotification("Could not connect to the new Apps Script URL. Verify deployment permissions (Anyone).", "error");
             });
         }
 
