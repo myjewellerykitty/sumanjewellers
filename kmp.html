@@ -232,20 +232,31 @@
                 </button>
             </div>
 
-            <!-- Step 2: 3 Options Selection -->
+            <!-- Step 2: Export & Cumulative Email Backup Options -->
             <div id="exportOptionsSection" class="hidden-view space-y-2.5">
-                <p class="text-xs text-slate-600 font-semibold text-center mb-1">Choose Export or Backup Action:</p>
-                <button type="button" onclick="executeExport('payments')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
-                    <span>Complete Payments Ledger</span>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+                    <label class="font-bold text-slate-700 text-[11px] block">Backup Delivery Email (Optional Override)</label>
+                    <input type="email" id="backupRecipientEmailInput" placeholder="Leave blank for default admin email" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-mono text-xs">
+                </div>
+                <button type="button" onclick="executeExport('emailBackupNow')" class="w-full bg-[#800020] hover:bg-[#650019] text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
+                    <span>Email Full Backup Now (All Active Groups)</span>
+                    <span class="font-mono text-[10px] bg-rose-950 px-2 py-0.5 rounded">EMAIL</span>
+                </button>
+                <button type="button" onclick="executeExport('enableMonthlyEmail')" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
+                    <span>Enable Auto Monthly Backup Email</span>
+                    <span class="font-mono text-[10px] bg-slate-950 px-2 py-0.5 rounded">AUTO</span>
+                </button>
+                <button type="button" onclick="executeExport('payments')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
+                    <span>Download Payments Ledger</span>
                     <span class="font-mono text-[10px] bg-slate-800 px-2 py-0.5 rounded">.XLS</span>
                 </button>
-                <button type="button" onclick="executeExport('customers')" class="w-full bg-amber-700 hover:bg-amber-600 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
-                    <span>Customer Directory Register</span>
+                <button type="button" onclick="executeExport('customers')" class="w-full bg-amber-700 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
+                    <span>Download Customer Directory</span>
                     <span class="font-mono text-[10px] bg-amber-800 px-2 py-0.5 rounded">.XLS</span>
                 </button>
-                <button type="button" onclick="executeExport('syncSheet')" class="w-full bg-[#007042] hover:bg-[#005a35] text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
-                    <span>Permanent Data Backup</span>
-                    <span class="font-mono text-[10px] bg-emerald-900 px-2 py-0.5 rounded">BACKUP</span>
+                <button type="button" onclick="executeExport('syncSheet')" class="w-full bg-[#007042] hover:bg-[#005a35] text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
+                    <span>Sync Permanent Sheet Backup</span>
+                    <span class="font-mono text-[10px] bg-emerald-900 px-2 py-0.5 rounded">SYNC</span>
                 </button>
             </div>
         </div>
@@ -315,8 +326,8 @@
                         <input type="tel" id="editCustPhone" required maxlength="10" class="w-full px-3 py-2 bg-slate-50 border rounded-lg font-mono font-bold">
                     </div>
                     <div>
-                        <label class="font-bold text-amber-800 block mb-1">Override MPIN (4 Digits)</label>
-                        <input type="password" id="editCustMpin" maxlength="4" placeholder="••••" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg font-mono font-bold text-amber-900 text-center">
+                        <label class="font-bold text-amber-800 block mb-1">Override Security PIN (6 Digits)</label>
+                        <input type="password" id="editCustMpin" maxlength="6" placeholder="••••••" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-lg font-mono font-bold text-amber-900 text-center">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
@@ -498,12 +509,44 @@
                         <input type="text" id="newCustId" required placeholder="e.g. TKN-101" class="w-full px-3 py-2 border rounded-lg font-mono">
                     </div>
                 </div>
-                <div>
-                    <label class="font-bold text-slate-700 block mb-1">Customer Photo ID Document <span class="text-rose-600">*</span></label>
-                    <input type="file" id="newPhotoIdFile" accept="image/*" required onchange="previewNewCustomerPhotoId(this)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white cursor-pointer border rounded-lg p-1.5 bg-slate-50">
-                    <div id="newPhotoIdPreviewBox" class="hidden-view mt-2 flex items-center gap-3 bg-slate-50 border border-slate-200 rounded-xl p-2">
-                        <img id="newPhotoIdPreviewImg" src="" alt="Photo ID Preview" class="w-16 h-12 object-cover rounded-lg border border-slate-300">
-                        <span class="text-[11px] font-semibold text-emerald-800">Photo ID ready for registration</span>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+                    <p class="text-[10px] font-bold uppercase text-slate-600">Optional Customer &amp; Nominee KYC Details</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Nominee Name (Optional)</label>
+                            <input type="text" id="newNomineeName" placeholder="Full nominee name" class="w-full px-2.5 py-1.5 bg-white border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Nominee ID Number (Optional)</label>
+                            <input type="text" id="newNomineeId" placeholder="e.g. Aadhaar / PAN" class="w-full px-2.5 py-1.5 bg-white border rounded-lg font-mono">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Customer Photo (Optional)</label>
+                        <input type="file" id="newCustomerPhotoFile" accept="image/*" onchange="previewOptionalEnrollmentImage(this, 'customerPhoto')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <div id="newCustomerPhotoPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
+                            <img id="newCustomerPhotoPreviewImg" src="" alt="Customer Photo" class="w-12 h-12 object-cover rounded-lg border">
+                            <span class="text-[10px] font-semibold text-emerald-800">Customer photo attached</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Customer Document Photo (Optional)</label>
+                        <input type="file" id="newPhotoIdFile" accept="image/*" onchange="previewOptionalEnrollmentImage(this, 'photoId')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <div id="newPhotoIdPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
+                            <img id="newPhotoIdPreviewImg" src="" alt="Customer Document" class="w-14 h-10 object-cover rounded-lg border">
+                            <span class="text-[10px] font-semibold text-emerald-800">Customer document attached</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Nominee Document Photo (Optional)</label>
+                        <input type="file" id="newNomineeDocFile" accept="image/*" onchange="previewOptionalEnrollmentImage(this, 'nomineeDoc')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <div id="newNomineeDocPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
+                            <img id="newNomineeDocPreviewImg" src="" alt="Nominee Document" class="w-14 h-10 object-cover rounded-lg border">
+                            <span class="text-[10px] font-semibold text-emerald-800">Nominee document attached</span>
+                        </div>
                     </div>
                 </div>
                 <div>
@@ -896,7 +939,7 @@
                 <button onclick="toggleKmpNavDrawer(false); openExportModal();" id="btnTopExportXls" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer active-press flex items-center justify-center gap-1.5">
                     <span>Export / Backup</span>
                 </button>
-                <a href="addon.html" class="block w-full text-center bg-white/5 hover:bg-white/10 border border-amber-500/40 text-amber-300 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all cursor-pointer active-press">
+                <a href="groupaddon.html" class="block w-full text-center bg-white/5 hover:bg-white/10 border border-amber-500/40 text-amber-300 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all cursor-pointer active-press">
                     Groups Hub
                 </a>
                 <a href="https://myjewellerykitty.github.io/sumanjewellerskitty/kmp" target="_blank" class="w-full bg-[#007042] hover:bg-[#005a35] border border-emerald-600 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all cursor-pointer active-press flex items-center justify-center gap-1.5">
@@ -991,8 +1034,14 @@
                             <p id="viewCustPhone" class="text-xs font-mono text-slate-400 mt-0.5">-</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <button id="btnViewMemberPhotoId" onclick="viewSelectedMemberPhotoId()" class="hidden-view bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer active-press border border-slate-600">
-                                View Photo ID
+                            <button id="btnViewMemberCustomerPhoto" onclick="viewSelectedMemberDocImage('customerPhoto')" class="hidden-view bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer active-press border border-slate-600">
+                                Customer Photo
+                            </button>
+                            <button id="btnViewMemberPhotoId" onclick="viewSelectedMemberDocImage('photoId')" class="hidden-view bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer active-press border border-slate-600">
+                                Customer ID Doc
+                            </button>
+                            <button id="btnViewMemberNomineeDoc" onclick="viewSelectedMemberDocImage('nomineeDoc')" class="hidden-view bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer active-press border border-slate-600">
+                                Nominee Doc
                             </button>
                             <button onclick="downloadMemberEnrollmentForm()" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs px-3 py-2 rounded-xl cursor-pointer active-press">
                                 Enrollment Form
@@ -1339,13 +1388,45 @@
             schemeMonths: 11
         };
 
+        function verifyOfbuzzLicenseKmp() {
+            const defaultLic = {
+                activationDateStr: "18/09/2026",
+                expiryDateStr: "18/09/2027",
+                years: 1,
+                expiryTimestamp: new Date("2027-09-18T23:59:59+05:30").getTime()
+            };
+            let localLic = null;
+            try {
+                const raw = localStorage.getItem("OFBUZZ_PORTAL_LICENSE");
+                if (raw) localLic = JSON.parse(raw);
+            } catch (e) {}
+            const activeLic = localLic || defaultLic;
+            if (Date.now() > Number(activeLic.expiryTimestamp)) {
+                document.body.innerHTML = `<div class="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center"><h1 class="text-xl font-bold uppercase mb-2">Operations Portal License Expired</h1><p class="text-xs text-slate-400">Validity ended on ${activeLic.expiryDateStr}. Please renew via Ofbuzz Maintenance.</p></div>`;
+                return false;
+            }
+            fetch(`license-config.json?_ts=${Date.now()}`).then(r => r.json()).then(rem => {
+                if (rem && rem.expiryTimestamp) {
+                    localStorage.setItem("OFBUZZ_PORTAL_LICENSE", JSON.stringify(rem));
+                    if (Date.now() > Number(rem.expiryTimestamp)) window.location.reload();
+                }
+            }).catch(() => {});
+            return true;
+        }
+
         function loadGroupsConfigAndInit() {
-            return fetch("groups-config.json")
+            return fetch(`groups-config.json?_ts=${Date.now()}`)
                 .then(r => r.json())
                 .then(cfg => {
                     groupsConfigMap = cfg || {};
-                    const selectedGrp = sessionStorage.getItem('GRMS_ACTIVE_GROUP_FILTER') || "23";
-                    if (cfg[selectedGrp]) activeGroupScriptUrl = cfg[selectedGrp];
+                    const keys = Object.keys(groupsConfigMap);
+                    const preselected = sessionStorage.getItem('GRMS_ACTIVE_GROUP_FILTER');
+                    if (preselected && cfg[preselected]) {
+                        activeGroupScriptUrl = cfg[preselected];
+                    } else if (keys.length > 0) {
+                        const latestKey = keys[keys.length - 1];
+                        activeGroupScriptUrl = cfg[latestKey];
+                    }
                 })
                 .catch(() => {});
         }
@@ -1662,6 +1743,63 @@
                     hideLoader();
                     showNotification("Unable to complete request.", "error");
                 });
+            } else if (type === 'emailBackupNow') {
+                showLoader("Sending Full Active Groups Backup to Email...");
+                const adminUser = (sessionUser && sessionUser.username) ? sessionUser.username : "Admin";
+                const adminPin = (sessionUser && sessionUser.pin) ? sessionUser.pin : "1108";
+                const recEmail = (document.getElementById('backupRecipientEmailInput') ? document.getElementById('backupRecipientEmailInput').value.trim() : "");
+
+                fetchFast(config.scriptUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "emailFullBackup",
+                        adminUser: adminUser,
+                        adminPin: adminPin,
+                        recipientEmail: recEmail,
+                        groupUrlsJson: JSON.stringify(groupsConfigMap || {})
+                    })
+                })
+                .then(res => {
+                    hideLoader();
+                    if (res && res.success) {
+                        showNotification(`Full cumulative backup sent to ${res.recipient} (${res.customersSynced} accounts, ${res.transactionsSynced} transactions).`, "success");
+                    } else {
+                        showNotification("Email backup failed: " + (res ? res.error : "Unable to send email."), "error");
+                    }
+                })
+                .catch(() => {
+                    hideLoader();
+                    showNotification("Unable to complete email backup request.", "error");
+                });
+            } else if (type === 'enableMonthlyEmail') {
+                showLoader("Activating Monthly Auto-Backup...");
+                const adminUser = (sessionUser && sessionUser.username) ? sessionUser.username : "Admin";
+                const adminPin = (sessionUser && sessionUser.pin) ? sessionUser.pin : "1108";
+                const recEmail = (document.getElementById('backupRecipientEmailInput') ? document.getElementById('backupRecipientEmailInput').value.trim() : "");
+
+                fetchFast(config.scriptUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        action: "setupMonthlyBackupTrigger",
+                        adminUser: adminUser,
+                        adminPin: adminPin,
+                        recipientEmail: recEmail
+                    })
+                })
+                .then(res => {
+                    hideLoader();
+                    if (res && res.success) {
+                        showNotification(res.message || "Monthly automated email backup enabled.", "success");
+                    } else {
+                        showNotification("Unable to enable monthly trigger: " + (res ? res.error : ""), "error");
+                    }
+                })
+                .catch(() => {
+                    hideLoader();
+                    showNotification("Unable to complete request.", "error");
+                });
             } else if (type === 'syncSheet') {
                 showLoader("Updating Permanent Backup...");
                 const adminUser = (sessionUser && sessionUser.username) ? sessionUser.username : "Admin";
@@ -1687,6 +1825,7 @@
         // SESSION & NAVIGATION INITIALIZATION
         // ==========================================================================
         window.addEventListener('DOMContentLoaded', () => {
+            if (!verifyOfbuzzLicenseKmp()) return;
             const urlParams = new URLSearchParams(window.location.search);
             const preselectedGroup = urlParams.get('group');
             if (preselectedGroup) {
@@ -1875,11 +2014,21 @@
             const stlFilter = document.getElementById('stlFilterGroup');
             const preselected = sessionStorage.getItem('GRMS_ACTIVE_GROUP_FILTER') || "ALL";
 
+            // Merge groups from backend with any group keys configured in groups-config.json
+            const mergedGroups = [...cachedGroupsList];
+            Object.keys(groupsConfigMap).forEach(k => {
+                const gNum = parseInt(k, 10);
+                if (!isNaN(gNum) && !mergedGroups.some(x => Number(x.groupNumber) === gNum)) {
+                    mergedGroups.push({ groupNumber: gNum, groupName: "Group " + gNum, status: "Active" });
+                }
+            });
+            mergedGroups.sort((a, b) => Number(a.groupNumber) - Number(b.groupNumber));
+
             [dirFilter, stlFilter].forEach(sel => {
                 if (!sel) return;
                 const currentVal = sel.value || "ALL";
                 sel.innerHTML = `<option value="ALL">All Groups</option>`;
-                cachedGroupsList.forEach(g => {
+                mergedGroups.forEach(g => {
                     sel.innerHTML += `<option value="${g.groupNumber}">Group ${g.groupNumber} (${g.status})</option>`;
                 });
                 if (sel === dirFilter && preselected !== "ALL") {
@@ -1890,7 +2039,6 @@
                 }
             });
 
-            // Switch activeGroupScriptUrl based on directoryGroupFilter
             if (dirFilter && dirFilter.value && dirFilter.value !== "ALL") {
                 const gNum = dirFilter.value;
                 if (groupsConfigMap[gNum]) activeGroupScriptUrl = groupsConfigMap[gNum];
@@ -2401,10 +2549,25 @@
                 executeWeeklyBackupCycle();
             }
 
-            fetchFast(`${config.scriptUrl}?action=getAllMembers&_ts=${Date.now()}`)
-            .then(res => {
-                if (res && res.success) {
-                    allMembersFeed = res.members || [];
+            const grpFilter = (document.getElementById('directoryGroupFilter') ? document.getElementById('directoryGroupFilter').value : "ALL");
+            const urlsToQuery = (grpFilter !== "ALL" && groupsConfigMap[grpFilter])
+                ? [groupsConfigMap[grpFilter]]
+                : [...new Set(Object.values(groupsConfigMap).length ? Object.values(groupsConfigMap) : [config.scriptUrl])];
+
+            Promise.all(urlsToQuery.map(u => fetchFast(`${u}?action=getAllMembers&_ts=${Date.now()}`).catch(() => null)))
+            .then(results => {
+                let mergedMembers = [];
+                results.forEach((res, idx) => {
+                    if (res && res.success && res.members) {
+                        const sourceUrl = urlsToQuery[idx];
+                        res.members.forEach(m => {
+                            m._scriptUrl = groupsConfigMap[String(m.groupNumber)] || sourceUrl;
+                            mergedMembers.push(m);
+                        });
+                    }
+                });
+                if (mergedMembers.length > 0 || results.some(r => r && r.success)) {
+                    allMembersFeed = mergedMembers;
                     sessionStorage.setItem("GRMS_DIR_CACHE", JSON.stringify(allMembersFeed));
                     filterLiveDirectoryTable();
                     executeWeeklyBackupCycle();
@@ -2413,10 +2576,18 @@
             .catch(() => {});
         }
 
+        let lastLoadedGroupScriptUrl = "";
         function filterLiveDirectoryTable() {
             const val = (document.getElementById('searchInput').value || "").trim().toLowerCase();
             const grpFilter = (document.getElementById('directoryGroupFilter') ? document.getElementById('directoryGroupFilter').value : "ALL");
             const stFilter = (document.getElementById('directoryStatusFilter') ? document.getElementById('directoryStatusFilter').value : "ALL");
+
+            if (grpFilter !== "ALL" && groupsConfigMap[grpFilter] && activeGroupScriptUrl !== groupsConfigMap[grpFilter]) {
+                activeGroupScriptUrl = groupsConfigMap[grpFilter];
+                sessionStorage.removeItem("GRMS_DIR_CACHE");
+                loadLiveDirectoryFeed();
+                return;
+            }
 
             const filtered = allMembersFeed.filter(m => {
                 const grpMatch = (grpFilter === "ALL") || (String(m.groupNumber || 23) === String(grpFilter));
@@ -2522,6 +2693,11 @@
         }
 
         function loadMemberLedger(member) {
+            if (member._scriptUrl) {
+                activeGroupScriptUrl = member._scriptUrl;
+            } else if (member.groupNumber && groupsConfigMap[String(member.groupNumber)]) {
+                activeGroupScriptUrl = groupsConfigMap[String(member.groupNumber)];
+            }
             document.getElementById('multiKittySelectorWrapper').classList.add('hidden-view');
             selectedMemberData = member;
             showLoader("Loading...");
@@ -2578,12 +2754,15 @@
                 const avgGoldRate = rateCount > 0 ? (rateSum / rateCount) : 0;
                 document.getElementById('viewAvgGoldRate').innerText = avgGoldRate > 0 ? (formatGoldRate(avgGoldRate) + " / 10g") : "-";
 
-                const photoBtn = document.getElementById('btnViewMemberPhotoId');
-                if (selectedMemberData.photoIdUrl) {
-                    photoBtn.classList.remove('hidden-view');
-                } else {
-                    photoBtn.classList.add('hidden-view');
-                }
+                const custPhotoBtn = document.getElementById('btnViewMemberCustomerPhoto');
+                const photoIdBtn = document.getElementById('btnViewMemberPhotoId');
+                const nomDocBtn = document.getElementById('btnViewMemberNomineeDoc');
+                if (selectedMemberData.customerPhotoUrl) custPhotoBtn.classList.remove('hidden-view');
+                else custPhotoBtn.classList.add('hidden-view');
+                if (selectedMemberData.photoIdUrl) photoIdBtn.classList.remove('hidden-view');
+                else photoIdBtn.classList.add('hidden-view');
+                if (selectedMemberData.nomineeDocUrl) nomDocBtn.classList.remove('hidden-view');
+                else nomDocBtn.classList.add('hidden-view');
 
                 const settledGrams = Number(res.settledGrams) || 0;
                 const remGrams = (res.remainingGrams !== undefined) ? Number(res.remainingGrams) : Math.max(0, totalGrams - settledGrams);
@@ -2657,13 +2836,23 @@
         // ==========================================================================
         // UPGRADED CUSTOMER REGISTRATION MODAL (MANDATORY FIELDS + GROUP + PLAN + REFERRAL)
         // ==========================================================================
-        let pendingNewCustomerPhotoBase64 = "";
+        let pendingEnrollmentImages = {
+            customerPhoto: "",
+            photoId: "",
+            nomineeDoc: ""
+        };
 
-        function previewNewCustomerPhotoId(inputEl) {
+        function previewOptionalEnrollmentImage(inputEl, kind) {
+            const boxMap = {
+                customerPhoto: ['newCustomerPhotoPreviewBox', 'newCustomerPhotoPreviewImg'],
+                photoId: ['newPhotoIdPreviewBox', 'newPhotoIdPreviewImg'],
+                nomineeDoc: ['newNomineeDocPreviewBox', 'newNomineeDocPreviewImg']
+            };
+            const [boxId, imgId] = boxMap[kind];
             const file = inputEl.files && inputEl.files[0];
             if (!file) {
-                pendingNewCustomerPhotoBase64 = "";
-                document.getElementById('newPhotoIdPreviewBox').classList.add('hidden-view');
+                pendingEnrollmentImages[kind] = "";
+                document.getElementById(boxId).classList.add('hidden-view');
                 return;
             }
             const reader = new FileReader();
@@ -2676,21 +2865,28 @@
                     canvas.width = w;
                     canvas.height = h;
                     canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    pendingNewCustomerPhotoBase64 = canvas.toDataURL('image/jpeg', 0.45);
-                    document.getElementById('newPhotoIdPreviewImg').src = pendingNewCustomerPhotoBase64;
-                    document.getElementById('newPhotoIdPreviewBox').classList.remove('hidden-view');
+                    pendingEnrollmentImages[kind] = canvas.toDataURL('image/jpeg', 0.45);
+                    document.getElementById(imgId).src = pendingEnrollmentImages[kind];
+                    document.getElementById(boxId).classList.remove('hidden-view');
                 };
                 img.src = reader.result;
             };
             reader.readAsDataURL(file);
         }
 
-        function viewSelectedMemberPhotoId() {
-            if (!selectedMemberData || !selectedMemberData.photoIdUrl) {
-                return showNotification("No Photo ID uploaded for this customer.", "error");
+        function viewSelectedMemberDocImage(kind) {
+            if (!selectedMemberData) return;
+            const urlMap = {
+                customerPhoto: [selectedMemberData.customerPhotoUrl, "Customer Photograph"],
+                photoId: [selectedMemberData.photoIdUrl, "Customer Document Photo"],
+                nomineeDoc: [selectedMemberData.nomineeDocUrl, "Nominee Document Photo"]
+            };
+            const [docUrl, titleLabel] = urlMap[kind] || ["", "Document"];
+            if (!docUrl) {
+                return showNotification(`No ${titleLabel} uploaded for this customer.`, "error");
             }
-            document.getElementById('lblPhotoIdMemberInfo').innerText = `${selectedMemberData.name} (${selectedMemberData.acCode})`;
-            document.getElementById('imgPhotoIdFull').src = selectedMemberData.photoIdUrl;
+            document.getElementById('lblPhotoIdMemberInfo').innerText = `${titleLabel} — ${selectedMemberData.name} (${selectedMemberData.acCode})`;
+            document.getElementById('imgPhotoIdFull').src = docUrl;
             document.getElementById('photoIdViewerModal').classList.remove('hidden-view');
         }
 
@@ -2706,9 +2902,15 @@
             document.getElementById('newRemarks').value = new Date().toISOString().slice(0, 10);
             document.getElementById('newEmail').value = "";
             document.getElementById('newReferralCode').value = "";
+            document.getElementById('newNomineeName').value = "";
+            document.getElementById('newNomineeId').value = "";
+            document.getElementById('newCustomerPhotoFile').value = "";
             document.getElementById('newPhotoIdFile').value = "";
+            document.getElementById('newNomineeDocFile').value = "";
+            document.getElementById('newCustomerPhotoPreviewBox').classList.add('hidden-view');
             document.getElementById('newPhotoIdPreviewBox').classList.add('hidden-view');
-            pendingNewCustomerPhotoBase64 = "";
+            document.getElementById('newNomineeDocPreviewBox').classList.add('hidden-view');
+            pendingEnrollmentImages = { customerPhoto: "", photoId: "", nomineeDoc: "" };
 
             showLoader("Loading Plans...");
             Promise.all([
@@ -2782,8 +2984,13 @@
             const doj = document.getElementById('newRemarks').value;
             const referralCode = document.getElementById('newReferralCode').value.trim().toUpperCase();
 
-            if (phone.length !== 10 || !name || !email || !groupNumber || !planId || !monthlyAmount || !acCode || !customerId || !doj || !referralCode || !pendingNewCustomerPhotoBase64) {
-                return showNotification("All registration fields including Customer Photo ID are mandatory.", "error");
+            if (phone.length !== 10 || !name || !email || !groupNumber || !planId || !monthlyAmount || !acCode || !customerId || !doj || !referralCode) {
+                return showNotification("All required registration fields are mandatory. Photos and nominee details are optional.", "error");
+            }
+
+            // Route registration to the target group's Apps Script URL if configured in groups-config.json
+            if (groupsConfigMap[String(groupNumber)]) {
+                activeGroupScriptUrl = groupsConfigMap[String(groupNumber)];
             }
 
             const btn = document.getElementById('btnSubmitMember');
@@ -2805,7 +3012,11 @@
                 kittyNumber: acCode,
                 otherDetails: doj,
                 referralCode: referralCode,
-                photoIdBase64: pendingNewCustomerPhotoBase64
+                nomineeName: document.getElementById('newNomineeName').value.trim(),
+                nomineeId: document.getElementById('newNomineeId').value.trim(),
+                customerPhotoBase64: pendingEnrollmentImages.customerPhoto,
+                photoIdBase64: pendingEnrollmentImages.photoId,
+                nomineeDocBase64: pendingEnrollmentImages.nomineeDoc
             };
 
             fetchFast(config.scriptUrl, {
@@ -3116,15 +3327,20 @@
                 doc.line(margin, y, pageW - margin, y);
                 y += 8;
 
+                // Customer & Nominee Details + IDs (Blank bordered box rendered if ID is not available)
+                const custIdVal = (snap.customerId && snap.customerId !== "-") ? String(snap.customerId).trim() : "";
+                const nomNameVal = (snap.nomineeName && snap.nomineeName !== "-") ? String(snap.nomineeName).trim() : "";
+                const nomIdVal = (snap.nomineeId && snap.nomineeId !== "-") ? String(snap.nomineeId).trim() : "";
+
                 const infoRows = [
-                    ["Customer Name", snap.name, "Group Number", `Group ${snap.groupNumber}`],
-                    ["Registered Mobile", `+91 ${snap.phone}`, "Account Code", snap.acCode],
-                    ["Customer / Token ID", snap.customerId || "-", "Kitty Plan", snap.planName],
+                    ["Customer Name", snap.name, "Group & Account", `Group ${snap.groupNumber} / ${snap.acCode}`],
+                    ["Registered Mobile", `+91 ${snap.phone}`, "Customer ID", custIdVal],
+                    ["Nominee Name", nomNameVal, "Nominee ID", nomIdVal],
                     ["Settlement Type", isFinal ? "Final Settlement" : "Partial Settlement", "Settlement Status", snap.status],
                     ["Authorized Operator", snap.operator || "Admin", "Request Reference", snap.requestId || "-"]
                 ];
 
-                doc.setFontSize(9);
+                doc.setFontSize(8.5);
                 infoRows.forEach(r => {
                     doc.setFillColor(248, 250, 252);
                     doc.rect(margin, y - 4.5, contentW, 8.5, "F");
@@ -3135,23 +3351,49 @@
                     doc.setTextColor(71, 85, 105);
                     doc.text(r[0] + ":", margin + 3, y + 1);
                     doc.setTextColor(15, 23, 42);
-                    doc.text(String(r[1]), margin + 40, y + 1);
+                    if (r[1]) {
+                        doc.text(String(r[1]), margin + 38, y + 1);
+                    } else {
+                        doc.setDrawColor(148, 163, 184);
+                        doc.rect(margin + 38, y - 3, 52, 5.5, "S");
+                    }
 
                     doc.setTextColor(71, 85, 105);
-                    doc.text(r[2] + ":", margin + 96, y + 1);
+                    doc.text(r[2] + ":", margin + 94, y + 1);
                     doc.setTextColor(15, 23, 42);
-                    doc.text(String(r[3]), margin + 132, y + 1);
+                    if (r[3]) {
+                        doc.text(String(r[3]), margin + 130, y + 1);
+                    } else {
+                        doc.setDrawColor(148, 163, 184);
+                        doc.rect(margin + 130, y - 3, 44, 5.5, "S");
+                    }
                     y += 8.5;
                 });
 
-                y += 10;
+                // Detailed Gold & Financial Summary (with Average 22KT Gold Rate & Total Booked Amount)
+                y += 7;
                 doc.setFont("helvetica", "bold");
-                doc.setFontSize(10.5);
+                doc.setFontSize(10);
                 doc.setTextColor(128, 0, 32);
-                doc.text("22KT GOLD ENTITLEMENT & SETTLEMENT SUMMARY", margin, y);
-                y += 6;
+                doc.text("DETAILED 22KT GOLD BOOKING & SETTLEMENT SUMMARY", margin, y);
+                y += 5;
+
+                const breakdownList = Array.isArray(snap.installmentBreakdown) ? snap.installmentBreakdown : [];
+                let totalBookedAmt = Number(snap.totalBookedAmount) || 0;
+                let avgRateVal = Number(snap.averageGoldRate) || 0;
+                if (totalBookedAmt <= 0 && breakdownList.length > 0) {
+                    totalBookedAmt = breakdownList.reduce((acc, it) => acc + (Number(it.amount) || 0), 0);
+                }
+                if (avgRateVal <= 0 && breakdownList.length > 0) {
+                    const validRates = breakdownList.filter(it => Number(it.rate) > 0);
+                    if (validRates.length > 0) {
+                        avgRateVal = Math.round(validRates.reduce((acc, it) => acc + Number(it.rate), 0) / validRates.length);
+                    }
+                }
 
                 const goldSummary = [
+                    ["Total Booked Principal Amount (INR)", totalBookedAmt > 0 ? `Rs. ${totalBookedAmt.toLocaleString('en-IN')}/-` : "-"],
+                    ["Average Gold Rate Applied (22KT / 10g)", avgRateVal > 0 ? `Rs. ${avgRateVal.toLocaleString('en-IN')}/-` : "-"],
                     ["Original Booked Gold Weight (22KT)", `${formatGoldWeight(snap.originalBookedGrams)} g (22KT)`],
                     ["Previously Settled Gold Weight (22KT)", `${formatGoldWeight(snap.previouslySettledGrams)} g (22KT)`],
                     ["Current Settled Gold Weight (22KT)", `${formatGoldWeight(snap.currentSettledGrams)} g (22KT)`],
@@ -3161,17 +3403,55 @@
                 goldSummary.forEach((gRow, idx) => {
                     const isLast = idx === goldSummary.length - 1;
                     doc.setFillColor(isLast ? 254 : 255, isLast ? 243 : 255, isLast ? 199 : 255);
-                    doc.rect(margin, y - 5, contentW, 10, "F");
+                    doc.rect(margin, y - 4.5, contentW, 8.5, "F");
                     doc.setDrawColor(180, 83, 9);
-                    doc.rect(margin, y - 5, contentW, 10, "S");
+                    doc.rect(margin, y - 4.5, contentW, 8.5, "S");
 
+                    doc.setFont("helvetica", "bold");
+                    doc.setFontSize(8.8);
+                    doc.setTextColor(15, 23, 42);
+                    doc.text(gRow[0], margin + 4, y + 1);
+                    doc.text(gRow[1], pageW - margin - 4, y + 1, { align: "right" });
+                    y += 8.5;
+                });
+
+                // Installment-by-Installment Gold Booking Breakdown Table
+                if (breakdownList.length > 0) {
+                    y += 6;
+                    if (y > 235) { doc.addPage(); y = 18; }
                     doc.setFont("helvetica", "bold");
                     doc.setFontSize(9.5);
                     doc.setTextColor(15, 23, 42);
-                    doc.text(gRow[0], margin + 4, y + 1.5);
-                    doc.text(gRow[1], pageW - margin - 4, y + 1.5, { align: "right" });
-                    y += 10;
-                });
+                    doc.text("INSTALLMENT-WISE GOLD BOOKING STATEMENT", margin, y);
+                    y += 4.5;
+
+                    // Table Header
+                    doc.setFillColor(241, 245, 249);
+                    doc.rect(margin, y - 4, contentW, 7, "F");
+                    doc.setDrawColor(203, 213, 225);
+                    doc.rect(margin, y - 4, contentW, 7, "S");
+                    doc.setFontSize(7.8);
+                    doc.setTextColor(51, 65, 85);
+                    doc.text("Inst.", margin + 2, y + 0.8);
+                    doc.text("Payment Date", margin + 18, y + 0.8);
+                    doc.text("Amount Paid", margin + 62, y + 0.8);
+                    doc.text("22KT Rate (10g)", margin + 98, y + 0.8);
+                    doc.text("Booked Gold (22KT)", pageW - margin - 2, y + 0.8, { align: "right" });
+                    y += 7;
+
+                    doc.setFont("helvetica", "normal");
+                    doc.setTextColor(15, 23, 42);
+                    breakdownList.forEach(item => {
+                        if (y > 272) { doc.addPage(); y = 18; }
+                        doc.rect(margin, y - 4, contentW, 6.5, "S");
+                        doc.text(`#${item.month}`, margin + 2, y + 0.6);
+                        doc.text(String(item.date || "-"), margin + 18, y + 0.6);
+                        doc.text(`Rs. ${Number(item.amount || 0).toLocaleString('en-IN')}`, margin + 62, y + 0.6);
+                        doc.text(Number(item.rate) > 0 ? `Rs. ${Number(item.rate).toLocaleString('en-IN')}` : "-", margin + 98, y + 0.6);
+                        doc.text(`${formatGoldWeight(item.bookedGrams)} g`, pageW - margin - 2, y + 0.6, { align: "right" });
+                        y += 6.5;
+                    });
+                }
 
                 if (snap.remarks) {
                     y += 6;
