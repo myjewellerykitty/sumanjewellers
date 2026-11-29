@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofbuzz License &amp; Annual Maintenance Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FAF8F5;
+            color: #1E293B;
+        }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .hidden-view { display: none !important; }
+        .active-press { transition: transform 0.1s ease; }
+        .active-press:active { transform: scale(0.97); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-sm px-4 pointer-events-none space-y-2"></div>
+
+    <header class="bg-slate-950 text-white border-b border-amber-500/30 py-4 px-5">
+        <div class="max-w-3xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="https://i.pinimg.com/736x/bd/d0/5c/bdd05c94afb66b5a72f5e17a7a879ab3.jpg" alt="Ofbuzz Logo" class="w-9 h-9 rounded-full object-cover border border-amber-400">
+                <div>
+                    <h1 class="text-sm font-extrabold uppercase tracking-wider text-white">Ofbuzz Technology</h1>
+                    <p class="text-[11px] text-amber-400 font-semibold">Annual Maintenance &amp; Portal Validity Manager</p>
+                </div>
+            </div>
+            <span id="headerStatusBadge" class="text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Active License</span>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto w-full p-4 sm:p-6 space-y-5 flex-1">
+
+        <!-- Master Passcode Lock -->
+        <section id="ofbuzzLockSection" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm max-w-md mx-auto mt-6 space-y-4">
+            <div class="text-center">
+                <h2 class="text-base font-extrabold text-slate-900 uppercase">Developer Maintenance Access</h2>
+                <p class="text-xs text-slate-500 mt-1">Enter Ofbuzz master PIN to configure portal start date and validity duration.</p>
+            </div>
+            <div>
+                <label class="text-[11px] font-bold text-slate-700 uppercase block mb-1">Master Security PIN <span class="text-rose-600">*</span></label>
+                <input type="password" id="ofbuzzMasterPin" maxlength="8" placeholder="Enter Master PIN" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center font-mono text-lg font-bold tracking-widest">
+            </div>
+            <button type="button" onclick="unlockOfbuzzConsole()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-xs uppercase tracking-wider cursor-pointer active-press">
+                Unlock License Manager
+            </button>
+        </section>
+
+        <!-- Main License Control Console -->
+        <section id="ofbuzzControlSection" class="hidden-view space-y-5">
+
+            <!-- Current Live License Summary Card -->
+            <div class="bg-slate-900 text-white rounded-2xl p-5 border border-amber-500/30 shadow-md space-y-3">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">Suman Jewellers GRMS Suite</p>
+                        <h2 class="text-base font-extrabold uppercase mt-0.5">Current Validity Status</h2>
+                    </div>
+                    <span id="liveLicenseBadge" class="text-xs font-bold px-3 py-1 rounded-lg bg-emerald-600 text-white uppercase">ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-800/70 p-3 rounded-xl">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Start Date</span>
+                        <strong id="lblCurrentStart" class="font-mono text-sm text-white">18/09/2026</strong>
+                    </div>
+                    <div class="bg-slate-800/70 p-3 rounded-xl">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Validity Period</span>
+                        <strong id="lblCurrentYears" class="font-mono text-sm text-amber-300">1 Year</strong>
+                    </div>
+                    <div class="bg-slate-800/70 p-3 rounded-xl">
+                        <span class="text-[10px] text-slate-400 uppercase font-bold block">Expiry Date</span>
+                        <strong id="lblCurrentExpiry" class="font-mono text-sm text-emerald-300">18/09/2027</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Set New Start Date & Click Years -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                    <h3 class="text-sm font-extrabold text-slate-900 uppercase">Configure Annual Maintenance Validity</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Select the activation date and click the number of years for which the portals will remain active.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">Activation Start Date <span class="text-rose-600">*</span></label>
+                        <input type="date" id="licenseStartDateInput" onchange="recalculateLicensePreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">Or Enter Custom Years <span class="text-rose-600">*</span></label>
+                        <input type="number" id="customYearsInput" min="1" max="25" value="1" oninput="selectLicenseYears(this.value)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono text-sm font-bold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-bold text-slate-700 block mb-2">Click Duration (Years):</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <button type="button" onclick="selectLicenseYears(1)" class="year-btn bg-slate-900 text-white font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer active-press" data-yr="1">1 Year</button>
+                        <button type="button" onclick="selectLicenseYears(2)" class="year-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer active-press" data-yr="2">2 Years</button>
+                        <button type="button" onclick="selectLicenseYears(3)" class="year-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer active-press" data-yr="3">3 Years</button>
+                        <button type="button" onclick="selectLicenseYears(5)" class="year-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer active-press" data-yr="5">5 Years</button>
+                        <button type="button" onclick="selectLicenseYears(10)" class="year-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer active-press" data-yr="10">10 Years</button>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-amber-800 block">Calculated Expiry Date</span>
+                        <strong id="previewExpiryText" class="font-mono text-base font-extrabold text-amber-950">-</strong>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[10px] font-bold uppercase text-amber-800 block">Selected Duration</span>
+                        <strong id="previewDurationText" class="font-mono text-sm font-bold text-slate-900">1 Year</strong>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t">
+                    <button type="button" onclick="applyLicenseLocallyAndDownloadJson()" class="w-full bg-[#800020] hover:bg-[#650019] text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider cursor-pointer active-press">
+                        Activate &amp; Download license-config.json
+                    </button>
+                    <button type="button" onclick="syncLicenseToAllBackends()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider cursor-pointer active-press">
+                        Sync Validity to Live Sheets
+                    </button>
+                </div>
+
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    <strong>How it works:</strong> Clicking <em>Activate &amp; Download license-config.json</em> immediately updates this browser and downloads <code>license-config.json</code>. Upload <code>license-config.json</code> into your GitHub repository folder alongside <code>index.html</code>, <code>kmp.html</code>, and <code>groupaddon.html</code> so all customer and staff devices enforce the exact expiry date automatically.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-[11px] text-slate-500">
+        Ofbuzz Technology &bull; Enterprise License &amp; Maintenance Control
+    </footer>
+
+    <script>
+        const OFBUZZ_MASTER_PIN = "1108";
+        let selectedYears = 1;
+
+        function notify(msg, isErr = false) {
+            const box = document.getElementById('toastBox');
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs font-bold ${isErr ? 'bg-rose-950 text-rose-100 border-rose-700' : 'bg-slate-900 text-white border-slate-700'}`;
+            el.innerText = msg;
+            box.appendChild(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+
+        function formatDateDDMMYYYY(dateObj) {
+            const d = ("0" + dateObj.getDate()).slice(-2);
+            const m = ("0" + (dateObj.getMonth() + 1)).slice(-2);
+            const y = dateObj.getFullYear();
+            return `${d}/${m}/${y}`;
+        }
+
+        function computeExpiryFromStart(startIso, years) {
+            const parts = startIso.split("-");
+            const dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 23, 59, 59);
+            dt.setFullYear(dt.getFullYear() + Number(years));
+            return dt;
+        }
+
+        function unlockOfbuzzConsole() {
+            const pin = document.getElementById('ofbuzzMasterPin').value.trim();
+            if (pin !== OFBUZZ_MASTER_PIN) {
+                return notify("Incorrect master PIN.", true);
+            }
+            document.getElementById('ofbuzzLockSection').classList.add('hidden-view');
+            document.getElementById('ofbuzzControlSection').classList.remove('hidden-view');
+            loadCurrentLicenseState();
+        }
+
+        function loadCurrentLicenseState() {
+            fetch(`license-config.json?_ts=${Date.now()}`)
+                .then(r => r.json())
+                .catch(() => null)
+                .then(remoteCfg => {
+                    const localRaw = localStorage.getItem("OFBUZZ_PORTAL_LICENSE");
+                    const localCfg = localRaw ? JSON.parse(localRaw) : null;
+                    const activeCfg = remoteCfg || localCfg || {
+                        startDateIso: "2026-09-18",
+                        years: 1,
+                        expiryTimestamp: new Date("2027-09-18T23:59:59+05:30").getTime()
+                    };
+
+                    document.getElementById('licenseStartDateInput').value = activeCfg.startDateIso || "2026-09-18";
+                    selectLicenseYears(activeCfg.years || 1);
+                    updateLiveSummaryDisplay(activeCfg);
+                });
+        }
+
+        function updateLiveSummaryDisplay(cfg) {
+            const startParts = (cfg.startDateIso || "2026-09-18").split("-");
+            const startDt = new Date(parseInt(startParts[0], 10), parseInt(startParts[1], 10) - 1, parseInt(startParts[2], 10));
+            const expDt = new Date(cfg.expiryTimestamp);
+            const isExpired = Date.now() > cfg.expiryTimestamp;
+
+            document.getElementById('lblCurrentStart').innerText = formatDateDDMMYYYY(startDt);
+            document.getElementById('lblCurrentYears').innerText = `${cfg.years} ${Number(cfg.years) === 1 ? 'Year' : 'Years'}`;
+            document.getElementById('lblCurrentExpiry').innerText = formatDateDDMMYYYY(expDt);
+
+            const badge = document.getElementById('liveLicenseBadge');
+            const hBadge = document.getElementById('headerStatusBadge');
+            if (isExpired) {
+                badge.innerText = "EXPIRED";
+                badge.className = "text-xs font-bold px-3 py-1 rounded-lg bg-rose-600 text-white uppercase";
+                hBadge.innerText = "Expired";
+                hBadge.className = "text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40";
+            } else {
+                badge.innerText = "ACTIVE";
+                badge.className = "text-xs font-bold px-3 py-1 rounded-lg bg-emerald-600 text-white uppercase";
+                hBadge.innerText = "Active License";
+                hBadge.className = "text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+            }
+        }
+
+        function selectLicenseYears(yrs) {
+            const n = Math.max(1, parseInt(yrs, 10) || 1);
+            selectedYears = n;
+            document.getElementById('customYearsInput').value = n;
+
+            document.querySelectorAll('.year-btn').forEach(btn => {
+                if (parseInt(btn.getAttribute('data-yr'), 10) === n) {
+                    btn.className = "year-btn bg-slate-900 text-white font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer active-press";
+                } else {
+                    btn.className = "year-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs cursor-pointer active-press";
+                }
+            });
+            recalculateLicensePreview();
+        }
+
+        function recalculateLicensePreview() {
+            const startIso = document.getElementById('licenseStartDateInput').value;
+            if (!startIso) return;
+            const expDt = computeExpiryFromStart(startIso, selectedYears);
+            document.getElementById('previewExpiryText').innerText = formatDateDDMMYYYY(expDt);
+            document.getElementById('previewDurationText').innerText = `${selectedYears} ${selectedYears === 1 ? 'Year' : 'Years'}`;
+        }
+
+        function buildLicenseObject() {
+            const startIso = document.getElementById('licenseStartDateInput').value;
+            if (!startIso) {
+                notify("Please select a start date.", true);
+                return null;
+            }
+            const startParts = startIso.split("-");
+            const startDt = new Date(parseInt(startParts[0], 10), parseInt(startParts[1], 10) - 1, parseInt(startParts[2], 10));
+            const expDt = computeExpiryFromStart(startIso, selectedYears);
+
+            return {
+                product: "Suman Jewellers GRMS Suite",
+                provider: "Ofbuzz Technology",
+                startDateIso: startIso,
+                activationDateStr: formatDateDDMMYYYY(startDt),
+                years: selectedYears,
+                expiryDateStr: formatDateDDMMYYYY(expDt),
+                expiryTimestamp: expDt.getTime(),
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        function applyLicenseLocallyAndDownloadJson() {
+            const cfg = buildLicenseObject();
+            if (!cfg) return;
+
+            localStorage.setItem("OFBUZZ_PORTAL_LICENSE", JSON.stringify(cfg));
+            updateLiveSummaryDisplay(cfg);
+
+            const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "license-config.json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            notify(`License updated until ${cfg.expiryDateStr} and license-config.json downloaded.`);
+        }
+
+        function syncLicenseToAllBackends() {
+            const cfg = buildLicenseObject();
+            if (!cfg) return;
+            localStorage.setItem("OFBUZZ_PORTAL_LICENSE", JSON.stringify(cfg));
+            updateLiveSummaryDisplay(cfg);
+
+            fetch(`groups-config.json?_ts=${Date.now()}`)
+                .then(r => r.json())
+                .then(gMap => {
+                    const urls = [...new Set(Object.values(gMap || {}))];
+                    if (urls.length === 0) return notify("No backend URLs found in groups-config.json.", true);
+                    return Promise.all(urls.map(u =>
+                        fetch(u, {
+                            method: "POST",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify({
+                                action: "saveLicenseConfig",
+                                masterPin: OFBUZZ_MASTER_PIN,
+                                license: cfg
+                            })
+                        }).then(r => r.json()).catch(() => null)
+                    ));
+                })
+                .then(() => notify(`Validity synced across all group backends until ${cfg.expiryDateStr}.`))
+                .catch(() => notify("Saved locally. Download license-config.json for GitHub.", false));
+        }
+    </script>
+</body>
+</html>
