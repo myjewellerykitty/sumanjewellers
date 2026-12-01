@@ -247,12 +247,14 @@
     <div id="cursorDot" class="cursor-dot"></div>
     <div id="cursorRing" class="cursor-ring"></div>
 
-    <div id="loadingOverlay" class="hidden-view fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-4 sm:pt-6 px-3 z-[80]">
-        <div class="bg-white rounded-2xl py-3 px-5 shadow-2xl border border-amber-300 flex items-center gap-3.5 max-w-sm w-full animate-bounce-short">
-            <div class="w-7 h-7 border-3 border-amber-200 border-t-amber-800 rounded-full animate-spin-slow shrink-0"></div>
-            <div>
-                <p id="loadingMessage" class="text-xs font-bold text-slate-900 uppercase tracking-wider">Loading...</p>
-                <p class="text-[10px] text-slate-500 font-medium">Please wait while records update</p>
+    <div id="loadingOverlay" class="hidden-view fixed top-0 left-0 right-0 z-[90] pointer-events-none">
+        <div class="h-1 w-full bg-amber-500/20 overflow-hidden">
+            <div class="h-full w-1/3 bg-gradient-to-r from-amber-500 via-[#800020] to-amber-400 animate-[pulse_1s_ease-in-out_infinite]"></div>
+        </div>
+        <div class="flex justify-center pt-3 px-3">
+            <div class="bg-slate-950/90 backdrop-blur-md text-white rounded-full py-1.5 px-4 shadow-xl border border-amber-500/30 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <p id="loadingMessage" class="text-[11px] font-semibold tracking-wide text-slate-100">Loading...</p>
             </div>
         </div>
     </div>
@@ -378,7 +380,7 @@
                                 <div class="flex items-center gap-1.5">
                                     <span id="grpStatusBadge" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[9px] sm:text-[10px] uppercase font-bold px-2 py-0.5 rounded flex items-center gap-1.5">
                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                        <span id="lblActiveGroupBadge">GRMS Active | Group 22</span>
+                                        <span id="lblActiveGroupBadge">GRMS Active | Group 23</span>
                                     </span>
                                 </div>
                                 <div class="flex items-center gap-1.5">
@@ -820,29 +822,15 @@
         };
 
         function loadGroupsConfigAndInit() {
-            try {
-                const cachedCfg = localStorage.getItem("GRMS_GROUPS_CFG_CACHE");
-                if (cachedCfg) {
-                    groupsConfigMap = JSON.parse(cachedCfg) || {};
-                    const cKeys = Object.keys(groupsConfigMap).sort((a, b) => Number(a) - Number(b));
-                    if (cKeys.length > 0) {
-                        const firstKey = cKeys[0];
-                        activeGroupScriptUrl = groupsConfigMap[firstKey];
-                        globalGroupNumber = parseInt(firstKey, 10) || 22;
-                    }
-                }
-            } catch (e) {}
-
             return fetch(`groups-config.json?_ts=${Date.now()}`)
                 .then(r => r.json())
                 .then(cfg => {
                     groupsConfigMap = cfg || {};
-                    try { localStorage.setItem("GRMS_GROUPS_CFG_CACHE", JSON.stringify(groupsConfigMap)); } catch (e) {}
-                    const keys = Object.keys(groupsConfigMap).sort((a, b) => Number(a) - Number(b));
+                    const keys = Object.keys(groupsConfigMap);
                     if (keys.length > 0) {
-                        const activeKey = keys[0];
-                        activeGroupScriptUrl = groupsConfigMap[activeKey];
-                        globalGroupNumber = parseInt(activeKey, 10) || 22;
+                        const latestKey = keys[keys.length - 1];
+                        activeGroupScriptUrl = groupsConfigMap[latestKey];
+                        globalGroupNumber = parseInt(latestKey, 10) || 23;
                     }
                 })
                 .catch(() => {});
@@ -851,7 +839,7 @@
         let currentSelectedMonth = null;
         let globalCustomerPhone = null;
         let globalAcCode = null;
-        let globalGroupNumber = 22;
+        let globalGroupNumber = 23;
         let globalMonthlyAmount = 0;
         let globalWinCount = 0;
         let activeAccountsList = [];
@@ -862,6 +850,26 @@
         let isSubmitting = false;
 
         document.getElementById('lblUpiVpa').innerText = config.upiVpa;
+
+        function formatDisplayDateTime(val) {
+            if (!val) return "-";
+            const str = String(val).trim();
+            if (!str || str === "-") return "-";
+            if (/^\d{2}\/\d{2}\/\d{4}/.test(str)) return str;
+            const d = new Date(str);
+            if (!isNaN(d.getTime())) {
+                return d.toLocaleString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }).replace(',', '');
+            }
+            return str;
+        }
 
         function formatGoldRate(val) {
             const num = parseFloat(val);
@@ -1055,10 +1063,10 @@
                 results.forEach((res, idx) => {
                     if (res && res.success && res.accounts) {
                         const backendUrl = urls[idx];
-                        const gNumKey = Object.keys(groupsConfigMap).find(k => groupsConfigMap[k] === backendUrl) || "22";
+                        const gNumKey = Object.keys(groupsConfigMap).find(k => groupsConfigMap[k] === backendUrl) || "23";
                         res.accounts.forEach(acc => {
                             acc.scriptUrl = backendUrl;
-                            if (!acc.groupNumber) acc.groupNumber = parseInt(gNumKey, 10) || 22;
+                            if (!acc.groupNumber) acc.groupNumber = parseInt(gNumKey, 10) || 23;
                             combinedAccounts.push(acc);
                         });
                     }
@@ -1077,7 +1085,7 @@
                     document.getElementById('multiAccountPayBar').classList.add('hidden-view');
                 }
 
-                const groups = [...new Set(activeAccountsList.map(a => Number(a.groupNumber) || 22))].sort((a, b) => a - b);
+                const groups = [...new Set(activeAccountsList.map(a => Number(a.groupNumber) || 23))].sort((a, b) => a - b);
 
                 // Scenario A: One Group, One Kitty Account -> Open directly
                 if (groups.length === 1 && activeAccountsList.length === 1) {
@@ -1103,7 +1111,7 @@
 
         function showGroupSelectorView() {
             document.getElementById('multiKittyWrapper').classList.add('hidden-view');
-            const groups = [...new Set(activeAccountsList.map(a => Number(a.groupNumber) || 22))].sort((a, b) => a - b);
+            const groups = [...new Set(activeAccountsList.map(a => Number(a.groupNumber) || 23))].sort((a, b) => a - b);
             const listEl = document.getElementById('groupSelectionList');
             listEl.innerHTML = "";
 
@@ -1164,7 +1172,7 @@
             const accObj = activeAccountsList.find(a => a.acCode === acCode);
             if (accObj && accObj.scriptUrl) {
                 activeGroupScriptUrl = accObj.scriptUrl;
-                globalGroupNumber = Number(accObj.groupNumber) || 22;
+                globalGroupNumber = Number(accObj.groupNumber) || 23;
             }
             document.getElementById('multiKittyWrapper').classList.add('hidden-view');
             document.getElementById('groupSelectionWrapper').classList.add('hidden-view');
@@ -1239,7 +1247,7 @@
                 activePassbookPayload = data;
                 globalCustomerPhone = data.profile.phone;
                 globalAcCode = data.profile.acCode;
-                globalGroupNumber = Number(data.profile.groupNumber) || 22;
+                globalGroupNumber = Number(data.profile.groupNumber) || 23;
                 globalMonthlyAmount = Number(data.profile.monthlyAmount) || 0;
                 globalWinCount = Number(data.profile.winCount) || 0;
 
@@ -1482,7 +1490,7 @@
                         <tr class="border-b border-slate-100">
                             <td class="p-2 font-mono font-bold">#${t.month}</td>
                             <td class="p-2 font-mono">₹${Number(t.amount).toLocaleString('en-IN')}</td>
-                            <td class="p-2 font-mono text-[10px]">${t.date || '-'}</td>
+                            <td class="p-2 font-mono text-[10px]">${formatDisplayDateTime(t.date)}</td>
                             <td class="p-2 font-mono text-[10px]">${t.utr || '-'}</td>
                             <td class="p-2 font-bold">${t.status}</td>
                             <td class="p-2 font-mono">${formatGoldRate(t.rate)}</td>
@@ -1830,7 +1838,7 @@
                     combinedTotal += amt;
                     allocations.push({
                         acCode: cb.getAttribute('data-ac'),
-                        groupNumber: parseInt(cb.getAttribute('data-group'), 10) || 22,
+                        groupNumber: parseInt(cb.getAttribute('data-group'), 10) || 23,
                         month: parseInt(cb.getAttribute('data-month'), 10) || 1,
                         amount: amt
                     });
@@ -2011,7 +2019,6 @@
             document.getElementById('termsModal').classList.add('hidden-view');
         }
 
-        loadGroupsConfigAndInit();
         document.addEventListener('DOMContentLoaded', () => {
             if (!verifyPortalLicense()) return;
 
