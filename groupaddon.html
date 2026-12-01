@@ -188,11 +188,16 @@
     <!-- FLOATING IN-PAGE NOTIFICATION CONTAINER -->
     <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[99999] flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
 
-    <!-- TOP LOADING INDICATOR -->
-    <div id="addonLoader" class="hidden-view fixed top-3 right-3 z-[80]">
-        <div class="bg-slate-900 text-white rounded-xl py-2 px-4 shadow-2xl border border-slate-700 flex items-center gap-2.5 animate-popup">
-            <div class="w-4 h-4 border-2 border-slate-400 border-t-amber-400 rounded-full animate-spin shrink-0"></div>
-            <p id="addonLoaderMsg" class="text-xs font-bold uppercase tracking-wider text-slate-200">Loading...</p>
+    <!-- SLEEK TOP PROGRESS BAR & STATUS PILL -->
+    <div id="addonLoader" class="hidden-view fixed top-0 left-0 right-0 z-[90] pointer-events-none">
+        <div class="h-1 w-full bg-amber-500/20 overflow-hidden">
+            <div class="h-full w-1/3 bg-gradient-to-r from-amber-500 via-[#800020] to-amber-400 animate-[pulse_1s_ease-in-out_infinite]"></div>
+        </div>
+        <div class="flex justify-end px-4 pt-2.5">
+            <div class="bg-slate-950/90 backdrop-blur-md text-white rounded-full py-1.5 px-3.5 shadow-lg border border-amber-500/30 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <p id="addonLoaderMsg" class="text-[11px] font-semibold tracking-wide text-slate-100">Syncing...</p>
+            </div>
         </div>
     </div>
 
@@ -214,7 +219,7 @@
             <div class="flex justify-between items-center border-b pb-2 mb-3">
                 <div>
                     <h3 class="text-sm font-black text-slate-900 uppercase">Link New Dedicated Group Sheet</h3>
-                    <p class="text-[11px] text-amber-800 font-semibold">Suggested Group: <span id="lblNextGroupPreview" class="font-mono font-black">Group 23</span></p>
+                    <p class="text-[11px] text-amber-800 font-semibold">Suggested Group: <span id="lblNextGroupPreview" class="font-mono font-black">Group 24</span></p>
                 </div>
                 <button onclick="closeCreateGroupModal()" class="text-slate-400 hover:text-black font-bold text-lg cursor-pointer">&times;</button>
             </div>
@@ -226,7 +231,7 @@
                     </div>
                     <div>
                         <label class="font-bold text-slate-700 block mb-1">Group Title <span class="text-rose-600">*</span></label>
-                        <input type="text" id="newGroupTitleInput" required placeholder="e.g. Group 23" class="w-full px-3 py-2 border rounded-lg font-bold">
+                        <input type="text" id="newGroupTitleInput" required placeholder="e.g. Group 24" class="w-full px-3 py-2 border rounded-lg font-bold">
                     </div>
                 </div>
                 <div>
@@ -382,17 +387,17 @@
         <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <div>
                 <h2 class="text-sm sm:text-base font-black text-slate-900 uppercase">Multi-Group Series Management</h2>
-                <p class="text-xs text-slate-500 mt-0.5">Active Selected Group: <strong id="lblSelectedGroupBanner" class="text-amber-900">Group 22</strong></p>
+                <p class="text-xs text-slate-500 mt-0.5">Active Selected Group: <strong id="lblSelectedGroupBanner" class="text-amber-900">Group 23</strong></p>
             </div>
             <div class="flex flex-wrap gap-2">
                 <button onclick="openCreateGroupModal()" class="bg-[#800020] hover:bg-[#650019] text-white text-xs font-bold px-4 py-2.5 rounded-xl uppercase tracking-wider cursor-pointer active-press">
-                    + New Group (<span id="lblBtnNextGroup">Group 22</span>)
+                    + New Group (<span id="lblBtnNextGroup">Group 23</span>)
                 </button>
                 <button onclick="openAddonPlanModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl uppercase tracking-wider cursor-pointer active-press">
                     + Add Kitty Plan
                 </button>
-                <button onclick="loadGroupsDashboard()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer active-press">
-                    Refresh
+                <button onclick="loadGroupsDashboard()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50/60 text-slate-800 border border-slate-200 hover:border-amber-300 shadow-2xs text-xs font-bold px-3.5 py-2.5 rounded-xl transition-all cursor-pointer active-press">
+                    <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Refresh</span>
                 </button>
             </div>
         </section>
@@ -404,11 +409,11 @@
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-4 bg-slate-50 border-b flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                 <div>
-                    <h3 id="lblSelectedGroupPlansTitle" class="text-xs font-black uppercase text-slate-800">Kitty Plans — Group 22</h3>
+                    <h3 id="lblSelectedGroupPlansTitle" class="text-xs font-black uppercase text-slate-800">Kitty Plans — Group 23</h3>
                     <p class="text-[11px] text-slate-500">Manage installment amounts and benefit rules for the selected group</p>
                 </div>
                 <div class="flex gap-2">
-                    <a id="btnOpenGroupInKmp" href="kmp.html?group=22" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer active-press">
+                    <a id="btnOpenGroupInKmp" href="kmp.html?group=23" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer active-press">
                         Open Group Operations
                     </a>
                 </div>
@@ -450,8 +455,8 @@
         let adminSession = null;
         let allGroups = [];
         let allPlans = [];
-        let selectedGroupNumber = 22;
-        let nextGroupNum = 23;
+        let selectedGroupNumber = 23;
+        let nextGroupNum = 24;
         let activeConfirmResolver = null;
 
         document.getElementById('linkKmpPortal').href = ADDON_CONFIG.KMP_PORTAL_URL;
@@ -538,29 +543,15 @@
 
         let addonGroupsJsonMap = {};
         function loadAddonGroupsConfigJson() {
-            try {
-                const cachedCfg = localStorage.getItem("GRMS_GROUPS_CFG_CACHE");
-                if (cachedCfg) {
-                    addonGroupsJsonMap = JSON.parse(cachedCfg) || {};
-                    const cKeys = Object.keys(addonGroupsJsonMap).sort((a, b) => Number(a) - Number(b));
-                    if (cKeys.length > 0) {
-                        const activeKey = cKeys[0];
-                        ADDON_CONFIG.SCRIPT_URL = addonGroupsJsonMap[activeKey];
-                        selectedGroupNumber = parseInt(activeKey, 10) || selectedGroupNumber;
-                    }
-                }
-            } catch (e) {}
-
             return fetch(`groups-config.json?_ts=${Date.now()}`)
                 .then(r => r.json())
                 .then(cfg => {
                     addonGroupsJsonMap = cfg || {};
-                    try { localStorage.setItem("GRMS_GROUPS_CFG_CACHE", JSON.stringify(addonGroupsJsonMap)); } catch (e) {}
-                    const keys = Object.keys(addonGroupsJsonMap).sort((a, b) => Number(a) - Number(b));
+                    const keys = Object.keys(addonGroupsJsonMap);
                     if (keys.length > 0) {
-                        const activeKey = keys[0];
-                        ADDON_CONFIG.SCRIPT_URL = addonGroupsJsonMap[activeKey];
-                        selectedGroupNumber = parseInt(activeKey, 10) || selectedGroupNumber;
+                        const latestKey = keys[keys.length - 1];
+                        ADDON_CONFIG.SCRIPT_URL = addonGroupsJsonMap[latestKey];
+                        selectedGroupNumber = parseInt(latestKey, 10) || selectedGroupNumber;
                     }
                 })
                 .catch(() => {});
@@ -654,8 +645,8 @@
                     }
                 });
                 allGroups.sort((a, b) => Number(a.groupNumber) - Number(b.groupNumber));
-                const maxExisting = allGroups.reduce((mx, item) => Math.max(mx, Number(item.groupNumber) || 0), 22);
-                nextGroupNum = Math.max((gRes && gRes.nextGroupNumber) ? gRes.nextGroupNumber : 23, maxExisting + 1);
+                const maxExisting = allGroups.reduce((mx, item) => Math.max(mx, Number(item.groupNumber) || 0), 23);
+                nextGroupNum = Math.max((gRes && gRes.nextGroupNumber) ? gRes.nextGroupNumber : 24, maxExisting + 1);
                 allPlans = (pRes && pRes.plans) ? pRes.plans : [];
 
                 document.getElementById('lblBtnNextGroup').innerText = `Group ${nextGroupNum}`;
@@ -786,16 +777,12 @@
                 body: JSON.stringify({
                     action: "runDatabaseUpgrade",
                     adminUser: adminSession.username,
-                    adminPin: adminSession.pin,
-                    groupNumber: gNum,
-                    groupName: gTitle,
-                    cleanExtraSheets: true
+                    adminPin: adminSession.pin
                 })
             })
             .then(() => {
                 // 2. Update local groups-config.json map and trigger automatic download so user can upload to GitHub
                 addonGroupsJsonMap[String(gNum)] = gScriptUrl;
-                try { localStorage.setItem("GRMS_GROUPS_CFG_CACHE", JSON.stringify(addonGroupsJsonMap)); } catch (e) {}
                 ADDON_CONFIG.SCRIPT_URL = gScriptUrl;
                 selectedGroupNumber = gNum;
 
