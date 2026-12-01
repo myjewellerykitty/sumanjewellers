@@ -190,11 +190,16 @@
     <!-- FLOATING ON-SCREEN NOTIFICATION CONTAINER -->
     <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[99999] flex flex-col items-center gap-2 pointer-events-none w-full max-w-sm px-4"></div>
 
-    <!-- Top Loading Indicator -->
-    <div id="kmpLoader" class="hidden-view fixed top-3 right-3 z-[80]">
-        <div class="bg-slate-900 text-white rounded-xl py-2 px-4 shadow-2xl border border-slate-700 flex items-center gap-2.5 animate-popup">
-            <div class="w-4 h-4 border-2 border-slate-400 border-t-amber-400 rounded-full animate-spin shrink-0"></div>
-            <p id="kmpLoaderMsg" class="text-xs font-bold uppercase tracking-wider text-slate-200">Processing...</p>
+    <!-- Sleek Top Progress Bar & Subtle Status Pill -->
+    <div id="kmpLoader" class="hidden-view fixed top-0 left-0 right-0 z-[90] pointer-events-none">
+        <div class="h-1 w-full bg-amber-500/20 overflow-hidden">
+            <div class="h-full w-1/3 bg-gradient-to-r from-amber-500 via-[#800020] to-amber-400 animate-[pulse_1s_ease-in-out_infinite]"></div>
+        </div>
+        <div class="flex justify-end px-4 pt-2.5">
+            <div class="bg-slate-950/90 backdrop-blur-md text-white rounded-full py-1.5 px-3.5 shadow-lg border border-amber-500/30 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <p id="kmpLoaderMsg" class="text-[11px] font-semibold tracking-wide text-slate-100">Syncing...</p>
+            </div>
         </div>
     </div>
 
@@ -362,6 +367,16 @@
                             <option value="Inactive">Inactive</option>
                             <option value="Deleted">Deleted</option>
                         </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="font-bold text-slate-600 block mb-1">Nominee Name</label>
+                        <input type="text" id="editCustNomineeName" placeholder="Optional" class="w-full px-3 py-2 bg-slate-50 border rounded-lg">
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-600 block mb-1">Nominee ID</label>
+                        <input type="text" id="editCustNomineeId" placeholder="Optional" class="w-full px-3 py-2 bg-slate-50 border rounded-lg font-mono">
                     </div>
                 </div>
                 <div class="flex gap-2 pt-2 border-t">
@@ -978,7 +993,7 @@
                         <select id="directoryGroupFilter" onchange="filterLiveDirectoryTable()" class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800">
                             <option value="ALL">All Groups</option>
                         </select>
-                        <button onclick="loadLiveDirectoryFeed()" class="text-xs font-bold text-amber-800 cursor-pointer active-press">Refresh Live Directory</button>
+                        <button onclick="loadLiveDirectoryFeed()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50/60 text-slate-800 border border-slate-200 hover:border-amber-300 shadow-2xs text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer active-press"><svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Refresh</span></button>
                     </div>
                 </div>
                 <div class="flex gap-2">
@@ -1026,7 +1041,7 @@
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-4 mb-4">
                         <div>
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span id="viewGroupBadge" class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold px-2 py-0.5 rounded uppercase">Group 22</span>
+                                <span id="viewGroupBadge" class="text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold px-2 py-0.5 rounded uppercase">Group 23</span>
                                 <span id="viewAccStatusBadge" class="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded uppercase">Active</span>
                                 <span id="viewWinBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">-</span>
                             </div>
@@ -1118,7 +1133,7 @@
                     <h2 class="text-sm font-bold uppercase text-slate-900">PAYMENT VERIFICATION QUEUE</h2>
                     <p class="text-xs text-slate-500">Tier 1: Rate Verification &rarr; Tier 2: Final Ledger Audit (Includes Combined Group Payments)</p>
                 </div>
-                <button onclick="loadKmpPendingApprovals()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer active-press">Refresh</button>
+                <button onclick="loadKmpPendingApprovals()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50/60 text-slate-800 border border-slate-200 hover:border-amber-300 shadow-2xs text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer active-press"><svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Refresh</span></button>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="overflow-x-auto">
@@ -1270,7 +1285,7 @@
                     <h2 class="text-sm font-bold uppercase text-slate-900">Settlement Requests</h2>
                     <p class="text-xs text-slate-500">Approve Custom (Partial) or Full 22KT gold jewellery settlements</p>
                 </div>
-                <button onclick="loadSettlementRequests()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer active-press">Refresh</button>
+                <button onclick="loadSettlementRequests()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50/60 text-slate-800 border border-slate-200 hover:border-amber-300 shadow-2xs text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer active-press"><svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Refresh</span></button>
             </div>
 
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -1303,7 +1318,7 @@
                         <h2 class="text-sm font-bold uppercase text-slate-900">Settlement History</h2>
                         <p class="text-xs text-slate-500">Complete immutable archive of partial and full 22KT gold settlements</p>
                     </div>
-                    <button onclick="loadSettlementHistory()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer active-press">Refresh</button>
+                    <button onclick="loadSettlementHistory()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50/60 text-slate-800 border border-slate-200 hover:border-amber-300 shadow-2xs text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer active-press"><svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Refresh</span></button>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <input type="text" id="stlFilterSearch" oninput="filterSettlementHistory()" placeholder="Name, Mobile, or Account..." class="px-3 py-2 bg-slate-50 border rounded-xl text-xs font-mono">
@@ -1415,29 +1430,17 @@
         }
 
         function loadGroupsConfigAndInit() {
-            try {
-                const cachedCfg = localStorage.getItem("GRMS_GROUPS_CFG_CACHE");
-                if (cachedCfg) {
-                    groupsConfigMap = JSON.parse(cachedCfg) || {};
-                    const cKeys = Object.keys(groupsConfigMap).sort((a, b) => Number(a) - Number(b));
-                    const pre = sessionStorage.getItem('GRMS_ACTIVE_GROUP_FILTER');
-                    if (pre && groupsConfigMap[pre]) activeGroupScriptUrl = groupsConfigMap[pre];
-                    else if (cKeys.length > 0) activeGroupScriptUrl = groupsConfigMap[cKeys[0]];
-                }
-            } catch (e) {}
-
             return fetch(`groups-config.json?_ts=${Date.now()}`)
                 .then(r => r.json())
                 .then(cfg => {
                     groupsConfigMap = cfg || {};
-                    try { localStorage.setItem("GRMS_GROUPS_CFG_CACHE", JSON.stringify(groupsConfigMap)); } catch (e) {}
-                    const keys = Object.keys(groupsConfigMap).sort((a, b) => Number(a) - Number(b));
+                    const keys = Object.keys(groupsConfigMap);
                     const preselected = sessionStorage.getItem('GRMS_ACTIVE_GROUP_FILTER');
                     if (preselected && cfg[preselected]) {
                         activeGroupScriptUrl = cfg[preselected];
                     } else if (keys.length > 0) {
-                        const defaultKey = keys[0];
-                        activeGroupScriptUrl = cfg[defaultKey];
+                        const latestKey = keys[keys.length - 1];
+                        activeGroupScriptUrl = cfg[latestKey];
                     }
                 })
                 .catch(() => {});
@@ -1456,6 +1459,26 @@
         let isSubmitting = false;
         let activeQueueItem = null;
         let activeConfirmResolver = null;
+
+        function formatDisplayDateTime(val) {
+            if (!val) return "-";
+            const str = String(val).trim();
+            if (!str || str === "-") return "-";
+            if (/^\d{2}\/\d{2}\/\d{4}/.test(str)) return str;
+            const d = new Date(str);
+            if (!isNaN(d.getTime())) {
+                return d.toLocaleString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }).replace(',', '');
+            }
+            return str;
+        }
 
         function formatGoldRate(val) {
             const num = parseFloat(val);
@@ -1577,6 +1600,9 @@
         // ==========================================================================
         function openExportModal() {
             document.getElementById('exportPinInput').value = "";
+            const savedEmail = localStorage.getItem("GRMS_SAVED_BACKUP_EMAIL") || "";
+            const emailInp = document.getElementById('backupRecipientEmailInput');
+            if (emailInp && savedEmail) emailInp.value = savedEmail;
             document.getElementById('exportPinSection').classList.remove('hidden-view');
             document.getElementById('exportOptionsSection').classList.add('hidden-view');
             document.getElementById('exportModal').classList.remove('hidden-view');
@@ -1654,7 +1680,7 @@
 
                     list.forEach(m => {
                         tableHtml += `<tr>
-                            <td>Group ${m.groupNumber || 22}</td>
+                            <td>Group ${m.groupNumber || 23}</td>
                             <td style="mso-number-format:'\\@'">${m.phone}</td>
                             <td>${m.name}</td>
                             <td>${m.planName || ''}</td>
@@ -1674,8 +1700,7 @@
                     });
 
                     tableHtml += `</tbody></table>`;
-                    const grpTagCust = (document.getElementById("directoryGroupFilter") && document.getElementById("directoryGroupFilter").value !== "ALL") ? ("Group_" + document.getElementById("directoryGroupFilter").value) : "All_Groups";
-                    downloadXmlExcel(tableHtml, `GRMS_${grpTagCust}_Customers_${new Date().toISOString().slice(0, 10)}.xls`);
+                    downloadXmlExcel(tableHtml, `GRMS_Customers_${new Date().toISOString().slice(0, 10)}.xls`);
                     showNotification("Customer directory downloaded successfully.", "success");
                 })
                 .catch(() => {
@@ -1723,7 +1748,7 @@
                             txs.forEach(t => {
                                 rowCount++;
                                 tableHtml += `<tr>
-                                    <td>Group ${m.groupNumber || 22}</td>
+                                    <td>Group ${m.groupNumber || 23}</td>
                                     <td style="mso-number-format:'\\@'">${m.phone}</td>
                                     <td>${m.name}</td>
                                     <td style="mso-number-format:'\\@'">${m.acCode}</td>
@@ -1744,8 +1769,7 @@
                         if (rowCount === 0) {
                             return showNotification("No transaction records found to export.", "error");
                         }
-                        const grpTagPay = (document.getElementById("directoryGroupFilter") && document.getElementById("directoryGroupFilter").value !== "ALL") ? ("Group_" + document.getElementById("directoryGroupFilter").value) : "All_Groups";
-                        downloadXmlExcel(tableHtml, `GRMS_${grpTagPay}_Payments_${new Date().toISOString().slice(0, 10)}.xls`);
+                        downloadXmlExcel(tableHtml, `GRMS_Complete_Payments_${new Date().toISOString().slice(0, 10)}.xls`);
                         showNotification(`Complete payments exported (${rowCount} records).`, "success");
                     })
                     .catch(() => {
@@ -1761,7 +1785,7 @@
                 showLoader("Sending Full Active Groups Backup to Email...");
                 const adminUser = (sessionUser && sessionUser.username) ? sessionUser.username : "Admin";
                 const adminPin = (sessionUser && sessionUser.pin) ? sessionUser.pin : "1108";
-                const recEmail = (document.getElementById('backupRecipientEmailInput') ? document.getElementById('backupRecipientEmailInput').value.trim() : "");
+                const recEmail = (document.getElementById('backupRecipientEmailInput') ? document.getElementById('backupRecipientEmailInput').value.trim() : ""); if (recEmail) localStorage.setItem("GRMS_SAVED_BACKUP_EMAIL", recEmail);
 
                 fetchFast(config.scriptUrl, {
                     method: "POST",
@@ -1790,7 +1814,7 @@
                 showLoader("Activating Monthly Auto-Backup...");
                 const adminUser = (sessionUser && sessionUser.username) ? sessionUser.username : "Admin";
                 const adminPin = (sessionUser && sessionUser.pin) ? sessionUser.pin : "1108";
-                const recEmail = (document.getElementById('backupRecipientEmailInput') ? document.getElementById('backupRecipientEmailInput').value.trim() : "");
+                const recEmail = (document.getElementById('backupRecipientEmailInput') ? document.getElementById('backupRecipientEmailInput').value.trim() : ""); if (recEmail) localStorage.setItem("GRMS_SAVED_BACKUP_EMAIL", recEmail);
 
                 fetchFast(config.scriptUrl, {
                     method: "POST",
@@ -2009,17 +2033,16 @@
         // GROUPS & KITTY PLANS METADATA & OWNER ADMIN MANAGEMENT
         // ==========================================================================
         function loadGroupsAndPlansMetadata() {
-            fetchFast(`${config.scriptUrl}?action=getBootstrapData&_ts=${Date.now()}`)
-            .then(bRes => {
-                if (bRes && bRes.success) {
-                    cachedGroupsList = bRes.groups || [];
-                    cachedPlansList = bRes.plans || [];
+            Promise.all([
+                fetchFast(`${config.scriptUrl}?action=getGroups&_ts=${Date.now()}`),
+                fetchFast(`${config.scriptUrl}?action=getKittyPlans&_ts=${Date.now()}`)
+            ]).then(([gRes, pRes]) => {
+                if (gRes && gRes.success) {
+                    cachedGroupsList = gRes.groups || [];
                     populateGroupFilterDropdowns();
-                    if (bRes.members && bRes.members.length > 0 && allMembersFeed.length === 0) {
-                        allMembersFeed = bRes.members;
-                        sessionStorage.setItem("GRMS_DIR_CACHE", JSON.stringify(allMembersFeed));
-                        filterLiveDirectoryTable();
-                    }
+                }
+                if (pRes && pRes.success) {
+                    cachedPlansList = pRes.plans || [];
                 }
             }).catch(() => {});
         }
@@ -2582,7 +2605,7 @@
             }
 
             const filtered = allMembersFeed.filter(m => {
-                const grpMatch = (grpFilter === "ALL") || (String(m.groupNumber || 22) === String(grpFilter));
+                const grpMatch = (grpFilter === "ALL") || (String(m.groupNumber || 23) === String(grpFilter));
                 if (!grpMatch) return false;
                 const rawSt = (m.accountStatus || "Active").toString().trim();
                 if (stFilter !== "ALL") {
@@ -2597,7 +2620,7 @@
                     m.acCode.toLowerCase().includes(val) ||
                     m.customerId.toLowerCase().includes(val) ||
                     rawSt.toLowerCase().includes(val) ||
-                    ("group " + (m.groupNumber || 22)).includes(val)
+                    ("group " + (m.groupNumber || 23)).includes(val)
                 );
             });
 
@@ -2615,7 +2638,7 @@
             tbody.innerHTML = "";
             membersList.forEach(m => {
                 const canEditCust = hasModulePerm('memberProfile', 'edit');
-                const grpNum = m.groupNumber || 22;
+                const grpNum = m.groupNumber || 23;
                 const st = (m.accountStatus || "Active").toString().trim();
                 const stLow = st.toLowerCase();
                 const stBadgeClass = stLow === "deleted"
@@ -2673,7 +2696,7 @@
                     const pills = document.getElementById('kittySelectionPills');
                     pills.innerHTML = "";
                     res.results.forEach(m => {
-                        pills.innerHTML += `<button onclick='loadMemberLedger(${JSON.stringify(m)})' class="bg-white border text-slate-800 font-bold px-3 py-1.5 rounded-lg text-xs cursor-pointer active-press">Group ${m.groupNumber || 22} &mdash; A/C: ${m.acCode} (${m.name})</button>`;
+                        pills.innerHTML += `<button onclick='loadMemberLedger(${JSON.stringify(m)})' class="bg-white border text-slate-800 font-bold px-3 py-1.5 rounded-lg text-xs cursor-pointer active-press">Group ${m.groupNumber || 23} &mdash; A/C: ${m.acCode} (${m.name})</button>`;
                     });
                     document.getElementById('multiKittySelectorWrapper').classList.remove('hidden-view');
                 }
@@ -2694,7 +2717,7 @@
             selectedMemberData = member;
             showLoader("Loading...");
 
-            const grpNum = Number(member.groupNumber) || 22;
+            const grpNum = Number(member.groupNumber) || 23;
             document.getElementById('viewGroupBadge').innerText = `Group ${grpNum}`;
             document.getElementById('viewAccStatusBadge').innerText = member.accountStatus || "Active";
             document.getElementById('viewCustName').innerText = member.name;
@@ -2724,6 +2747,11 @@
                 selectedMemberData.groupNumber = res.profile.groupNumber || grpNum;
                 selectedMemberData.planName = res.profile.planName;
                 selectedMemberData.accountStatus = res.profile.accountStatus || "Active";
+                if (res.profile.photoIdUrl) selectedMemberData.photoIdUrl = res.profile.photoIdUrl;
+                if (res.profile.customerPhotoUrl) selectedMemberData.customerPhotoUrl = res.profile.customerPhotoUrl;
+                if (res.profile.nomineeDocUrl) selectedMemberData.nomineeDocUrl = res.profile.nomineeDocUrl;
+                if (res.profile.nomineeName !== undefined) selectedMemberData.nomineeName = res.profile.nomineeName;
+                if (res.profile.nomineeId !== undefined) selectedMemberData.nomineeId = res.profile.nomineeId;
                 document.getElementById('viewGroupBadge').innerText = `Group ${selectedMemberData.groupNumber}`;
                 document.getElementById('viewAccStatusBadge').innerText = selectedMemberData.accountStatus;
 
@@ -2789,7 +2817,7 @@
                                 <td class="p-3 font-bold">Installment ${m}</td>
                                 <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${rowData.status === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${rowData.status}</span></td>
                                 <td class="p-3 font-mono font-bold">₹${Number(rowData.amount).toLocaleString('en-IN')}</td>
-                                <td class="p-3 font-mono text-[11px] text-slate-600">${rowData.date || '-'}</td>
+                                <td class="p-3 font-mono text-[11px] text-slate-600">${formatDisplayDateTime(rowData.date)}</td>
                                 <td class="p-3 font-mono font-semibold">${formatGoldRate(rowData.rate)}</td>
                                 <td class="p-3 font-mono font-bold text-amber-950">${formatGoldWeight(rowData.bookedGrams)} g (22KT)</td>
                                 <td class="p-3 font-mono text-slate-500">${rowData.utr || 'Showroom'}</td>
@@ -2853,11 +2881,11 @@
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
                     let w = img.width, h = img.height;
-                    if (w > 480) { h = Math.round((h * 480) / w); w = 480; }
+                    if (w > 340) { h = Math.round((h * 340) / w); w = 340; }
                     canvas.width = w;
                     canvas.height = h;
                     canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    pendingEnrollmentImages[kind] = canvas.toDataURL('image/jpeg', 0.45);
+                    pendingEnrollmentImages[kind] = canvas.toDataURL('image/jpeg', 0.38);
                     document.getElementById(imgId).src = pendingEnrollmentImages[kind];
                     document.getElementById(boxId).classList.remove('hidden-view');
                 };
@@ -3508,6 +3536,8 @@
             document.getElementById('editCustEmail').value = selectedMemberData.email || "";
             document.getElementById('editCustMpin').value = selectedMemberData.mpin || "";
             document.getElementById('editCustStatus').value = selectedMemberData.accountStatus || "Active";
+            document.getElementById('editCustNomineeName').value = selectedMemberData.nomineeName || "";
+            document.getElementById('editCustNomineeId').value = selectedMemberData.nomineeId || "";
             document.getElementById('editCustomerModal').classList.remove('hidden-view');
         }
 
@@ -3539,7 +3569,9 @@
                 newDoj: document.getElementById('editCustDoj').value.trim(),
                 newEmail: document.getElementById('editCustEmail').value.trim(),
                 newMpin: document.getElementById('editCustMpin').value.trim(),
-                newAccountStatus: document.getElementById('editCustStatus').value
+                newAccountStatus: document.getElementById('editCustStatus').value,
+                newNomineeName: document.getElementById('editCustNomineeName').value.trim(),
+                newNomineeId: document.getElementById('editCustNomineeId').value.trim()
             };
 
             fetchFast(config.scriptUrl, {
@@ -3795,7 +3827,7 @@
                 groupedDisplay.forEach(entry => {
                     if (entry.isCombinedBatch) {
                         const allocLines = entry.items.map(sub =>
-                            `Group ${sub.groupNumber || 22} &bull; ${sub.acCode} (Inst #${sub.month}: ₹${Number(sub.amount).toLocaleString('en-IN')})`
+                            `Group ${sub.groupNumber || 23} &bull; ${sub.acCode} (Inst #${sub.month}: ₹${Number(sub.amount).toLocaleString('en-IN')})`
                         ).join('<br>');
 
                         tbody.innerHTML += `
@@ -3808,7 +3840,7 @@
                                 <td class="p-3 font-mono text-[11px] font-semibold text-slate-800">${allocLines}</td>
                                 <td class="p-3 font-bold">${entry.items.length} Accounts</td>
                                 <td class="p-3 font-mono font-black text-amber-950">₹${entry.totalAmount.toLocaleString('en-IN')}</td>
-                                <td class="p-3 font-mono text-[11px] text-slate-600">${entry.timestamp || '-'}</td>
+                                <td class="p-3 font-mono text-[11px] text-slate-600">${formatDisplayDateTime(entry.timestamp)}</td>
                                 <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${entry.status === 'Reviewed' ? 'bg-slate-200 text-slate-800' : 'bg-amber-100 text-amber-800'}">${entry.status}</span></td>
                                 <td class="p-3 font-mono text-slate-600">
                                     ${entry.utr || '-'}
@@ -3826,12 +3858,12 @@
                             <tr id="qRow_${entry.row}">
                                 <td class="p-3 font-bold">${entry.name}<br><span class="text-[10px] font-mono text-slate-400">+91 ${entry.phone}</span></td>
                                 <td class="p-3 font-mono font-bold">
-                                    <span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded uppercase mr-1">Group ${entry.groupNumber || 22}</span>
+                                    <span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded uppercase mr-1">Group ${entry.groupNumber || 23}</span>
                                     ${entry.acCode}
                                 </td>
                                 <td class="p-3 font-bold">Inst #${entry.month}</td>
                                 <td class="p-3 font-mono font-bold">₹${rawAmount.toLocaleString('en-IN')}</td>
-                                <td class="p-3 font-mono text-[11px] text-slate-600">${entry.timestamp || '-'}</td>
+                                <td class="p-3 font-mono text-[11px] text-slate-600">${formatDisplayDateTime(entry.timestamp)}</td>
                                 <td class="p-3"><span id="qStatus_${entry.row}" class="px-2 py-0.5 rounded text-[10px] font-bold ${entry.status === 'Reviewed' ? 'bg-slate-200 text-slate-800' : 'bg-amber-100 text-amber-800'}">${entry.status}</span></td>
                                 <td class="p-3 font-mono text-slate-600">${entry.utr || '-'}</td>
                                 <td class="p-3 text-center whitespace-nowrap">
@@ -3859,19 +3891,19 @@
                 document.getElementById('qaAcCode').innerText = `${item.items.length} Selected Accounts`;
                 document.getElementById('qaMonth').innerText = item.combinedRef;
                 document.getElementById('qaAmount').innerText = "₹" + (parseFloat(item.totalAmount) || 0).toLocaleString('en-IN');
-                document.getElementById('qaDate').innerText = item.timestamp || "Today";
+                document.getElementById('qaDate').innerText = formatDisplayDateTime(item.timestamp);
                 document.getElementById('qaUtr').innerText = item.utr || "Combined Deposit";
 
                 allocBox.innerHTML = `<p class="text-[10px] font-bold uppercase text-amber-900">Individual Account Allocations:</p>` +
-                    item.items.map(sub => `<div class="flex justify-between text-[11px] font-mono"><span>Group ${sub.groupNumber || 22} &mdash; ${sub.acCode} (Inst #${sub.month})</span><strong>₹${Number(sub.amount).toLocaleString('en-IN')}</strong></div>`).join('');
+                    item.items.map(sub => `<div class="flex justify-between text-[11px] font-mono"><span>Group ${sub.groupNumber || 23} &mdash; ${sub.acCode} (Inst #${sub.month})</span><strong>₹${Number(sub.amount).toLocaleString('en-IN')}</strong></div>`).join('');
                 allocBox.classList.remove('hidden-view');
             } else {
                 document.getElementById('qaModalTitle').innerText = "Process Queue Payment";
                 document.getElementById('qaMemberName').innerText = item.name;
-                document.getElementById('qaAcCode').innerText = `Group ${item.groupNumber || 22} — ${item.acCode}`;
+                document.getElementById('qaAcCode').innerText = `Group ${item.groupNumber || 23} — ${item.acCode}`;
                 document.getElementById('qaMonth').innerText = "Installment #" + item.month;
                 document.getElementById('qaAmount').innerText = "₹" + (parseFloat(item.amount) || 0).toLocaleString('en-IN');
-                document.getElementById('qaDate').innerText = item.timestamp || "Today";
+                document.getElementById('qaDate').innerText = formatDisplayDateTime(item.timestamp);
                 document.getElementById('qaUtr').innerText = item.utr || "Counter Cash";
                 allocBox.classList.add('hidden-view');
             }
@@ -4013,7 +4045,7 @@
             }
 
             document.getElementById('eeCustName').innerText = `${selectedMemberData.name} (+91 ${selectedMemberData.phone})`;
-            document.getElementById('eeGroupAc').innerText = `Group ${selectedMemberData.groupNumber || 22} — ${selectedMemberData.acCode}`;
+            document.getElementById('eeGroupAc').innerText = `Group ${selectedMemberData.groupNumber || 23} — ${selectedMemberData.acCode}`;
             document.getElementById('eePaidCount').innerText = `${selectedMemberData.paidCount || 0} / ${config.schemeMonths} Installments`;
             document.getElementById('eeOrigGrams').innerText = `${formatGoldWeight(selectedMemberData.bookedGrams)} g (22KT)`;
             document.getElementById('eePrevGrams').innerText = `${formatGoldWeight(selectedMemberData.settledGrams)} g (22KT)`;
@@ -4617,7 +4649,7 @@
                         <tr>
                             <td class="p-3 font-bold">${d.name}<br><span class="text-[10px] font-mono text-slate-400">+91 ${d.phone}</span></td>
                             <td class="p-3 font-mono font-bold">
-                                <span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded uppercase mr-1">Group ${d.groupNumber || 22}</span>
+                                <span class="bg-amber-100 text-amber-900 text-[9px] px-1.5 py-0.5 rounded uppercase mr-1">Group ${d.groupNumber || 23}</span>
                                 ${d.acCode}
                             </td>
                             <td class="p-3 font-mono">${d.doj}</td>
