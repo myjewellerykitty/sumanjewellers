@@ -472,6 +472,82 @@
         </div>
     </div>
 
+    <!-- Scheme Terms & Conditions Modal (All 34 Clauses + Plan A / Plan B Tables) -->
+    <div id="kmpTermsModal" class="hidden-view fixed inset-0 bg-slate-950/70 backdrop-blur-xs flex items-start justify-center pt-5 px-3 z-[80] overflow-y-auto">
+        <div class="bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 max-w-2xl w-full animate-popup max-h-[88vh] flex flex-col justify-between">
+            <div>
+                <div class="border-b border-slate-200 pb-2.5 mb-3 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm font-black text-slate-900 uppercase">Terms &amp; Conditions (34 Clauses)</h3>
+                        <p class="text-[11px] text-amber-800 font-semibold">Suman Jewellers &bull; Golden Rose Magic Scheme (GRMS)</p>
+                    </div>
+                    <button type="button" onclick="closeKmpTermsModal()" class="text-slate-400 hover:text-black font-bold text-xl cursor-pointer px-1">&times;</button>
+                </div>
+                <div class="overflow-y-auto max-h-[64vh] pr-2 text-xs text-slate-700 space-y-2 leading-relaxed text-justify">
+                    <ol class="list-decimal pl-5 space-y-2">
+                        <li><strong>Enrollment:</strong> To enroll in the Golden Rose Magic Scheme (GRMS), a participant must duly fill out and sign the application form (online or offline), confirming that the participant agrees to all the Terms &amp; Conditions of GRMS. Submit it at the showroom along with two photographs and a copy of one valid identity document issued by the Government of India (Voter ID card, PAN card, Driving License, Aadhaar Card, Passport, etc.). Upon enrollment, an online e-Passbook will be generated on the Suman Jewellers website. After logging in with the participant's credentials, the participant can view all of the participant's GRMS passbook details. The participant may also collect a physical passbook if required and keep it in safe custody.</li>
+                        <li><strong>Definitions:</strong> GRMS: Golden Rose Magic Scheme. | Monthly Installment: The fixed amount paid by a participant to Suman Jewellers every month to continue the scheme. | Principal Amount: The total amount paid by a participant toward the scheme. | Bonus Amount: The lump-sum benefit given upon maturity of the scheme to non-winners. | Pre-Matured: When a participant discontinues the scheme before maturity due to unavoidable circumstances or missed payments. | Winner: A participant who wins the prize amount during a monthly draw. | Website: Suman Jewellers official website. | e-Passbook: Digital passbook accessible via login on the Suman Jewellers website. | Gold: 22K Gold. | Member / Participant: An individual enrolled in the GRMS.</li>
+                        <li><strong>Lost Passbook:</strong> If the physical passbook is lost, a replacement fee of Rs. 100/- will be charged to issue a new passbook.</li>
+                        <li><strong>Scheme Tenure &amp; Draw Schedule:</strong> The GRMS will commence upon the enrollment of 100 members and will run for a continuous tenure of 11 months until maturity. A draw will be held every month between the 21st and 25th of each calendar month on working days (dates for the draw may vary due to unavoidable circumstances).</li>
+                        <li><strong>Monthly Draw Prize:</strong> Every month, one winner will receive Rs. 15,000/- (for the Rs. 8,000/- monthly installment plan) or Rs. 10,000/- (for the Rs. 5,000/- monthly installment plan). This prize amount will be added to the principal amount upon maturity after 11 months.</li>
+                        <li><strong>Multiple Wins:</strong> Winning a monthly draw does not disqualify a participant from future draws. Every active participant, including previous winners, remains eligible to win Rs. 15,000/- or Rs. 10,000/- again in subsequent draws until the scheme matures.
+                            <div class="my-1.5 overflow-x-auto">
+                                <table class="w-full text-left border border-slate-200 text-[10.5px]">
+                                    <thead class="bg-slate-100"><tr><th class="p-1.5 border">Plan Tier</th><th class="p-1.5 border">Monthly Installment</th><th class="p-1.5 border">Prize Per Win</th><th class="p-1.5 border">Eligibility After Winning</th><th class="p-1.5 border">Max Wins</th></tr></thead>
+                                    <tbody>
+                                        <tr><td class="p-1.5 border font-bold">Plan A</td><td class="p-1.5 border">Rs. 8,000/-</td><td class="p-1.5 border">Rs. 15,000/-</td><td class="p-1.5 border">Remains eligible for all remaining draws</td><td class="p-1.5 border">Unlimited (up to 11)</td></tr>
+                                        <tr><td class="p-1.5 border font-bold">Plan B</td><td class="p-1.5 border">Rs. 5,000/-</td><td class="p-1.5 border">Rs. 10,000/-</td><td class="p-1.5 border">Remains eligible for all remaining draws</td><td class="p-1.5 border">Unlimited (up to 11)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </li>
+                        <li><strong>Communication Consent:</strong> By enrolling, a participant agrees and has no objection to receiving calls, SMS, or WhatsApp messages from Suman Jewellers on the phone numbers listed in the passbook.</li>
+                        <li><strong>Draw Attendance &amp; Fairness:</strong> Participants are encouraged to attend the GRMS draw to verify that the process is fair and transparent. Once a draw is completed, Suman Jewellers will not entertain any objections regarding that draw.</li>
+                        <li><strong>Prior Intimation for Draw Attendance:</strong> To attend the draw (held between the 21st and 25th), a participant must inform the showroom in advance between the 18th and 20th of each month and confirm the exact date, time, and venue.</li>
+                        <li><strong>Bonus Applicability:</strong> The monthly installment depends on the plan chosen. The Bonus Amount applies only if a participant does not win any amount in the monthly draws:
+                            <div class="my-1.5 overflow-x-auto">
+                                <table class="w-full text-left border border-slate-200 text-[10.5px]">
+                                    <thead class="bg-slate-100"><tr><th class="p-1.5 border">Plan Tier</th><th class="p-1.5 border">Monthly</th><th class="p-1.5 border">Principal (11M)</th><th class="p-1.5 border">Non-Winner Bonus</th><th class="p-1.5 border">Total Maturity Value</th></tr></thead>
+                                    <tbody>
+                                        <tr><td class="p-1.5 border font-bold">Plan A</td><td class="p-1.5 border">Rs. 8,000/-</td><td class="p-1.5 border">Rs. 88,000/-</td><td class="p-1.5 border">Rs. 3,000/-</td><td class="p-1.5 border font-bold">Rs. 91,000/-</td></tr>
+                                        <tr><td class="p-1.5 border font-bold">Plan B</td><td class="p-1.5 border">Rs. 5,000/-</td><td class="p-1.5 border">Rs. 55,000/-</td><td class="p-1.5 border">Rs. 2,000/-</td><td class="p-1.5 border font-bold">Rs. 57,000/-</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </li>
+                        <li><strong>Payment Modes &amp; Receipts:</strong> The installment can be paid via UPI, online transfer, cash, or card. Subsequent installments may be paid via UPI, Net Banking, Cash, Cheque, Post-Dated Cheque (PDC), Demand Draft, or ECS. Cash payments must be made strictly at the showroom cash counter. Always collect a computerized receipt and ensure the entry is updated in the participant's e-Passbook or physical passbook. Suman Jewellers is not responsible for payments handed over to any individual outside the cash counter.</li>
+                        <li><strong>Due Date &amp; Online Payments:</strong> Installments are due on or before the 20th of every calendar month and may be paid in multiples of the chosen installment amount. If paying online via UPI, Net Banking, ECS, or NEFT, the participant must share the transaction receipt copy or screenshot with the showroom on time, or upload it after logging into the participant's user account. Note: Any payment made after the due date (20th) will not be considered eligible for that month's draw.</li>
+                        <li><strong>Cheque Rules &amp; Dishonor Charges:</strong> Only one local cheque per account per month will be accepted (no outstation cheques). Account credit is subject to cheque realization. In case of cheque dishonor, a penalty of Rs. 500/- per transaction will apply, which must be paid in cash at the showroom along with the next installment (this penalty will not count toward the installment amount).</li>
+                        <li><strong>Payment Reminders:</strong> Suman Jewellers is not obligated or liable to send payment reminders to customers.</li>
+                        <li><strong>Draw Eligibility &amp; Missed Installments:</strong> Continuous monthly payment is mandatory to qualify for the monthly draw. Missing an installment disqualifies the participant from that month's draw. The participant will regain eligibility for subsequent draws only after clearing all pending dues.</li>
+                        <li><strong>Account Termination on 3 Missed Installments:</strong> Missing 3 monthly installments will automatically terminate (pre-mature) the participant's enrollment. In such cases, the participant must purchase jewellery worth the principal amount already paid. No cash refund will be given under any circumstances.</li>
+                        <li><strong>Advance / Pre-Payment:</strong> Any advance payment made before the due date will be adjusted against future installments as they fall due. Pre-payment does not entitle the participant to any extra benefits or an earlier maturity/purchase date.</li>
+                        <li><strong>Price Hike Protection (22K Gold Purchase):</strong> Upon each installment payment, the participant will be credited with 22K gold equivalent to that installment amount based on the prevailing 22K gold rate on the same day. Say for example, if a participant pays Rs. 8,000/- on the 10th of the month and the 22K gold rate on that day is Rs. 114,550/- per 10 grams, the participant will get 0.6983 grams of 22K gold credited to the participant's e-Passbook.</li>
+                        <li><strong>Maturity &amp; Maturity Calculations:</strong> After the final draw of GRMS is held upon completion of 11 months of the scheme tenure: Winners will receive extra gold equivalent to their winning amount along with the 22K gold purchased during the scheme tenure. Non-Winners will receive extra gold equivalent to their bonus amount along with the 22K gold purchased during the scheme tenure.</li>
+                        <li><strong>Average Rate Calculation on Maturity:</strong> On maturity of the GRMS scheme, an average rate of 22K gold will be calculated based on the gold purchased by the participant during the scheme tenure (Total Amount Paid / Total 22K Gold Purchased during the scheme). The participant will be able to purchase jewellery at the current rate or the average rate of 22K gold, whichever is higher.</li>
+                        <li><strong>Jewellery Purchase &amp; Different Karat Conversions:</strong> If the participant purchases jewellery of a different karatage (e.g., 20K, 18K, 14K, or 9K), the rate will be calculated proportionally based on the 22K gold rate. Formula Example (for 18K): (22K Gold Rate / 22) x 18. Participants must pay making charges, wastage, GST/VAT, and charges for any intricate work in the jewellery separately, as these charges are not included in the gold rate.</li>
+                        <li><strong>Minimum Purchase at Maturity:</strong> Upon maturity, a participant must purchase jewellery worth at least the total Maturity Amount. If a participant's purchase exceeds the Maturity Amount, the balance must be paid as per the final bill.</li>
+                        <li><strong>No Cash Refunds or Account Transfers:</strong> Cash refunds are strictly not permitted under any circumstances. Balances cannot be transferred to another account belonging to the participant or any other customer.</li>
+                        <li><strong>Deferred Purchases:</strong> After maturity, a participant may buy ready-made or customized jewellery from the showroom at any time. However, no extra bonus or benefits will accrue if a participant delays the purchase.</li>
+                        <li><strong>Eligible Jewellery Items:</strong> GRMS is strictly a jewellery purchase scheme. Customers cannot purchase Gold or Silver Coins or Bars under this scheme. Redemption is valid only for Diamond, Kundan, Jadau, Gold, or Silver jewellery.</li>
+                        <li><strong>Pre-Mature Closure:</strong> On pre-mature closure, customers may only purchase jewellery equal to the principal amount already deposited, without any bonus benefits. No cash refund will be issued.</li>
+                        <li><strong>Taxes &amp; Making Charges:</strong> GST, VAT, other statutory levies, and standard making charges will apply as per prevailing rules at the time of billing.</li>
+                        <li><strong>Redemption Verification:</strong> Only the account holder or their registered nominee is eligible to redeem jewellery under GRMS. Presenting the earlier submitted valid ID proof is mandatory at the time of purchase.</li>
+                        <li><strong>Right to Amend:</strong> Suman Jewellers reserves the right to alter, amend, add, or delete any or all terms and privileges of the scheme without prior notice.</li>
+                        <li><strong>Right to Suspend:</strong> Suman Jewellers is the sole sponsor of GRMS and reserves the right to suspend the scheme at any time. In such an event, participants may purchase showroom items equal to the total amount paid up to that date; no bonuses shall be granted under such circumstance.</li>
+                        <li><strong>Limitation of Liability:</strong> Suman Jewellers' liability under GRMS is strictly limited to the installments paid by the participant and the accrued bonus/prize as per scheme rules, without any further warranty or assurance.</li>
+                        <li><strong>Company Discretion:</strong> Any matter or condition not explicitly covered in these terms will be decided at the sole discretion of Suman Jewellers, and such decision shall be final and binding.</li>
+                        <li><strong>Jurisdiction:</strong> All disputes are subject to the exclusive jurisdiction of the competent courts in Gurugram (Gurgaon) only.</li>
+                        <li><strong>Regulatory Compliance:</strong> In the event of any changes in laws, regulations, or tax structures (such as GST/VAT) by government or regulatory authorities, customers must comply with the updated requirements.</li>
+                    </ol>
+                </div>
+            </div>
+            <button type="button" onclick="closeKmpTermsModal()" class="w-full mt-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer active-press">
+                Close Terms &amp; Conditions
+            </button>
+        </div>
+    </div>
+
     <!-- Enroll Member Modal (All Fields Mandatory + Group + Kitty Plan + Referral Code) -->
     <div id="addMemberModal" class="hidden-view fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-5 px-3 z-50 overflow-y-auto">
         <div class="bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 max-w-md w-full animate-popup max-h-[92vh] overflow-y-auto">
@@ -569,6 +645,18 @@
                     <input type="text" id="newReferralCode" required placeholder="Enter valid staff referral code (or DIRECT)" class="w-full px-3 py-2 bg-amber-50/60 border border-amber-300 rounded-lg font-mono font-bold uppercase">
                     <p class="text-[10px] text-slate-500 mt-0.5">Use DIRECT for showroom walk-in registrations without staff referral.</p>
                 </div>
+                <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-amber-950 uppercase">Scheme Terms &amp; Conditions</span>
+                        <button type="button" onclick="openKmpTermsModal()" class="text-[11px] font-bold text-[#800020] underline hover:text-rose-900 cursor-pointer">
+                            View All 34 Clauses
+                        </button>
+                    </div>
+                    <label class="flex items-start gap-2 cursor-pointer text-[11px] text-slate-700">
+                        <input type="checkbox" id="newAgreeTerms" required checked class="mt-0.5 rounded accent-slate-900">
+                        <span>Applicant confirms agreement to all 34 Terms &amp; Conditions of Golden Rose Magic Scheme (GRMS). <span class="text-rose-600">*</span></span>
+                    </label>
+                </div>
                 <div class="pt-2 flex gap-2 border-t">
                     <button type="button" onclick="closeAddMemberModal()" class="w-1/2 bg-slate-100 py-2.5 rounded-xl font-bold cursor-pointer active-press">Cancel</button>
                     <button type="submit" id="btnSubmitMember" class="w-1/2 bg-slate-900 text-white py-2.5 rounded-xl font-bold uppercase active-press cursor-pointer">Commit Registration</button>
@@ -589,8 +677,9 @@
             </div>
             <div id="enrollmentSuccessSummary" class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1"></div>
             <div class="flex gap-2 pt-1">
-                <button type="button" onclick="closeEnrollmentSuccessModal()" class="w-1/2 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-xs font-bold cursor-pointer active-press">Close</button>
-                <button type="button" onclick="downloadLatestEnrollmentForm()" class="w-1/2 bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer active-press">Download Enrollment Form</button>
+                <button type="button" onclick="closeEnrollmentSuccessModal()" class="w-1/3 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-xs font-bold cursor-pointer active-press">Close</button>
+                <button type="button" onclick="openKmpTermsModal()" class="w-1/3 bg-amber-100 hover:bg-amber-200 text-amber-950 py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer active-press">View T&amp;C</button>
+                <button type="button" onclick="downloadLatestEnrollmentForm()" class="w-1/3 bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer active-press">Download Form</button>
             </div>
         </div>
     </div>
@@ -2977,6 +3066,14 @@
             const opt = pSel.options[pSel.selectedIndex];
             const amt = opt ? opt.getAttribute('data-amount') : "";
             document.getElementById('newAmount').value = amt || "";
+        }
+
+        function openKmpTermsModal() {
+            document.getElementById('kmpTermsModal').classList.remove('hidden-view');
+        }
+
+        function closeKmpTermsModal() {
+            document.getElementById('kmpTermsModal').classList.add('hidden-view');
         }
 
         function closeAddMemberModal() {
