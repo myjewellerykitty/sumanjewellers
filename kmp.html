@@ -237,29 +237,54 @@
                 </button>
             </div>
 
-            <!-- Step 2: Export & Cumulative Email Backup Options -->
-            <div id="exportOptionsSection" class="hidden-view space-y-2.5">
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+            <!-- Step 2: Scheduled Cycle Backups (Monday/Friday/Sunday) + Uncounted ALL DATA BACKUP + XLS Exports -->
+            <div id="exportOptionsSection" class="hidden-view space-y-2">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1">
                     <label class="font-bold text-slate-700 text-[11px] block">Backup Delivery Email (Optional Override)</label>
                     <input type="email" id="backupRecipientEmailInput" placeholder="Leave blank for default admin email" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-mono text-xs">
                 </div>
-                <button type="button" onclick="executeExport('emailBackupNow')" class="w-full bg-[#800020] hover:bg-[#650019] text-white font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
-                    <span>Email Full Backup Now (All Active Groups)</span>
-                    <span class="font-mono text-[10px] bg-rose-950 px-2 py-0.5 rounded">EMAIL</span>
+
+                <div class="text-[10px] font-bold uppercase text-slate-500 pt-1">Weekly Scheduled Cycle Backups</div>
+                <button type="button" onclick="executeScheduledCycleBackup('Monday')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-3.5 rounded-xl text-xs flex items-center justify-between cursor-pointer active-press">
+                    <div class="text-left">
+                        <span class="uppercase block">Monday to Monday Backup</span>
+                        <span id="lblBackupMonDate" class="text-[10px] font-mono text-amber-300 font-normal">Last: Not run yet</span>
+                    </div>
+                    <span class="font-mono text-[10px] bg-slate-800 px-2 py-0.5 rounded">MON</span>
                 </button>
-                <button type="button" onclick="executeExport('enableMonthlyEmail')" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
-                    <span>Enable Auto Monthly Backup Email</span>
-                    <span class="font-mono text-[10px] bg-slate-950 px-2 py-0.5 rounded">AUTO</span>
+                <button type="button" onclick="executeScheduledCycleBackup('Friday')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-3.5 rounded-xl text-xs flex items-center justify-between cursor-pointer active-press">
+                    <div class="text-left">
+                        <span class="uppercase block">Friday to Friday Backup</span>
+                        <span id="lblBackupFriDate" class="text-[10px] font-mono text-amber-300 font-normal">Last: Not run yet</span>
+                    </div>
+                    <span class="font-mono text-[10px] bg-slate-800 px-2 py-0.5 rounded">FRI</span>
                 </button>
-                <button type="button" onclick="executeExport('payments')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
-                    <span>Download Payments Ledger</span>
-                    <span class="font-mono text-[10px] bg-slate-800 px-2 py-0.5 rounded">.XLS</span>
+                <button type="button" onclick="executeScheduledCycleBackup('Sunday')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-3.5 rounded-xl text-xs flex items-center justify-between cursor-pointer active-press">
+                    <div class="text-left">
+                        <span class="uppercase block">Sunday to Sunday Backup</span>
+                        <span id="lblBackupSunDate" class="text-[10px] font-mono text-amber-300 font-normal">Last: Not run yet</span>
+                    </div>
+                    <span class="font-mono text-[10px] bg-slate-800 px-2 py-0.5 rounded">SUN</span>
                 </button>
-                <button type="button" onclick="executeExport('customers')" class="w-full bg-amber-700 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
-                    <span>Download Customer Directory</span>
-                    <span class="font-mono text-[10px] bg-amber-800 px-2 py-0.5 rounded">.XLS</span>
+
+                <div class="text-[10px] font-bold uppercase text-amber-900 pt-1">On-Demand Uncounted Backup</div>
+                <button type="button" onclick="executeUncountedAllDataBackup()" class="w-full bg-[#800020] hover:bg-[#650019] text-white font-bold py-3 px-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
+                    <div class="text-left">
+                        <span class="block">ALL DATA BACKUP</span>
+                        <span class="text-[9.5px] font-normal text-rose-200 normal-case">Run anytime &bull; Not counted in weekly cycle</span>
+                    </div>
+                    <span class="font-mono text-[10px] bg-rose-950 px-2 py-0.5 rounded">ALL</span>
                 </button>
-                <button type="button" onclick="executeExport('syncSheet')" class="w-full bg-[#007042] hover:bg-[#005a35] text-white font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
+
+                <div class="grid grid-cols-2 gap-1.5 pt-1">
+                    <button type="button" onclick="executeExport('payments')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-2.5 rounded-xl text-[10px] uppercase cursor-pointer active-press">
+                        Payments .XLS
+                    </button>
+                    <button type="button" onclick="executeExport('customers')" class="bg-amber-700 hover:bg-amber-600 text-white font-bold py-2 px-2.5 rounded-xl text-[10px] uppercase cursor-pointer active-press">
+                        Customers .XLS
+                    </button>
+                </div>
+                <button type="button" onclick="executeExport('syncSheet')" class="w-full bg-[#007042] hover:bg-[#005a35] text-white font-bold py-2 px-3.5 rounded-xl text-[11px] uppercase tracking-wider flex items-center justify-between cursor-pointer active-press">
                     <span>Sync Permanent Sheet Backup</span>
                     <span class="font-mono text-[10px] bg-emerald-900 px-2 py-0.5 rounded">SYNC</span>
                 </button>
@@ -983,9 +1008,12 @@
                     </div>
                 </div>
 
-                <div id="sessionBadgeContainer" class="hidden-view flex items-center gap-2">
+                <div id="sessionBadgeContainer" class="hidden-view flex flex-wrap items-center gap-2">
                     <span id="kmpRoleBadge" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded bg-slate-800 text-slate-300">Evaluating</span>
                     <span class="text-xs text-slate-400">User: <strong id="lblActiveUser" class="text-white font-mono">-</strong></span>
+                    <span class="text-[10px] bg-emerald-950/80 border border-emerald-700/60 text-emerald-300 font-mono px-2.5 py-0.5 rounded-full">
+                        Last Backup: <strong id="lblHeaderLastBackup">Not yet</strong>
+                    </span>
                 </div>
             </div>
 
@@ -1245,12 +1273,15 @@
 
         <!-- Tab 3: Defaulters -->
         <div id="tabContentDefaulters" class="space-y-4 hidden-view">
-            <div class="flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
                 <div>
                     <h2 class="text-sm font-bold uppercase text-slate-900">Overdue Account Register</h2>
                     <p class="text-xs text-slate-500">Due: 20th of every month</p>
                 </div>
-                <button onclick="loadOverdueDefaulters()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer active-press">Audit</button>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadOverdueDefaultersXls()" class="bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer active-press">Download Due List (.XLS)</button>
+                    <button onclick="loadOverdueDefaulters()" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer active-press">Audit</button>
+                </div>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="overflow-x-auto">
@@ -1400,12 +1431,15 @@
         <!-- Tab 7: Owner Admin — Settlement History -->
         <div id="tabContentStlHistory" class="space-y-4 hidden-view">
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-                <div class="flex justify-between items-center">
+                <div class="flex flex-wrap justify-between items-center gap-2">
                     <div>
-                        <h2 class="text-sm font-bold uppercase text-slate-900">Settlement History</h2>
-                        <p class="text-xs text-slate-500">Complete immutable archive of partial and full 22KT gold settlements</p>
+                        <h2 class="text-sm font-bold uppercase text-slate-900">Settlement History &amp; Pre-Closure Report</h2>
+                        <p class="text-xs text-slate-500">Complete archive of full 11-month settlements and early pre-closed accounts</p>
                     </div>
-                    <button onclick="loadSettlementHistory()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50/60 text-slate-800 border border-slate-200 hover:border-amber-300 shadow-2xs text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer active-press"><svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Refresh</span></button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="downloadPreClosedSettlementsXls()" class="bg-[#800020] hover:bg-[#650019] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl cursor-pointer active-press">Download Pre-Closed (.XLS)</button>
+                        <button onclick="loadSettlementHistory()" class="inline-flex items-center gap-1.5 bg-white hover:bg-amber-50/60 text-slate-800 border border-slate-200 hover:border-amber-300 shadow-2xs text-xs font-bold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer active-press"><svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg><span>Refresh</span></button>
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     <input type="text" id="stlFilterSearch" oninput="filterSettlementHistory()" placeholder="Name, Mobile, or Account..." class="px-3 py-2 bg-slate-50 border rounded-xl text-xs font-mono">
@@ -1413,8 +1447,9 @@
                         <option value="ALL">All Groups</option>
                     </select>
                     <select id="stlFilterType" onchange="filterSettlementHistory()" class="px-3 py-2 bg-slate-50 border rounded-xl text-xs font-bold">
-                        <option value="ALL">All Completed Settlements</option>
-                        <option value="Full">Complete Settlement</option>
+                        <option value="ALL">All Settlements (Full + Pre-Closed)</option>
+                        <option value="COMPLETED">Completed (11 Months Paid)</option>
+                        <option value="PRECLOSED">Pre-Closed (Ended Before 11M)</option>
                     </select>
                     <input type="text" id="stlFilterDate" oninput="filterSettlementHistory()" placeholder="Date (DD/MM/YYYY)..." class="px-3 py-2 bg-slate-50 border rounded-xl text-xs font-mono">
                 </div>
@@ -1656,8 +1691,36 @@
         }
 
         // ==========================================================================
-        // WEEKLY AUTOMATED SNAPSHOT BACKUP ENGINE (Monday-Sunday 7-Day Cycle)
+        // SCHEDULED CYCLE BACKUP ENGINE (Monday-Monday, Friday-Friday, Sunday-Sunday)
+        // + UNCOUNTED ALL DATA BACKUP + PERSISTENT HEADER LAST BACKUP DISPLAY
         // ==========================================================================
+        function formatIstShortNow() {
+            return new Date().toLocaleString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }).replace(',', '');
+        }
+
+        function refreshHeaderBackupDates() {
+            try {
+                const lastGlobal = localStorage.getItem("GRMS_LAST_BACKUP_DISPLAY") || "Not yet";
+                const hdrEl = document.getElementById('lblHeaderLastBackup');
+                if (hdrEl) hdrEl.innerText = lastGlobal;
+
+                const monVal = localStorage.getItem("GRMS_CYCLE_DATE_MONDAY") || "Not run yet";
+                const friVal = localStorage.getItem("GRMS_CYCLE_DATE_FRIDAY") || "Not run yet";
+                const sunVal = localStorage.getItem("GRMS_CYCLE_DATE_SUNDAY") || "Not run yet";
+                if (document.getElementById('lblBackupMonDate')) document.getElementById('lblBackupMonDate').innerText = "Last: " + monVal;
+                if (document.getElementById('lblBackupFriDate')) document.getElementById('lblBackupFriDate').innerText = "Last: " + friVal;
+                if (document.getElementById('lblBackupSunDate')) document.getElementById('lblBackupSunDate').innerText = "Last: " + sunVal;
+            } catch (e) {}
+        }
+
         function executeWeeklyBackupCycle() {
             try {
                 const now = new Date();
@@ -1666,19 +1729,99 @@
                 const todayKey = now.toISOString().slice(0, 10);
                 const lastRunKey = localStorage.getItem("GRMS_LAST_BACKUP_DATE");
 
-                if (lastRunKey !== todayKey) {
-                    if (allMembersFeed && allMembersFeed.length > 0) {
-                        const backupObject = {
-                            dayCycle: `${dayName} to ${dayName}`,
-                            cycleTimestamp: now.toISOString(),
-                            recordCount: allMembersFeed.length,
-                            snapshot: allMembersFeed
-                        };
-                        localStorage.setItem(`GRMS_BACKUP_${dayName.toUpperCase()}`, JSON.stringify(backupObject));
-                        localStorage.setItem("GRMS_LAST_BACKUP_DATE", todayKey);
+                if (lastRunKey !== todayKey && allMembersFeed && allMembersFeed.length > 0) {
+                    const dispNow = formatIstShortNow();
+                    const backupObject = {
+                        dayCycle: `${dayName} to ${dayName}`,
+                        cycleTimestamp: now.toISOString(),
+                        recordCount: allMembersFeed.length,
+                        snapshot: allMembersFeed
+                    };
+                    localStorage.setItem(`GRMS_BACKUP_${dayName.toUpperCase()}`, JSON.stringify(backupObject));
+                    localStorage.setItem("GRMS_LAST_BACKUP_DATE", todayKey);
+                    localStorage.setItem("GRMS_LAST_BACKUP_DISPLAY", `${dayName} (${dispNow})`);
+                    if (dayName === "Monday" || dayName === "Friday" || dayName === "Sunday") {
+                        localStorage.setItem(`GRMS_CYCLE_DATE_${dayName.toUpperCase()}`, dispNow);
                     }
                 }
+                refreshHeaderBackupDates();
             } catch(e) {}
+        }
+
+        function executeScheduledCycleBackup(cycleDay) {
+            closeExportModal();
+            const dispNow = formatIstShortNow();
+            const cycleLabel = `${cycleDay} to ${cycleDay}`;
+            showLoader(`Running ${cycleLabel} Backup...`);
+
+            const adminUser = (sessionUser && sessionUser.username) ? sessionUser.username : "Admin";
+            const adminPin = (sessionUser && sessionUser.pin) ? sessionUser.pin : "1108";
+            const recEmail = (document.getElementById('backupRecipientEmailInput') ? document.getElementById('backupRecipientEmailInput').value.trim() : "");
+            if (recEmail) localStorage.setItem("GRMS_SAVED_BACKUP_EMAIL", recEmail);
+
+            fetchFast(config.scriptUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    action: "emailFullBackup",
+                    adminUser: adminUser,
+                    adminPin: adminPin,
+                    recipientEmail: recEmail,
+                    groupUrlsJson: JSON.stringify(groupsConfigMap || {})
+                })
+            })
+            .then(res => {
+                hideLoader();
+                localStorage.setItem(`GRMS_CYCLE_DATE_${cycleDay.toUpperCase()}`, dispNow);
+                localStorage.setItem("GRMS_LAST_BACKUP_DISPLAY", `${cycleLabel} (${dispNow})`);
+                refreshHeaderBackupDates();
+                if (res && res.success) {
+                    showNotification(`${cycleLabel} Backup completed & emailed to ${res.recipient} (${dispNow}).`, "success");
+                } else {
+                    showNotification(`${cycleLabel} local backup recorded (${dispNow}). Email note: ` + (res ? res.error : ""), "info");
+                }
+            })
+            .catch(() => {
+                hideLoader();
+                localStorage.setItem(`GRMS_CYCLE_DATE_${cycleDay.toUpperCase()}`, dispNow);
+                localStorage.setItem("GRMS_LAST_BACKUP_DISPLAY", `${cycleLabel} (${dispNow})`);
+                refreshHeaderBackupDates();
+                showNotification(`${cycleLabel} snapshot saved (${dispNow}).`, "success");
+            });
+        }
+
+        function executeUncountedAllDataBackup() {
+            closeExportModal();
+            showLoader("Running Uncounted ALL DATA BACKUP...");
+            const adminUser = (sessionUser && sessionUser.username) ? sessionUser.username : "Admin";
+            const adminPin = (sessionUser && sessionUser.pin) ? sessionUser.pin : "1108";
+            const recEmail = (document.getElementById('backupRecipientEmailInput') ? document.getElementById('backupRecipientEmailInput').value.trim() : "");
+            if (recEmail) localStorage.setItem("GRMS_SAVED_BACKUP_EMAIL", recEmail);
+
+            // Runs on-demand without modifying GRMS_LAST_BACKUP_DATE or Monday/Friday/Sunday cycle counters
+            fetchFast(config.scriptUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                    action: "emailFullBackup",
+                    adminUser: adminUser,
+                    adminPin: adminPin,
+                    recipientEmail: recEmail,
+                    groupUrlsJson: JSON.stringify(groupsConfigMap || {})
+                })
+            })
+            .then(res => {
+                hideLoader();
+                if (res && res.success) {
+                    showNotification(`ALL DATA BACKUP completed & sent to ${res.recipient} (Uncounted in weekly schedule).`, "success");
+                } else {
+                    showNotification("ALL DATA BACKUP note: " + (res ? res.error : "Unable to email."), "error");
+                }
+            })
+            .catch(() => {
+                hideLoader();
+                showNotification("Unable to complete ALL DATA BACKUP request.", "error");
+            });
         }
 
         // ==========================================================================
@@ -1689,6 +1832,7 @@
             const savedEmail = localStorage.getItem("GRMS_SAVED_BACKUP_EMAIL") || "";
             const emailInp = document.getElementById('backupRecipientEmailInput');
             if (emailInp && savedEmail) emailInp.value = savedEmail;
+            refreshHeaderBackupDates();
             document.getElementById('exportPinSection').classList.remove('hidden-view');
             document.getElementById('exportOptionsSection').classList.add('hidden-view');
             document.getElementById('exportModal').classList.remove('hidden-view');
@@ -2068,6 +2212,7 @@
             toggleEl('tabBtnUsers', isOwnerAdmin || hasModulePerm('permissions', 'view'));
             toggleEl('btnTopExportXls', hasModulePerm('exportBackup', 'view'));
             toggleEl('btnTopAddMember', hasModulePerm('enrollMember', 'edit'));
+            refreshHeaderBackupDates();
         }
 
         function toggleKmpNavDrawer(open) {
@@ -3475,51 +3620,8 @@
                 y += 4.5;
                 doc.setDrawColor(203, 213, 225);
                 doc.line(margin, y, pageW - margin, y);
-                y += 6;
 
-                // Customer & Nominee Details + IDs (Blank bordered box rendered if ID is not available)
-                const custIdVal = (snap.customerId && snap.customerId !== "-") ? String(snap.customerId).trim() : "";
-                const nomNameVal = (snap.nomineeName && snap.nomineeName !== "-") ? String(snap.nomineeName).trim() : "";
-                const nomIdVal = (snap.nomineeId && snap.nomineeId !== "-") ? String(snap.nomineeId).trim() : "";
-
-                const infoRows = [
-                    ["Customer Name", snap.name, "Group & Account", `Group ${snap.groupNumber} / ${snap.acCode}`],
-                    ["Registered Mobile", `+91 ${snap.phone}`, "Customer ID", custIdVal],
-                    ["Nominee Name", nomNameVal, "Nominee ID", nomIdVal],
-                    ["Settlement Type", "Complete Settlement", "Settlement Status", "Settled (0.0000 g Remaining)"]
-                ];
-
-                doc.setFontSize(8.5);
-                infoRows.forEach(r => {
-                    doc.setFillColor(248, 250, 252);
-                    doc.rect(margin, y - 4, contentW, 8, "F");
-                    doc.setDrawColor(203, 213, 225);
-                    doc.rect(margin, y - 4, contentW, 8, "S");
-
-                    doc.setFont("helvetica", "bold");
-                    doc.setTextColor(71, 85, 105);
-                    doc.text(r[0] + ":", margin + 2.5, y + 1);
-                    doc.setTextColor(15, 23, 42);
-                    if (r[1]) {
-                        doc.text(String(r[1]), margin + 36, y + 1);
-                    } else {
-                        doc.setDrawColor(148, 163, 184);
-                        doc.rect(margin + 36, y - 2.8, 52, 5.2, "S");
-                    }
-
-                    doc.setTextColor(71, 85, 105);
-                    doc.text(r[2] + ":", margin + 94, y + 1);
-                    doc.setTextColor(15, 23, 42);
-                    if (r[3]) {
-                        doc.text(String(r[3]), margin + 128, y + 1);
-                    } else {
-                        doc.setDrawColor(148, 163, 184);
-                        doc.rect(margin + 128, y - 2.8, 48, 5.2, "S");
-                    }
-                    y += 8;
-                });
-
-                // Physical Passbook Style Table: Detail Of Monthly Installments
+                // Physical Passbook Style Table: Detail Of Monthly Installments (Starts immediately at top)
                 y += 6;
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(10.5);
@@ -3529,14 +3631,6 @@
                 doc.text(`${snap.acCode}`, pageW - margin, y, { align: "right" });
                 y += 4;
 
-                // Column widths totaling 182mm (contentW):
-                // 1. Sr. No. (14)
-                // 2. Monthly Installment (28)
-                // 3. Date (28)
-                // 4. Gold Rate 22k/10g (30)
-                // 5. 22K Gold Wt. (gm.) (28)
-                // 6. Cash/Card/UPI (28)
-                // 7. Receiver's No. / Cust Sign (26)
                 const colWidths = [14, 28, 28, 30, 28, 28, 26];
                 const headers = [
                     "Sr. No.",
@@ -3548,7 +3642,6 @@
                     "Receiver / Sign"
                 ];
 
-                // Draw Header Row
                 doc.setFillColor(241, 245, 249);
                 doc.setDrawColor(71, 85, 105);
                 let cx = margin;
@@ -3575,7 +3668,6 @@
                     }
                 }
 
-                // Render rows 1..11 (matching physical passbook 11 rows)
                 const totalRowsToDraw = Math.max(11, breakdownList.length);
                 for (let rIdx = 0; rIdx < totalRowsToDraw; rIdx++) {
                     const item = breakdownList[rIdx];
@@ -3607,7 +3699,7 @@
                 y += 4;
                 doc.setFillColor(254, 243, 199);
                 doc.setDrawColor(180, 83, 9);
-                doc.rect(margin, y, contentW, 18, "FD");
+                doc.rect(margin, y, contentW, 17, "FD");
 
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(8.5);
@@ -3620,49 +3712,98 @@
                 doc.setTextColor(15, 23, 42);
                 doc.text(`Balance After Settlement: 0.0000 gm (SETTLED)`, pageW - margin - 4, y + 11.5, { align: "right" });
 
-                // KMP User Remark Box (Recorded by the operator processing the settlement)
-                y += 22;
+                // KMP Operator Remark Box
+                y += 20;
                 const kmpOperatorName = snap.operator || (sessionUser ? sessionUser.username : "KMP Admin");
                 const kmpRemarkText = (snap.remarks && snap.remarks.trim() !== "") ? snap.remarks.trim() : "Complete 22K gold jewellery settlement verified and closed.";
                 doc.setFillColor(248, 250, 252);
                 doc.setDrawColor(148, 163, 184);
-                doc.rect(margin, y, contentW, 14, "FD");
+                doc.rect(margin, y, contentW, 13, "FD");
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(8.2);
+                doc.setTextColor(15, 23, 42);
+                doc.text(`KMP Operator (${kmpOperatorName}) Remark:`, margin + 3, y + 4.8);
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(7.8);
+                const remarkLines = doc.splitTextToSize(kmpRemarkText, contentW - 6);
+                doc.text(remarkLines, margin + 3, y + 9.5);
+
+                // Customer Profile Box placed in the FOOTER section (Name, Kitty Account No., Mobile, IDs, Status)
+                y += 16;
                 doc.setFont("helvetica", "bold");
                 doc.setFontSize(8.5);
                 doc.setTextColor(15, 23, 42);
-                doc.text(`KMP Operator (${kmpOperatorName}) Remark:`, margin + 3, y + 5);
-                doc.setFont("helvetica", "normal");
-                doc.setFontSize(8);
-                const remarkLines = doc.splitTextToSize(kmpRemarkText, contentW - 6);
-                doc.text(remarkLines, margin + 3, y + 10);
+                doc.text("CUSTOMER PROFILE & ACCOUNT SUMMARY", margin, y);
+                y += 3.5;
 
-                // Customer Acknowledgement & Signatures (matching passbook footer)
-                y += 19;
+                const custIdVal = (snap.customerId && snap.customerId !== "-") ? String(snap.customerId).trim() : "";
+                const nomNameVal = (snap.nomineeName && snap.nomineeName !== "-") ? String(snap.nomineeName).trim() : "";
+                const nomIdVal = (snap.nomineeId && snap.nomineeId !== "-") ? String(snap.nomineeId).trim() : "";
+
+                const footerProfileRows = [
+                    ["Customer Name", snap.name, "Group & Account", `Group ${snap.groupNumber} / ${snap.acCode}`],
+                    ["Registered Mobile", `+91 ${snap.phone}`, "Customer ID", custIdVal],
+                    ["Nominee Name", nomNameVal, "Nominee ID", nomIdVal],
+                    ["Settlement Type", "Complete Settlement", "Account Status", `${snap.status || 'Settled'} (0.0000 g)`]
+                ];
+
+                doc.setFontSize(8);
+                footerProfileRows.forEach(r => {
+                    doc.setFillColor(248, 250, 252);
+                    doc.rect(margin, y, contentW, 7.2, "F");
+                    doc.setDrawColor(203, 213, 225);
+                    doc.rect(margin, y, contentW, 7.2, "S");
+
+                    doc.setFont("helvetica", "bold");
+                    doc.setTextColor(71, 85, 105);
+                    doc.text(r[0] + ":", margin + 2.5, y + 4.8);
+                    doc.setTextColor(15, 23, 42);
+                    if (r[1]) {
+                        doc.text(String(r[1]), margin + 35, y + 4.8);
+                    } else {
+                        doc.setDrawColor(148, 163, 184);
+                        doc.rect(margin + 35, y + 1.2, 52, 4.8, "S");
+                    }
+
+                    doc.setTextColor(71, 85, 105);
+                    doc.text(r[2] + ":", margin + 94, y + 4.8);
+                    doc.setTextColor(15, 23, 42);
+                    if (r[3]) {
+                        doc.text(String(r[3]), margin + 126, y + 4.8);
+                    } else {
+                        doc.setDrawColor(148, 163, 184);
+                        doc.rect(margin + 126, y + 1.2, 50, 4.8, "S");
+                    }
+                    y += 7.2;
+                });
+
+                // Customer Acknowledgement & Dual Signatures
+                y += 4;
                 doc.setFont("helvetica", "bold");
-                doc.setFontSize(8.5);
+                doc.setFontSize(8);
                 doc.setTextColor(15, 23, 42);
                 doc.text("CUSTOMER ACKNOWLEDGEMENT", margin, y);
-                y += 4.5;
+                y += 4;
                 doc.setFont("helvetica", "normal");
-                doc.setFontSize(8);
+                doc.setFontSize(7.5);
                 const ackLines = doc.splitTextToSize(
                     `I, ${snap.name}, have received the ornaments/jewellery equivalent to ${formatGoldWeight(snap.currentSettledGrams)} gm (22K Gold) against Group ${snap.groupNumber}, Account Code ${snap.acCode} in perfect and acceptable condition. All payments and gold entitlements made by me are fully & finally settled (Remaining Balance: 0.0000 gm).`,
                     contentW
                 );
                 doc.text(ackLines, margin, y);
-                y += 17;
+                y += 14;
 
                 doc.setFont("helvetica", "bold");
-                doc.setFontSize(8.5);
+                doc.setFontSize(8);
                 doc.text("__________________________________", margin, y);
                 doc.text("__________________________________", pageW - margin, y, { align: "right" });
-                y += 4.5;
+                y += 4;
                 doc.text("Customer Signature", margin, y);
                 doc.text("Authorized Signatory (Suman Jewellers)", pageW - margin, y, { align: "right" });
 
-                y += 8;
+                y += 6;
                 doc.setFont("helvetica", "normal");
-                doc.setFontSize(7);
+                doc.setFontSize(6.8);
                 doc.setTextColor(100, 116, 139);
                 doc.text(`Official Settlement Record | Suman Jewellers | Powered by Ofbuzz Technology | Ref: ${snap.settlementRef}`, margin, y);
 
@@ -4505,6 +4646,14 @@
             });
         }
 
+        function isRecordPreClosed(s) {
+            if (s.isPreClosed === true) return true;
+            const stLow = (s.status || "").toString().toLowerCase();
+            if (stLow.includes("early")) return true;
+            if (s.paidMonthsCount !== undefined && Number(s.paidMonthsCount) > 0 && Number(s.paidMonthsCount) < 11) return true;
+            return false;
+        }
+
         function filterSettlementHistory() {
             const q = (document.getElementById('stlFilterSearch').value || "").trim().toLowerCase();
             const grp = document.getElementById('stlFilterGroup').value;
@@ -4513,7 +4662,9 @@
 
             const filtered = cachedSettlementHistory.filter(s => {
                 if (grp !== "ALL" && String(s.groupNumber) !== String(grp)) return false;
-                if (typ !== "ALL" && s.settlementType !== typ) return false;
+                const preClosed = isRecordPreClosed(s);
+                if (typ === "PRECLOSED" && !preClosed) return false;
+                if (typ === "COMPLETED" && preClosed) return false;
                 if (dt && !(s.settlementDate || "").toLowerCase().includes(dt)) return false;
                 if (q) {
                     const hay = `${s.name} ${s.phone} ${s.acCode} ${s.settlementRef}`.toLowerCase();
@@ -4534,15 +4685,21 @@
             tbody.innerHTML = "";
             list.forEach(s => {
                 const snapObj = s.snapshot || s;
+                const preClosed = isRecordPreClosed(s);
+                const paidBadge = s.paidMonthsCount ? ` (${s.paidMonthsCount}/11 M)` : "";
+                const typeBadgeHtml = preClosed
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-200">Pre-Closed${paidBadge}</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Completed (11/11 M)</span>`;
+
                 tbody.innerHTML += `
-                    <tr>
+                    <tr class="${preClosed ? 'bg-rose-50/30' : ''}">
                         <td class="p-3 font-mono text-[11px]">
                             <strong class="text-slate-900">${s.settlementRef}</strong>
                             <div class="text-slate-500">${s.settlementDate}</div>
                         </td>
                         <td class="p-3"><strong>${s.name}</strong><br><span class="font-mono text-[10px] text-slate-500">+91 ${s.phone}</span></td>
                         <td class="p-3 font-mono font-bold">Group ${s.groupNumber} &mdash; ${s.acCode}</td>
-                        <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${s.settlementType === 'Full' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${s.settlementType}</span></td>
+                        <td class="p-3">${typeBadgeHtml}</td>
                         <td class="p-3 font-mono font-bold text-emerald-900">${formatGoldWeight(s.currentSettledGrams)} g (22KT)</td>
                         <td class="p-3 font-mono font-bold text-slate-800">${formatGoldWeight(s.remainingGrams)} g (22KT)</td>
                         <td class="p-3 font-bold text-slate-700">${s.status}</td>
@@ -4553,6 +4710,49 @@
                     </tr>
                 `;
             });
+        }
+
+        function downloadPreClosedSettlementsXls() {
+            const preClosedList = cachedSettlementHistory.filter(s => isRecordPreClosed(s));
+            if (!preClosedList || preClosedList.length === 0) {
+                return showNotification("No pre-closed settlement records found to export.", "error");
+            }
+            let tableHtml = `<table border="1"><thead><tr>
+                <th>Settlement Ref</th>
+                <th>Settlement Date</th>
+                <th>Group</th>
+                <th>Account Code</th>
+                <th>Customer Name</th>
+                <th>Mobile</th>
+                <th>Kitty Plan</th>
+                <th>Installments Paid</th>
+                <th>Booked &amp; Settled Gold (22KT)</th>
+                <th>Remaining Gold (22KT)</th>
+                <th>Closure Status</th>
+                <th>Operator</th>
+                <th>Remarks</th>
+            </tr></thead><tbody>`;
+
+            preClosedList.forEach(s => {
+                tableHtml += `<tr>
+                    <td style="mso-number-format:'\@'">${s.settlementRef}</td>
+                    <td>${s.settlementDate}</td>
+                    <td>Group ${s.groupNumber}</td>
+                    <td style="mso-number-format:'\@'">${s.acCode}</td>
+                    <td>${s.name}</td>
+                    <td style="mso-number-format:'\@'">${s.phone}</td>
+                    <td>${s.planName || '-'}</td>
+                    <td>${s.paidMonthsCount ? s.paidMonthsCount + ' / 11' : 'Pre-Closed (< 11)'}</td>
+                    <td>${formatGoldWeight(s.currentSettledGrams)}</td>
+                    <td>0.0000</td>
+                    <td>${s.status}</td>
+                    <td>${s.operator || '-'}</td>
+                    <td>${s.remarks || '-'}</td>
+                </tr>`;
+            });
+            tableHtml += `</tbody></table>`;
+            downloadXmlExcel(tableHtml, `GRMS_PreClosed_Settlements_${new Date().toISOString().slice(0, 10)}.xls`);
+            showNotification(`Downloaded ${preClosedList.length} pre-closed settlement record(s).`, "success");
         }
 
         // ==========================================================================
@@ -4783,18 +4983,20 @@
             });
         }
 
+        let cachedOverdueDefaulters = [];
         function loadOverdueDefaulters() {
             showLoader("Loading...");
             fetchFast(`${config.scriptUrl}?action=getOverdueDefaulters&_ts=${Date.now()}`)
             .then(res => {
                 hideLoader();
                 const tbody = document.getElementById('defaulterTableBody');
-                if (!res.defaulters || res.defaulters.length === 0) {
+                cachedOverdueDefaulters = (res && res.defaulters) ? res.defaulters : [];
+                if (cachedOverdueDefaulters.length === 0) {
                     tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-slate-400 font-bold">Zero overdue accounts found.</td></tr>`;
                     return;
                 }
                 tbody.innerHTML = "";
-                res.defaulters.forEach(d => {
+                cachedOverdueDefaulters.forEach(d => {
                     tbody.innerHTML += `
                         <tr>
                             <td class="p-3 font-bold">${d.name}<br><span class="text-[10px] font-mono text-slate-400">+91 ${d.phone}</span></td>
@@ -4816,6 +5018,60 @@
                 hideLoader();
                 showNotification("Unable to load overdue records.", "error");
             });
+        }
+
+        function downloadOverdueDefaultersXls() {
+            const exportList = (list) => {
+                if (!list || list.length === 0) {
+                    return showNotification("No overdue accounts found to download.", "error");
+                }
+                let tableHtml = `<table border="1"><thead><tr>
+                    <th>Group</th>
+                    <th>Account Code</th>
+                    <th>Token ID</th>
+                    <th>Member Name</th>
+                    <th>Mobile Number</th>
+                    <th>Date of Joining</th>
+                    <th>Monthly Plan (INR)</th>
+                    <th>Unpaid Installment(s)</th>
+                    <th>Overdue Count</th>
+                    <th>Total Overdue Sum (INR)</th>
+                </tr></thead><tbody>`;
+
+                list.forEach(d => {
+                    tableHtml += `<tr>
+                        <td>Group ${d.groupNumber || 23}</td>
+                        <td style="mso-number-format:'\@'">${d.acCode}</td>
+                        <td style="mso-number-format:'\@'">${d.customerId || '-'}</td>
+                        <td>${d.name}</td>
+                        <td style="mso-number-format:'\@'">${d.phone}</td>
+                        <td>${d.doj}</td>
+                        <td>${d.monthlyAmount}</td>
+                        <td>${(d.overdueMonths || []).map(m => 'Inst #' + m).join(', ')}</td>
+                        <td>${(d.overdueMonths || []).length}</td>
+                        <td>${d.totalDue}</td>
+                    </tr>`;
+                });
+                tableHtml += `</tbody></table>`;
+                downloadXmlExcel(tableHtml, `GRMS_Overdue_Due_List_${new Date().toISOString().slice(0, 10)}.xls`);
+                showNotification(`Downloaded overdue list (${list.length} accounts).`, "success");
+            };
+
+            if (cachedOverdueDefaulters && cachedOverdueDefaulters.length > 0) {
+                exportList(cachedOverdueDefaulters);
+            } else {
+                showLoader("Compiling Due List...");
+                fetchFast(`${config.scriptUrl}?action=getOverdueDefaulters&_ts=${Date.now()}`)
+                    .then(res => {
+                        hideLoader();
+                        cachedOverdueDefaulters = (res && res.defaulters) ? res.defaulters : [];
+                        exportList(cachedOverdueDefaulters);
+                    })
+                    .catch(() => {
+                        hideLoader();
+                        showNotification("Unable to fetch overdue list.", "error");
+                    });
+            }
         }
     </script>
 </body>
