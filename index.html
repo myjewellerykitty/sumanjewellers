@@ -1428,6 +1428,35 @@
             });
         }
 
+                function getSchemeMonthLabel(dojStr, installmentNum) {
+            const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const mIdx = parseInt(installmentNum, 10) || 1;
+            const ordSuffix = (n) => {
+                if (n % 100 >= 11 && n % 100 <= 13) return n + "th";
+                if (n % 10 === 1) return n + "st";
+                if (n % 10 === 2) return n + "nd";
+                if (n % 10 === 3) return n + "rd";
+                return n + "th";
+            };
+            let baseMonth = -1;
+            if (dojStr && dojStr !== "-") {
+                const s = String(dojStr).trim();
+                const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+                const ymd = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+                if (dmy) baseMonth = parseInt(dmy[2], 10) - 1;
+                else if (ymd) baseMonth = parseInt(ymd[2], 10) - 1;
+                else {
+                    const dt = new Date(s);
+                    if (!isNaN(dt.getTime())) baseMonth = dt.getMonth();
+                }
+            }
+            if (baseMonth >= 0 && baseMonth <= 11) {
+                const targetMonthName = months[(baseMonth + (mIdx - 1)) % 12];
+                return `For ${targetMonthName} (${ordSuffix(mIdx)} Month)`;
+            }
+            return `For ${ordSuffix(mIdx)} Month`;
+        }
+
         function renderDetailedStatementModal(stmt) {
             const p = stmt.profile;
             const txs = stmt.transactions || [];
@@ -1519,7 +1548,7 @@
                         <tr class="border-b border-slate-100">
                             <td class="p-2 font-mono font-bold">#${t.month}</td>
                             <td class="p-2 font-mono">₹${Number(t.amount).toLocaleString('en-IN')}</td>
-                            <td class="p-2 font-mono text-[10px]">${formatDisplayDateTime(t.date)}</td>
+                            <td class="p-2 font-mono text-[10px]">${formatDisplayDateTime(t.date)} <span class="text-amber-800 font-bold">&bull; ${getSchemeMonthLabel(p.doj, t.month)}</span></td>
                             <td class="p-2 font-mono text-[10px]">${t.utr || '-'}</td>
                             <td class="p-2 font-bold">${t.status}</td>
                             <td class="p-2 font-mono">${formatGoldRate(t.rate)}</td>
@@ -1578,9 +1607,8 @@
                         <div class="bg-amber-50 p-2 rounded-lg"><span class="text-amber-700 block text-[9px] uppercase font-bold">Pending</span><strong class="font-mono text-amber-900">${pendingCount}</strong></div>
                         <div class="bg-slate-50 p-2 rounded-lg"><span class="text-slate-400 block text-[9px] uppercase font-bold">Remaining</span><strong class="font-mono">${remainingCount}</strong></div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] pt-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-1">
                         <div class="bg-slate-50 p-2 rounded-lg"><span class="text-slate-400 block text-[9px] uppercase font-bold">Total Deposited</span><strong class="font-mono text-slate-900">₹${depositedAmt.toLocaleString('en-IN')}</strong></div>
-                        <div class="bg-slate-50 p-2 rounded-lg"><span class="text-slate-400 block text-[9px] uppercase font-bold">Remaining Payable</span><strong class="font-mono text-slate-900">₹${remainingPayableAmt.toLocaleString('en-IN')}</strong></div>
                         <div class="bg-amber-50 p-2 rounded-lg"><span class="text-amber-800 block text-[9px] uppercase font-bold">Payment Due Date</span><strong class="text-amber-950">Due: 20th of every month</strong></div>
                     </div>
                 </div>
@@ -1588,14 +1616,10 @@
                 <!-- Gold Summary (22KT) -->
                 <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 space-y-2">
                     <h4 class="text-[11px] font-black text-amber-950 uppercase tracking-wider border-b border-amber-200 pb-1">Gold Summary (22KT)</h4>
-                    <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="grid grid-cols-2 gap-2 text-center">
                         <div class="bg-white p-2.5 rounded-lg border border-amber-100">
                             <span class="text-[9px] text-slate-500 uppercase font-bold block">Booked Gold (22KT)</span>
                             <strong class="font-mono text-xs sm:text-sm text-slate-900">${formatGoldWeight(bookedGrams)} g (22KT)</strong>
-                        </div>
-                        <div class="bg-white p-2.5 rounded-lg border border-amber-100">
-                            <span class="text-[9px] text-slate-500 uppercase font-bold block">Settled Gold (22KT)</span>
-                            <strong class="font-mono text-xs sm:text-sm text-slate-900">${formatGoldWeight(settledGrams)} g (22KT)</strong>
                         </div>
                         <div class="bg-white p-2.5 rounded-lg border border-amber-200">
                             <span class="text-[9px] text-amber-800 uppercase font-bold block">Remaining Gold (22KT)</span>
