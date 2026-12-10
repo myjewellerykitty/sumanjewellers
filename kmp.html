@@ -1087,7 +1087,18 @@
 
     <!-- Main Workspace -->
     <main id="kmpMainView" class="hidden-view max-w-7xl mx-auto p-4 sm:p-6 space-y-5 flex-1 w-full">
-        
+                <!-- Gentle Non-Blocking Backup Reminder Alert Banner (No Lock / No Block) -->
+        <div id="backupReminderAlertBanner" class="hidden-view bg-amber-50 border border-amber-300 text-amber-950 rounded-2xl px-4 py-3 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="bg-amber-600 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded uppercase shrink-0">Backup Alert</span>
+                <span id="lblBackupReminderText" class="font-medium">Scheduled backup reminder: take your backup whenever convenient.</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="openExportModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-3 py-1.5 rounded-xl text-[11px] cursor-pointer active-press">Open Backup</button>
+                <button type="button" onclick="dismissBackupReminderBanner()" class="bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold px-2.5 py-1.5 rounded-xl text-[11px] cursor-pointer active-press">Dismiss</button>
+            </div>
+        </div>
+
         <!-- Tab 1: Directory -->
         <div id="tabContentMembers" class="space-y-4">
             <section class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
@@ -1701,6 +1712,41 @@
             }).replace(',', '');
         }
 
+
+        function dismissBackupReminderBanner() {
+            const el = document.getElementById('backupReminderAlertBanner');
+            if (el) el.classList.add('hidden-view');
+            try { sessionStorage.setItem("GRMS_REMINDER_DISMISSED_TODAY", new Date().toISOString().slice(0, 10)); } catch(e) {}
+        }
+
+        function checkNonBlockingBackupReminder() {
+            const el = document.getElementById('backupReminderAlertBanner');
+            const txtEl = document.getElementById('lblBackupReminderText');
+            if (!el || !txtEl) return;
+            try {
+                const todayKey = new Date().toISOString().slice(0, 10);
+                if (sessionStorage.getItem("GRMS_REMINDER_DISMISSED_TODAY") === todayKey) {
+                    el.classList.add('hidden-view');
+                    return;
+                }
+                const mon = localStorage.getItem("GRMS_CYCLE_DATE_MONDAY");
+                const fri = localStorage.getItem("GRMS_CYCLE_DATE_FRIDAY");
+                const sun = localStorage.getItem("GRMS_CYCLE_DATE_SUNDAY");
+                const dayIdx = new Date().getDay(); // 0=Sun, 1=Mon, 5=Fri
+                const pendingCycles = [];
+                if (!mon) pendingCycles.push("Monday");
+                if (!fri) pendingCycles.push("Friday");
+                if (!sun) pendingCycles.push("Sunday");
+
+                if ((dayIdx === 1 && !mon) || (dayIdx === 5 && !fri) || (dayIdx === 0 && !sun) || pendingCycles.length > 0) {
+                    txtEl.innerText = `Reminder: Scheduled backup pending (${pendingCycles.join(", ")}). Koi block ya rok nahi hai — jab chahein backup le sakte hain.`;
+                    el.classList.remove('hidden-view');
+                } else {
+                    el.classList.add('hidden-view');
+                }
+            } catch(e) {}
+        }
+
         function refreshHeaderBackupDates() {
             try {
                 const lastGlobal = localStorage.getItem("GRMS_LAST_BACKUP_DISPLAY") || "Not yet";
@@ -1714,6 +1760,7 @@
                 if (document.getElementById('lblBackupFriDate')) document.getElementById('lblBackupFriDate').innerText = "Last: " + friVal;
                 if (document.getElementById('lblBackupSunDate')) document.getElementById('lblBackupSunDate').innerText = "Last: " + sunVal;
             } catch (e) {}
+            checkNonBlockingBackupReminder();
         }
 
         function executeWeeklyBackupCycle() {
