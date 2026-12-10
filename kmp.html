@@ -1739,7 +1739,7 @@
                 if (!sun) pendingCycles.push("Sunday");
 
                 if ((dayIdx === 1 && !mon) || (dayIdx === 5 && !fri) || (dayIdx === 0 && !sun) || pendingCycles.length > 0) {
-                    txtEl.innerText = `Reminder: Scheduled backup pending (${pendingCycles.join(", ")}). Koi block ya rok nahi hai — jab chahein backup le sakte hain.`;
+                    txtEl.innerText = `Reminder: Scheduled backup pending (${pendingCycles.join(", ")}). No system block or restriction applies; you may run backup anytime.`;
                     el.classList.remove('hidden-view');
                 } else {
                     el.classList.add('hidden-view');
