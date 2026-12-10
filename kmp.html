@@ -453,32 +453,27 @@
         </div>
     </div>
 
-    <!-- Manual Counter Deposit Modal -->
-    <div id="manualDepositModal" class="hidden-view fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-8 px-3 z-50 overflow-y-auto">
-        <div class="bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 max-w-sm w-full animate-popup">
+    <!-- Manual Counter Deposit Modal (Sequential Next Installment + Single/Multiple Months) -->
+    <div id="manualDepositModal" class="hidden-view fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-6 px-3 z-50 overflow-y-auto">
+        <div class="bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 max-w-md w-full animate-popup max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-2 mb-3">
-                <h3 class="text-sm font-black text-slate-900 uppercase">Post Counter Deposit</h3>
-                <button onclick="closeManualDepositModal()" class="text-slate-400 hover:text-black font-bold cursor-pointer">&times;</button>
+                <div>
+                    <h3 class="text-sm font-black text-slate-900 uppercase">Post Counter Deposit</h3>
+                    <p id="lblDepositNextHint" class="text-[10px] font-bold text-amber-800 mt-0.5">Next Sequential Installment: #1</p>
+                </div>
+                <button onclick="closeManualDepositModal()" class="text-slate-400 hover:text-black font-bold cursor-pointer text-lg">&times;</button>
             </div>
             <form onsubmit="submitManualDeposit(event)" class="space-y-3 text-xs">
                 <div>
-                    <label class="font-bold text-slate-600 block mb-1">Installment Schedule <span class="text-rose-600">*</span></label>
-                    <select id="depositMonth" required class="w-full px-3 py-2 bg-slate-50 border rounded-lg font-bold">
-                        <option value="1">Installment 1</option>
-                        <option value="2">Installment 2</option>
-                        <option value="3">Installment 3</option>
-                        <option value="4">Installment 4</option>
-                        <option value="5">Installment 5</option>
-                        <option value="6">Installment 6</option>
-                        <option value="7">Installment 7</option>
-                        <option value="8">Installment 8</option>
-                        <option value="9">Installment 9</option>
-                        <option value="10">Installment 10</option>
-                        <option value="11">Installment 11 (Final)</option>
-                    </select>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="font-bold text-slate-700">Select Installment(s) (Sequential from Next Due) <span class="text-rose-600">*</span></label>
+                        <span id="lblDepositSelectedMonthsBadge" class="font-mono text-[10px] font-bold bg-amber-100 text-amber-950 px-2 py-0.5 rounded">1 Month</span>
+                    </div>
+                    <div id="depositMonthsGrid" class="grid grid-cols-4 gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5"></div>
+                    <p class="text-[10px] text-slate-500 mt-1">Paid installments are locked. Select next installment or consecutive upcoming months (e.g. 2, 3).</p>
                 </div>
                 <div>
-                    <label class="font-bold text-slate-600 block mb-1">Remittance Amount (INR) <span class="text-rose-600">*</span></label>
+                    <label class="font-bold text-slate-600 block mb-1">Total Remittance Amount (INR) <span class="text-rose-600">*</span></label>
                     <input type="number" id="depositAmount" required class="w-full px-3 py-2 bg-slate-50 border rounded-lg font-mono font-bold">
                 </div>
                 <div>
@@ -3960,9 +3955,121 @@
             });
         }
 
+        let depositPaidMonthsSet = new Set();
+        let depositNextAllowedMonth = 1;
+        let depositSelectedMonths = [];
+
+        function computeDepositLedgerState() {
+            depositPaidMonthsSet = new Set();
+            const rows = document.querySelectorAll('#memberTxTableBody tr');
+            rows.forEach(tr => {
+                const cells = tr.querySelectorAll('td');
+                if (cells.length >= 2) {
+                    const schedTxt = (cells[0].textContent || "").trim();
+                    const statusTxt = (cells[1].textContent || "").trim().toLowerCase();
+                    const match = schedTxt.match(/Installment\s+(\d+)/i);
+                    if (match) {
+                        const mNum = parseInt(match[1], 10);
+                        if (statusTxt === "paid" || statusTxt === "pending" || statusTxt === "reviewed") {
+                            depositPaidMonthsSet.add(mNum);
+                        }
+                    }
+                }
+            });
+
+            if (depositPaidMonthsSet.size === 0 && selectedMemberData && Number(selectedMemberData.paidCount) > 0) {
+                const pCnt = Number(selectedMemberData.paidCount);
+                for (let k = 1; k <= pCnt; k++) depositPaidMonthsSet.add(k);
+            }
+
+            let nextM = 1;
+            while (nextM <= config.schemeMonths && depositPaidMonthsSet.has(nextM)) {
+                nextM++;
+            }
+            depositNextAllowedMonth = nextM;
+            depositSelectedMonths = (nextM <= config.schemeMonths) ? [nextM] : [];
+        }
+
+        function renderDepositMonthsSelector() {
+            const grid = document.getElementById('depositMonthsGrid');
+            const hint = document.getElementById('lblDepositNextHint');
+            const badge = document.getElementById('lblDepositSelectedMonthsBadge');
+            const unitAmt = Number(selectedMemberData ? selectedMemberData.monthlyAmount : 0) || 0;
+
+            if (depositNextAllowedMonth > config.schemeMonths) {
+                hint.innerText = "All 11 installments are already paid/recorded for this account.";
+                grid.innerHTML = `<div class="col-span-4 text-center py-2 text-emerald-800 font-bold">All ${config.schemeMonths} Installments Completed</div>`;
+                badge.innerText = "0 Months";
+                document.getElementById('depositAmount').value = 0;
+                return;
+            }
+
+            hint.innerText = `Next Sequential Installment: #${depositNextAllowedMonth} (Already paid months are locked)`;
+            grid.innerHTML = "";
+
+            for (let m = 1; m <= config.schemeMonths; m++) {
+                const isAlreadyPaidOrPending = depositPaidMonthsSet.has(m);
+                const isBeforeNext = m < depositNextAllowedMonth;
+                const isLocked = isAlreadyPaidOrPending || isBeforeNext;
+                const isSelected = depositSelectedMonths.includes(m);
+
+                let cls = "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-65";
+                let statusTag = isAlreadyPaidOrPending ? "Paid" : "Locked";
+                let clickAttr = "";
+
+                if (!isLocked) {
+                    statusTag = isSelected ? "Selected" : "Select";
+                    clickAttr = `onclick="toggleDepositMonthSelection(${m})"`;
+                    cls = isSelected
+                        ? "bg-slate-900 text-white border-slate-900 cursor-pointer active-press shadow-xs"
+                        : "bg-white hover:bg-amber-50 text-slate-800 border-amber-300 cursor-pointer active-press";
+                }
+
+                grid.innerHTML += `
+                    <button type="button" ${clickAttr} class="p-2 rounded-lg border text-center flex flex-col items-center justify-center transition-all ${cls}">
+                        <span class="font-mono font-black text-xs ${isSelected ? 'text-amber-400' : ''}">Inst #${m}</span>
+                        <span class="text-[9px] font-bold uppercase mt-0.5">${statusTag}</span>
+                    </button>
+                `;
+            }
+
+            const count = depositSelectedMonths.length;
+            badge.innerText = count === 1
+                ? `Inst #${depositSelectedMonths[0]} (Single)`
+                : `${count} Months (${depositSelectedMonths.map(x => '#' + x).join(', ')})`;
+            document.getElementById('depositAmount').value = count * unitAmt;
+        }
+
+        function toggleDepositMonthSelection(m) {
+            if (m < depositNextAllowedMonth || depositPaidMonthsSet.has(m)) {
+                return showNotification(`Installment #${m} is already paid or locked. Sequential payment starts from #${depositNextAllowedMonth}.`, "error");
+            }
+
+            const idx = depositSelectedMonths.indexOf(m);
+            if (idx !== -1) {
+                // Deselecting month m also removes any later selected months so sequence stays contiguous
+                const kept = depositSelectedMonths.filter(x => x < m);
+                if (kept.length === 0) {
+                    return showNotification(`At least next installment #${depositNextAllowedMonth} must remain selected.`, "error");
+                }
+                depositSelectedMonths = kept;
+            } else {
+                // Enforce contiguous sequential selection from depositNextAllowedMonth (e.g. 2, then 3, then 4)
+                const maxCurr = depositSelectedMonths.length > 0 ? Math.max(...depositSelectedMonths) : (depositNextAllowedMonth - 1);
+                if (m === maxCurr + 1) {
+                    depositSelectedMonths.push(m);
+                    depositSelectedMonths.sort((a, b) => a - b);
+                } else if (m > maxCurr + 1) {
+                    return showNotification(`Sequential order required: select Installment #${maxCurr + 1} before #${m}.`, "error");
+                }
+            }
+            renderDepositMonthsSelector();
+        }
+
         function openManualDepositModal() {
             if (!selectedMemberData) return;
-            document.getElementById('depositAmount').value = selectedMemberData.monthlyAmount;
+            computeDepositLedgerState();
+            renderDepositMonthsSelector();
             document.getElementById('depositRate').value = "";
             document.getElementById('depositRef').value = "";
             document.getElementById('manualDepositModal').classList.remove('hidden-view');
@@ -3976,43 +4083,69 @@
             e.preventDefault();
             if (isSubmitting) return;
 
-            const amount = parseFloat(document.getElementById('depositAmount').value);
+            const totalAmount = parseFloat(document.getElementById('depositAmount').value);
             const rate10g = parseFloat(document.getElementById('depositRate').value);
-            const month = document.getElementById('depositMonth').value;
             const ref = document.getElementById('depositRef').value.trim() || "Showroom Counter Cash";
 
-            if (!amount || isNaN(rate10g) || rate10g < 10000 || rate10g > 999999) {
+            if (!depositSelectedMonths || depositSelectedMonths.length === 0) {
+                return showNotification("No eligible unpaid installment available to post.", "error");
+            }
+
+            // Double-check sequence against already paid months
+            const sortedMonths = [...depositSelectedMonths].sort((a, b) => a - b);
+            for (let i = 0; i < sortedMonths.length; i++) {
+                const expectedM = depositNextAllowedMonth + i;
+                if (sortedMonths[i] !== expectedM || depositPaidMonthsSet.has(sortedMonths[i])) {
+                    return showNotification(`Invalid installment sequence. Next eligible installment is #${depositNextAllowedMonth}.`, "error");
+                }
+            }
+
+            if (!totalAmount || totalAmount <= 0 || isNaN(rate10g) || rate10g < 10000 || rate10g > 999999) {
                 return showNotification("Gold rate must be 5 digits (XX,XXX) or 6 digits (X,XX,XXX).", "error");
             }
 
+            const perMonthAmount = totalAmount / sortedMonths.length;
             const btn = document.getElementById('btnSubmitDeposit');
             isSubmitting = true;
             btn.disabled = true;
             btn.innerText = "Processing...";
-            showLoader("Processing Payment...");
+            showLoader(sortedMonths.length > 1 ? `Posting ${sortedMonths.length} Sequential Installments...` : "Processing Payment...");
 
-            const payload = {
-                action: "manualEntry",
-                phone: selectedMemberData.phone,
-                kittyNumber: selectedMemberData.acCode,
-                month: month,
-                amount: amount,
-                rateUsed: rate10g,
-                utr: ref
-            };
+            // Post selected sequential installments one by one in order (e.g. #2 first, then #3)
+            let chain = Promise.resolve([]);
+            sortedMonths.forEach(mNum => {
+                chain = chain.then(accResults =>
+                    fetchFast(config.scriptUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify({
+                            action: "manualEntry",
+                            phone: selectedMemberData.phone,
+                            kittyNumber: selectedMemberData.acCode,
+                            month: mNum,
+                            amount: perMonthAmount,
+                            rateUsed: rate10g,
+                            utr: ref
+                        })
+                    }).then(r => {
+                        accResults.push({ month: mNum, res: r });
+                        return accResults;
+                    })
+                );
+            });
 
-            fetchFast(config.scriptUrl, {
-                method: "POST",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify(payload)
-            })
-            .then(res => {
+            chain.then(results => {
                 hideLoader();
                 closeManualDepositModal();
-                if (res.success) {
-                    showNotification(`Payment committed. ${formatGoldWeight(res.grams)} g (22KT) booked on ${res.date}.`, "success");
-                } else {
-                    showNotification(res.error || "Duplicate or rejected transaction.", "error");
+                const okList = results.filter(x => x.res && x.res.success);
+                const errList = results.filter(x => !x.res || !x.res.success);
+                if (okList.length > 0) {
+                    const totalBookedGrams = okList.reduce((s, x) => s + (parseFloat(x.res.grams) || 0), 0);
+                    const monthsText = okList.map(x => "#" + x.month).join(", ");
+                    showNotification(`Posted Installment(s) ${monthsText}. Total ${formatGoldWeight(totalBookedGrams)} g (22KT) booked.`, "success");
+                }
+                if (errList.length > 0) {
+                    showNotification(errList[0].res ? errList[0].res.error : "Some installment(s) could not be posted.", "error");
                 }
                 loadMemberLedger(selectedMemberData);
                 loadLiveDirectoryFeed();
