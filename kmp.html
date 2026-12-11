@@ -366,13 +366,13 @@
                         <input type="number" id="editCustAmount" required class="w-full px-3 py-2 bg-slate-50 border rounded-lg font-mono font-bold">
                     </div>
                     <div>
-                        <label class="font-bold text-slate-600 block mb-1">Account Code</label>
+                        <label class="font-bold text-slate-600 block mb-1">GRMS Account Code / Token ID</label>
                         <input type="text" id="editCustAc" required class="w-full px-3 py-2 bg-slate-50 border rounded-lg font-mono font-bold">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="font-bold text-slate-600 block mb-1">Token ID</label>
+                        <label class="font-bold text-slate-600 block mb-1">Customer ID / Aadhaar / PAN / DL</label>
                         <input type="text" id="editCustId" class="w-full px-3 py-2 bg-slate-50 border rounded-lg font-mono">
                     </div>
                     <div>
@@ -612,11 +612,11 @@
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Account Code <span class="text-rose-600">*</span></label>
+                        <label class="font-bold text-slate-700 block mb-1">GRMS Account Code / Token ID <span class="text-rose-600">*</span></label>
                         <input type="text" id="newKittyNo" required placeholder="e.g. GRMS-24-001" class="w-full px-3 py-2 border rounded-lg font-mono font-bold">
                     </div>
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Customer / Token ID <span class="text-rose-600">*</span></label>
+                        <label class="font-bold text-slate-700 block mb-1">Customer ID / Aadhaar / PAN / DL <span class="text-rose-600">*</span></label>
                         <input type="text" id="newCustId" required placeholder="e.g. TKN-101" class="w-full px-3 py-2 border rounded-lg font-mono">
                     </div>
                 </div>
@@ -634,36 +634,38 @@
                     </div>
 
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Customer Photo (Optional)</label>
-                        <input type="file" id="newCustomerPhotoFile" accept="image/*" onchange="previewOptionalEnrollmentImage(this, 'customerPhoto')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <label class="font-bold text-slate-700 block mb-1">Customer Photo / File (PDF, PNG, JPEG, or Camera — Optional)</label>
+                        <input type="file" id="newCustomerPhotoFile" accept="image/*,application/pdf,*/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'customerPhoto')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
                         <div id="newCustomerPhotoPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
-                            <img id="newCustomerPhotoPreviewImg" src="" alt="Customer Photo" class="w-12 h-12 object-cover rounded-lg border">
-                            <span class="text-[10px] font-semibold text-emerald-800">Customer photo attached</span>
+                            <img id="newCustomerPhotoPreviewImg" src="" alt="Customer File" class="w-12 h-12 object-cover rounded-lg border">
+                            <span id="newCustomerPhotoFileLabel" class="text-[10px] font-semibold text-emerald-800">Customer file attached</span>
                         </div>
                     </div>
 
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Customer Document Photo (Optional)</label>
-                        <input type="file" id="newPhotoIdFile" accept="image/*" onchange="previewOptionalEnrollmentImage(this, 'photoId')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <label class="font-bold text-slate-700 block mb-1">Customer Document (PDF, PNG, JPEG, or Camera — Optional)</label>
+                        <input type="file" id="newPhotoIdFile" accept="image/*,application/pdf,*/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'photoId')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
                         <div id="newPhotoIdPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
                             <img id="newPhotoIdPreviewImg" src="" alt="Customer Document" class="w-14 h-10 object-cover rounded-lg border">
-                            <span class="text-[10px] font-semibold text-emerald-800">Customer document attached</span>
+                            <span id="newPhotoIdFileLabel" class="text-[10px] font-semibold text-emerald-800">Customer document attached</span>
                         </div>
                     </div>
 
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Nominee Document Photo (Optional)</label>
-                        <input type="file" id="newNomineeDocFile" accept="image/*" onchange="previewOptionalEnrollmentImage(this, 'nomineeDoc')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <label class="font-bold text-slate-700 block mb-1">Nominee Document (PDF, PNG, JPEG, or Camera — Optional)</label>
+                        <input type="file" id="newNomineeDocFile" accept="image/*,application/pdf,*/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'nomineeDoc')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
                         <div id="newNomineeDocPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
                             <img id="newNomineeDocPreviewImg" src="" alt="Nominee Document" class="w-14 h-10 object-cover rounded-lg border">
-                            <span class="text-[10px] font-semibold text-emerald-800">Nominee document attached</span>
+                            <span id="newNomineeDocFileLabel" class="text-[10px] font-semibold text-emerald-800">Nominee document attached</span>
                         </div>
                     </div>
                 </div>
                 <div>
                     <label class="font-bold text-slate-700 block mb-1">Staff Referral Code <span class="text-rose-600">*</span></label>
-                    <input type="text" id="newReferralCode" required placeholder="Enter valid staff referral code (or DIRECT)" class="w-full px-3 py-2 bg-amber-50/60 border border-amber-300 rounded-lg font-mono font-bold uppercase">
-                    <p class="text-[10px] text-slate-500 mt-0.5">Use DIRECT for showroom walk-in registrations without staff referral.</p>
+                    <select id="newReferralCode" required class="w-full px-3 py-2 bg-amber-50/60 border border-amber-300 rounded-lg font-mono font-bold uppercase">
+                        <option value="DIRECT">DIRECT (Showroom Walk-in)</option>
+                    </select>
+                    <p class="text-[10px] text-slate-500 mt-0.5">Select DIRECT for showroom walk-in registrations without staff referral.</p>
                 </div>
                 <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 space-y-2">
                     <div class="flex items-center justify-between gap-2">
@@ -720,7 +722,7 @@
                     </div>
                     <div>
                         <label class="font-bold text-slate-700 block mb-1">Monthly Installment (INR) <span class="text-rose-600">*</span></label>
-                        <input type="number" id="kpMonthlyAmount" required min="100" placeholder="e.g. 5000" class="w-full px-3 py-2 border rounded-lg font-mono font-bold">
+                        <input type="number" id="kpMonthlyAmount" oninput="autoFillKittyPlanBenefits()" required min="100" placeholder="e.g. 5000 or 8000" class="w-full px-3 py-2 border rounded-lg font-mono font-bold">
                     </div>
                 </div>
                 <div>
@@ -799,20 +801,24 @@
         </div>
     </div>
 
-        <!-- Customer Photo ID Viewer Modal -->
-    <div id="photoIdViewerModal" class="hidden-view fixed inset-0 bg-slate-950/75 backdrop-blur-xs flex items-start justify-center pt-8 px-3 z-[70]">
-        <div class="bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 max-w-md w-full animate-popup space-y-3">
+        <!-- Customer Document & Photo Viewer Modal (Supports Images, PDF, and Download) -->
+    <div id="photoIdViewerModal" class="hidden-view fixed inset-0 bg-slate-950/75 backdrop-blur-xs flex items-start justify-center pt-6 px-3 z-[70]">
+        <div class="bg-white rounded-2xl p-5 shadow-2xl border border-slate-200 max-w-2xl w-full animate-popup space-y-3">
             <div class="flex justify-between items-center border-b pb-2">
                 <div>
-                    <h3 class="text-sm font-black text-slate-900 uppercase">Customer Photo ID Document</h3>
+                    <h3 class="text-sm font-black text-slate-900 uppercase">Customer Document Viewer</h3>
                     <p id="lblPhotoIdMemberInfo" class="text-[11px] font-mono text-slate-500">-</p>
                 </div>
                 <button onclick="closePhotoIdViewerModal()" class="text-slate-400 hover:text-black font-bold text-lg cursor-pointer">&times;</button>
             </div>
-            <div class="bg-slate-100 rounded-xl p-2 flex items-center justify-center min-h-[200px] border border-slate-200">
-                <img id="imgPhotoIdFull" src="" alt="Customer Photo ID" class="max-h-[60vh] w-auto rounded-lg object-contain">
+            <div class="bg-slate-100 rounded-xl p-2 flex items-center justify-center min-h-[220px] border border-slate-200">
+                <img id="imgPhotoIdFull" src="" alt="Customer Document" class="hidden-view max-h-[62vh] w-auto rounded-lg object-contain">
+                <iframe id="framePhotoIdFull" src="" class="hidden-view w-full h-[62vh] rounded-lg border-0 bg-white"></iframe>
             </div>
-            <button onclick="closePhotoIdViewerModal()" class="w-full bg-slate-900 text-white py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer active-press">Close</button>
+            <div class="flex gap-2">
+                <a id="lnkDownloadMemberDoc" href="#" download="Customer_Document" class="w-1/2 bg-emerald-800 hover:bg-emerald-700 text-white text-center py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer active-press">Download File</a>
+                <button onclick="closePhotoIdViewerModal()" class="w-1/2 bg-slate-900 text-white py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer active-press">Close</button>
+            </div>
         </div>
     </div>
 
@@ -1206,8 +1212,8 @@
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                        <div class="bg-slate-800/60 p-3 rounded-xl"><span class="text-slate-400 text-[9px] block uppercase font-bold">Account Code</span><span id="viewKittyNo" class="font-mono font-bold text-amber-400">-</span></div>
-                        <div class="bg-slate-800/60 p-3 rounded-xl"><span class="text-slate-400 text-[9px] block uppercase font-bold">Token ID</span><span id="viewCustId" class="font-mono font-bold text-slate-200">-</span></div>
+                        <div class="bg-slate-800/60 p-3 rounded-xl"><span class="text-slate-400 text-[9px] block uppercase font-bold">GRMS Account Code / Token ID</span><span id="viewKittyNo" class="font-mono font-bold text-amber-400">-</span></div>
+                        <div class="bg-slate-800/60 p-3 rounded-xl"><span class="text-slate-400 text-[9px] block uppercase font-bold">Customer ID / Aadhaar / PAN / DL</span><span id="viewCustId" class="font-mono font-bold text-slate-200">-</span></div>
                         <div class="bg-slate-800/60 p-3 rounded-xl"><span class="text-slate-400 text-[9px] block uppercase font-bold">Join Date</span><span id="viewOtherDetails" class="font-mono font-bold text-slate-200">-</span></div>
                         <div class="bg-slate-800/60 p-3 rounded-xl"><span class="text-slate-400 text-[9px] block uppercase font-bold">Installment</span><span id="viewMonthlyAmount" class="font-bold text-slate-200">-</span></div>
                     </div>
@@ -1391,7 +1397,7 @@
                                 <th class="p-3">Staff Name</th>
                                 <th class="p-3">Code</th>
                                 <th class="p-3">Customer</th>
-                                <th class="p-3">Account Code</th>
+                                <th class="p-3">GRMS Account Code / Token ID</th>
                                 <th class="p-3">Group</th>
                                 <th class="p-3">Kitty Plan</th>
                             </tr>
@@ -1938,7 +1944,7 @@
                         <th>Plan Name</th>
                         <th>Monthly Amount</th>
                         <th>Customer ID</th>
-                        <th>Account Code</th>
+                        <th>GRMS Account Code / Token ID</th>
                         <th>Date of Joining</th>
                         <th>Email</th>
                         <th>Win Count</th>
@@ -2001,8 +2007,8 @@
                             <th>Group</th>
                             <th>Phone</th>
                             <th>Member Name</th>
-                            <th>Account Code</th>
-                            <th>Token ID</th>
+                            <th>GRMS Account Code / Token ID</th>
+                            <th>Customer ID / Aadhaar / PAN / DL</th>
                             <th>Installment</th>
                             <th>Amount</th>
                             <th>Status</th>
@@ -2479,6 +2485,21 @@
                     </tr>
                 `;
             });
+        }
+
+        function autoFillKittyPlanBenefits() {
+            const amt = Number(document.getElementById('kpMonthlyAmount').value);
+            if (amt === 8000) {
+                document.getElementById('kpWin1').value = 15000;
+                document.getElementById('kpWin2').value = 30000;
+                document.getElementById('kpWin3').value = 45000;
+                document.getElementById('kpNonWin').value = 3000;
+            } else if (amt === 5000) {
+                document.getElementById('kpWin1').value = 10000;
+                document.getElementById('kpWin2').value = 20000;
+                document.getElementById('kpWin3').value = 30000;
+                document.getElementById('kpNonWin').value = 2000;
+            }
         }
 
         function openKittyPlanModal(planObj = null) {
@@ -3073,7 +3094,9 @@
                 const benefits = res.profile.planBenefits || {};
                 let prize = (benefits.applicableBonus !== undefined)
                     ? Number(benefits.applicableBonus)
-                    : ((wins === 1) ? 15000 : (wins === 2) ? 30000 : (wins >= 3) ? 45000 : (mAmount === 8000 ? 3000 : 2000));
+                    : (mAmount === 8000
+                        ? ((wins === 1) ? 15000 : (wins === 2) ? 30000 : (wins >= 3) ? 45000 : 3000)
+                        : ((wins === 1) ? 10000 : (wins === 2) ? 20000 : (wins >= 3) ? 30000 : 2000));
                 document.getElementById('viewMaturityTotal').innerText = "₹" + ((11 * mAmount) + prize).toLocaleString('en-IN');
 
                 const tbody = document.getElementById('memberTxTableBody');
@@ -3137,11 +3160,11 @@
 
         function previewOptionalEnrollmentImage(inputEl, kind) {
             const boxMap = {
-                customerPhoto: ['newCustomerPhotoPreviewBox', 'newCustomerPhotoPreviewImg'],
-                photoId: ['newPhotoIdPreviewBox', 'newPhotoIdPreviewImg'],
-                nomineeDoc: ['newNomineeDocPreviewBox', 'newNomineeDocPreviewImg']
+                customerPhoto: ['newCustomerPhotoPreviewBox', 'newCustomerPhotoPreviewImg', 'newCustomerPhotoFileLabel'],
+                photoId: ['newPhotoIdPreviewBox', 'newPhotoIdPreviewImg', 'newPhotoIdFileLabel'],
+                nomineeDoc: ['newNomineeDocPreviewBox', 'newNomineeDocPreviewImg', 'newNomineeDocFileLabel']
             };
-            const [boxId, imgId] = boxMap[kind];
+            const [boxId, imgId, lblId] = boxMap[kind];
             const file = inputEl.files && inputEl.files[0];
             if (!file) {
                 pendingEnrollmentImages[kind] = "";
@@ -3150,19 +3173,36 @@
             }
             const reader = new FileReader();
             reader.onloadend = () => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    let w = img.width, h = img.height;
-                    if (w > 340) { h = Math.round((h * 340) / w); w = 340; }
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    pendingEnrollmentImages[kind] = canvas.toDataURL('image/jpeg', 0.38);
-                    document.getElementById(imgId).src = pendingEnrollmentImages[kind];
+                const rawDataUrl = reader.result;
+                const imgEl = document.getElementById(imgId);
+                const lblEl = document.getElementById(lblId);
+                if (file.type && file.type.startsWith('image/')) {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width, h = img.height;
+                        if (w > 340) { h = Math.round((h * 340) / w); w = 340; }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        pendingEnrollmentImages[kind] = canvas.toDataURL('image/jpeg', 0.38);
+                        imgEl.src = pendingEnrollmentImages[kind];
+                        imgEl.classList.remove('hidden-view');
+                        if (lblEl) lblEl.innerText = `${file.name} attached`;
+                        document.getElementById(boxId).classList.remove('hidden-view');
+                    };
+                    img.src = rawDataUrl;
+                } else {
+                    if (rawDataUrl.length > 48000) {
+                        inputEl.value = "";
+                        pendingEnrollmentImages[kind] = "";
+                        return showNotification("Selected PDF/file exceeds 35 KB cell limit. Upload a smaller PDF or image.", "error");
+                    }
+                    pendingEnrollmentImages[kind] = rawDataUrl;
+                    imgEl.classList.add('hidden-view');
+                    if (lblEl) lblEl.innerText = `File attached: ${file.name}`;
                     document.getElementById(boxId).classList.remove('hidden-view');
-                };
-                img.src = reader.result;
+                }
             };
             reader.readAsDataURL(file);
         }
@@ -3170,16 +3210,30 @@
         function viewSelectedMemberDocImage(kind) {
             if (!selectedMemberData) return;
             const urlMap = {
-                customerPhoto: [selectedMemberData.customerPhotoUrl, "Customer Photograph"],
-                photoId: [selectedMemberData.photoIdUrl, "Customer Document Photo"],
-                nomineeDoc: [selectedMemberData.nomineeDocUrl, "Nominee Document Photo"]
+                customerPhoto: [selectedMemberData.customerPhotoUrl, "Customer File / Photo"],
+                photoId: [selectedMemberData.photoIdUrl, "Customer Document"],
+                nomineeDoc: [selectedMemberData.nomineeDocUrl, "Nominee Document"]
             };
             const [docUrl, titleLabel] = urlMap[kind] || ["", "Document"];
             if (!docUrl) {
                 return showNotification(`No ${titleLabel} uploaded for this customer.`, "error");
             }
             document.getElementById('lblPhotoIdMemberInfo').innerText = `${titleLabel} — ${selectedMemberData.name} (${selectedMemberData.acCode})`;
-            document.getElementById('imgPhotoIdFull').src = docUrl;
+            const imgEl = document.getElementById('imgPhotoIdFull');
+            const frmEl = document.getElementById('framePhotoIdFull');
+            const dlEl = document.getElementById('lnkDownloadMemberDoc');
+            dlEl.href = docUrl;
+            if (String(docUrl).startsWith('data:application/pdf') || String(docUrl).toLowerCase().includes('.pdf')) {
+                imgEl.classList.add('hidden-view');
+                frmEl.src = docUrl;
+                frmEl.classList.remove('hidden-view');
+                dlEl.download = `${selectedMemberData.acCode}_${kind}.pdf`;
+            } else {
+                frmEl.classList.add('hidden-view');
+                imgEl.src = docUrl;
+                imgEl.classList.remove('hidden-view');
+                dlEl.download = `${selectedMemberData.acCode}_${kind}.jpg`;
+            }
             document.getElementById('photoIdViewerModal').classList.remove('hidden-view');
         }
 
@@ -3223,6 +3277,22 @@
             const targetScriptUrl = groupsConfigMap[String(grpNum)] || config.scriptUrl;
             if (!targetScriptUrl) return;
             activeGroupScriptUrl = targetScriptUrl;
+
+            const refSel = document.getElementById('newReferralCode');
+            if (refSel) {
+                refSel.innerHTML = `<option value="DIRECT">Loading referral codes...</option>`;
+                fetchFast(`${targetScriptUrl}?action=getActiveReferralCodes&_ts=${Date.now()}`)
+                    .then(rRes => {
+                        const codes = (rRes && Array.isArray(rRes.codes) && rRes.codes.length > 0) ? rRes.codes : ["DIRECT"];
+                        refSel.innerHTML = "";
+                        codes.forEach(c => {
+                            refSel.innerHTML += `<option value="${c}">${c === "DIRECT" ? "DIRECT (Showroom Walk-in)" : c}</option>`;
+                        });
+                    })
+                    .catch(() => {
+                        refSel.innerHTML = `<option value="DIRECT">DIRECT (Showroom Walk-in)</option>`;
+                    });
+            }
 
             const pSel = document.getElementById('newPlanSelect');
             pSel.innerHTML = `<option value="">Loading plans for Group ${grpNum}...</option>`;
@@ -3463,8 +3533,8 @@
 
                 const details = [
                     ["Customer Name", snap.name, "Group Number", `Group ${snap.groupNumber}`],
-                    ["Registered Mobile", `+91 ${snap.phone}`, "Account Code", snap.acCode],
-                    ["Email Address", snap.email || "-", "Customer / Token ID", snap.customerId || "-"],
+                    ["Registered Mobile", `+91 ${snap.phone}`, "GRMS Account Code / Token ID", snap.acCode],
+                    ["Email Address", snap.email || "-", "Customer ID / Aadhaar / PAN / DL", snap.customerId || "-"],
                     ["Nominee Name", snap.nomineeName || "-", "Nominee ID", snap.nomineeId || "-"],
                     ["Kitty Plan", snap.planName, "Monthly Installment", `Rs. ${Number(snap.monthlyAmount).toLocaleString('en-IN')}/-`],
                     ["Date of Joining", snap.doj, "Scheme Duration", `${snap.durationMonths || 11} Months (11 Installments)`],
@@ -3501,7 +3571,8 @@
                 doc.setFont("helvetica", "normal");
                 doc.setFontSize(8.5);
                 doc.setTextColor(30, 41, 59);
-                const benefitLine = `1x Draw Winner Benefit: Rs. ${Number(ben.winner1Bonus || 15000).toLocaleString('en-IN')}/-  |  2x Winner: Rs. ${Number(ben.winner2Bonus || 30000).toLocaleString('en-IN')}/-  |  3x+ Winner: Rs. ${Number(ben.winner3Bonus || 45000).toLocaleString('en-IN')}/-  |  Non-Winner Bonus: Rs. ${Number(ben.nonWinnerBonus || 2000).toLocaleString('en-IN')}/-`;
+                const is8kPlan = Number(snap.monthlyAmount) === 8000;
+                const benefitLine = `1x Draw Winner Benefit: Rs. ${Number(ben.winner1Bonus || (is8kPlan ? 15000 : 10000)).toLocaleString('en-IN')}/-  |  2x Winner: Rs. ${Number(ben.winner2Bonus || (is8kPlan ? 30000 : 20000)).toLocaleString('en-IN')}/-  |  3x+ Winner: Rs. ${Number(ben.winner3Bonus || (is8kPlan ? 45000 : 30000)).toLocaleString('en-IN')}/-  |  Non-Winner Bonus: Rs. ${Number(ben.nonWinnerBonus || (is8kPlan ? 3000 : 2000)).toLocaleString('en-IN')}/-`;
                 doc.text(benefitLine, margin, y);
 
                 y += 10;
@@ -4901,7 +4972,7 @@
                 <th>Settlement Ref</th>
                 <th>Settlement Date</th>
                 <th>Group</th>
-                <th>Account Code</th>
+                <th>GRMS Account Code / Token ID</th>
                 <th>Customer Name</th>
                 <th>Mobile</th>
                 <th>Kitty Plan</th>
@@ -5207,8 +5278,8 @@
                 }
                 let tableHtml = `<table border="1"><thead><tr>
                     <th>Group</th>
-                    <th>Account Code</th>
-                    <th>Token ID</th>
+                    <th>GRMS Account Code / Token ID</th>
+                    <th>Customer ID / Aadhaar / PAN / DL</th>
                     <th>Member Name</th>
                     <th>Mobile Number</th>
                     <th>Date of Joining</th>
