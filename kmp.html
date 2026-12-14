@@ -2863,23 +2863,34 @@
                 ? [groupsConfigMap[grpFilter]]
                 : [...new Set(Object.values(groupsConfigMap).length ? Object.values(groupsConfigMap) : [config.scriptUrl])];
 
-            Promise.all(urlsToQuery.map(u => fetchFast(`${u}?action=getAllMembers&_ts=${Date.now()}`).catch(() => null)))
+            Promise.all(urlsToQuery.map(u => fetchFast(`${u}?action=getAllMembers&_ts=${Date.now()}`).catch(err => ({ _fetchError: err ? err.message : "Request failed", _url: u }))))
             .then(results => {
                 let mergedMembers = [];
+                let anySuccess = false;
+                let failedDetails = [];
                 results.forEach((res, idx) => {
-                    if (res && res.success && res.members) {
-                        const sourceUrl = urlsToQuery[idx];
+                    const sourceUrl = urlsToQuery[idx];
+                    if (res && res.success && Array.isArray(res.members)) {
+                        anySuccess = true;
                         res.members.forEach(m => {
                             m._scriptUrl = groupsConfigMap[String(m.groupNumber)] || sourceUrl;
                             mergedMembers.push(m);
                         });
+                    } else if (res && res.error) {
+                        failedDetails.push(res.error);
+                    } else if (res && res._fetchError) {
+                        failedDetails.push(res._fetchError);
                     }
                 });
-                if (mergedMembers.length > 0 || results.some(r => r && r.success)) {
+
+                if (anySuccess) {
                     allMembersFeed = mergedMembers;
                     sessionStorage.setItem("GRMS_DIR_CACHE", JSON.stringify(allMembersFeed));
                     filterLiveDirectoryTable();
                     executeWeeklyBackupCycle();
+                } else if (failedDetails.length > 0 && !localCache) {
+                    document.getElementById('liveDirectoryTableBody').innerHTML =
+                        `<tr><td colspan="9" class="p-6 text-center text-rose-700 font-semibold">Unable to load members from Group backend (${failedDetails[0]}). Verify Web App deployment &amp; Anyone access.</td></tr>`;
                 }
             })
             .catch(() => {});
