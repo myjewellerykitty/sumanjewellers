@@ -3568,32 +3568,43 @@
 
                 const details = [
                     ["Customer Name", snap.name, "Group Number", `Group ${snap.groupNumber}`],
-                    ["Registered Mobile", `+91 ${snap.phone}`, "GRMS Account Code / Token ID", snap.acCode],
-                    ["Email Address", snap.email || "-", "Customer ID / Aadhaar / PAN / DL", snap.customerId || "-"],
+                    ["Registered Mobile", `+91 ${snap.phone}`, "Account / Token ID", snap.acCode],
+                    ["Email Address", snap.email || "-", "Customer ID", snap.customerId || "-"],
                     ["Nominee Name", snap.nomineeName || "-", "Nominee ID", snap.nomineeId || "-"],
                     ["Kitty Plan", snap.planName, "Monthly Installment", `Rs. ${Number(snap.monthlyAmount).toLocaleString('en-IN')}/-`],
                     ["Date of Joining", snap.doj, "Scheme Duration", `${snap.durationMonths || 11} Months (11 Installments)`],
                     ["Payment Due Date", "20th of every calendar month", "Gold Purity Standard", "22K Hallmarked Gold"]
                 ];
 
-                doc.setFontSize(8.5);
+                doc.setFontSize(8.0);
                 details.forEach(row => {
+                    const l1 = doc.splitTextToSize(String(row[0] || "") + ":", 31);
+                    const v1 = doc.splitTextToSize(String(row[1] || "-"), 52);
+                    const l2 = doc.splitTextToSize(String(row[2] || "") + ":", 33);
+                    const v2 = doc.splitTextToSize(String(row[3] || "-"), 52);
+                    const maxLines = Math.max(l1.length, v1.length, l2.length, v2.length, 1);
+                    const rowH = Math.max(9.0, maxLines * 4.0 + 3.0);
+
                     doc.setFillColor(248, 250, 252);
-                    doc.rect(margin, y - 4.5, contentW, 8.5, "F");
+                    doc.rect(margin, y - 4.0, contentW, rowH, "F");
                     doc.setDrawColor(226, 232, 240);
-                    doc.rect(margin, y - 4.5, contentW, 8.5, "S");
+                    doc.rect(margin, y - 4.0, contentW, rowH, "S");
+                    doc.line(margin + 90, y - 4.0, margin + 90, y - 4.0 + rowH);
 
                     doc.setFont("helvetica", "bold");
                     doc.setTextColor(71, 85, 105);
-                    doc.text(row[0] + ":", margin + 2.5, y + 1);
+                    doc.text(l1, margin + 2.5, y + 0.8);
+
                     doc.setTextColor(15, 23, 42);
-                    doc.text(String(row[1]), margin + 38, y + 1);
+                    doc.text(v1, margin + 35, y + 0.8);
 
                     doc.setTextColor(71, 85, 105);
-                    doc.text(row[2] + ":", margin + 95, y + 1);
+                    doc.text(l2, margin + 92.5, y + 0.8);
+
                     doc.setTextColor(15, 23, 42);
-                    doc.text(String(row[3]), margin + 132, y + 1);
-                    y += 8.5;
+                    doc.text(v2, margin + 127, y + 0.8);
+
+                    y += rowH;
                 });
 
                 y += 6;
