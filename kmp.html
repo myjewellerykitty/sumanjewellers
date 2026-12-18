@@ -634,8 +634,8 @@
                     </div>
 
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Customer Photo / File (PDF, PNG, JPEG, or Camera — Optional)</label>
-                        <input type="file" id="newCustomerPhotoFile" accept="image/*,application/pdf,*/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'customerPhoto')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <label class="font-bold text-slate-700 block mb-1">Customer Photo / File (Compressed Image Only — Optional)</label>
+                        <input type="file" id="newCustomerPhotoFile" accept="image/jpeg,image/png,image/webp,image/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'customerPhoto')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
                         <div id="newCustomerPhotoPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
                             <img id="newCustomerPhotoPreviewImg" src="" alt="Customer File" class="w-12 h-12 object-cover rounded-lg border">
                             <span id="newCustomerPhotoFileLabel" class="text-[10px] font-semibold text-emerald-800">Customer file attached</span>
@@ -643,8 +643,8 @@
                     </div>
 
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Customer Document (PDF, PNG, JPEG, or Camera — Optional)</label>
-                        <input type="file" id="newPhotoIdFile" accept="image/*,application/pdf,*/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'photoId')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <label class="font-bold text-slate-700 block mb-1">Customer Document (Compressed Image Only — Optional)</label>
+                        <input type="file" id="newPhotoIdFile" accept="image/jpeg,image/png,image/webp,image/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'photoId')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
                         <div id="newPhotoIdPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
                             <img id="newPhotoIdPreviewImg" src="" alt="Customer Document" class="w-14 h-10 object-cover rounded-lg border">
                             <span id="newPhotoIdFileLabel" class="text-[10px] font-semibold text-emerald-800">Customer document attached</span>
@@ -652,8 +652,8 @@
                     </div>
 
                     <div>
-                        <label class="font-bold text-slate-700 block mb-1">Nominee Document (PDF, PNG, JPEG, or Camera — Optional)</label>
-                        <input type="file" id="newNomineeDocFile" accept="image/*,application/pdf,*/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'nomineeDoc')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
+                        <label class="font-bold text-slate-700 block mb-1">Nominee Document (Compressed Image Only — Optional)</label>
+                        <input type="file" id="newNomineeDocFile" accept="image/jpeg,image/png,image/webp,image/*" capture="environment" onchange="previewOptionalEnrollmentImage(this, 'nomineeDoc')" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white cursor-pointer border rounded-lg p-1 bg-white">
                         <div id="newNomineeDocPreviewBox" class="hidden-view mt-1.5 flex items-center gap-2.5 bg-white border border-slate-200 rounded-lg p-1.5">
                             <img id="newNomineeDocPreviewImg" src="" alt="Nominee Document" class="w-14 h-10 object-cover rounded-lg border">
                             <span id="newNomineeDocFileLabel" class="text-[10px] font-semibold text-emerald-800">Nominee document attached</span>
@@ -816,7 +816,7 @@
                 <iframe id="framePhotoIdFull" src="" class="hidden-view w-full h-[62vh] rounded-lg border-0 bg-white"></iframe>
             </div>
             <div class="flex gap-2">
-                <a id="lnkDownloadMemberDoc" href="#" download="Customer_Document" class="w-1/2 bg-emerald-800 hover:bg-emerald-700 text-white text-center py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer active-press">Download File</a>
+                <a id="lnkDownloadMemberDoc" href="#" download="Customer_Photo.jpg" class="w-1/2 bg-emerald-800 hover:bg-emerald-700 text-white text-center py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer active-press">Download File</a>
                 <button onclick="closePhotoIdViewerModal()" class="w-1/2 bg-slate-900 text-white py-2.5 rounded-xl text-xs font-bold uppercase cursor-pointer active-press">Close</button>
             </div>
         </div>
@@ -3204,15 +3204,9 @@
                     };
                     img.src = rawDataUrl;
                 } else {
-                    if (rawDataUrl.length > 48000) {
-                        inputEl.value = "";
-                        pendingEnrollmentImages[kind] = "";
-                        return showNotification("Selected PDF/file exceeds 35 KB cell limit. Upload a smaller PDF or image.", "error");
-                    }
-                    pendingEnrollmentImages[kind] = rawDataUrl;
-                    imgEl.classList.add('hidden-view');
-                    if (lblEl) lblEl.innerText = `File attached: ${file.name}`;
-                    document.getElementById(boxId).classList.remove('hidden-view');
+                    inputEl.value = "";
+                    pendingEnrollmentImages[kind] = "";
+                    return showNotification("Only compressed image files (JPEG, PNG, WebP) are allowed.", "error");
                 }
             };
             reader.readAsDataURL(file);
@@ -3225,7 +3219,7 @@
             if (fileSrc.startsWith("data:")) {
                 const mimeMatch = fileSrc.match(/^data:([^;]+);/);
                 const mime = mimeMatch ? mimeMatch[1].toLowerCase() : "";
-                if (mime.includes("pdf")) ext = "pdf";
+                if (mime.includes("pdf")) ext = "jpg";
                 else if (mime.includes("png")) ext = "png";
                 else if (mime.includes("jpeg") || mime.includes("jpg")) ext = "jpg";
                 else if (mime.includes("webp")) ext = "webp";
@@ -3965,7 +3959,7 @@
                 doc.save(`Complete_Settlement_${snap.acCode}_${snap.settlementRef}.pdf`);
                 showNotification("Complete Settlement Form PDF downloaded.", "success");
             } catch (err) {
-                showNotification("Unable to generate Settlement PDF.", "error");
+                showNotification("Unable to generate Settlement PDF: " + (err && err.message ? err.message : "Check jsPDF."), "error");
             }
         }
 
